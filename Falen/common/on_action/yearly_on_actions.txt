@@ -45,7 +45,12 @@ yearly_global_pulse = {
 			
 			tech_county_effect = { TECHNAME = agriculture }
 			tech_county_effect = { TECHNAME = commerce }
+			tech_county_modifier_effect = {
+				TECHNAME = navigation
+				MODIFIERNAME = tech_navigation_county_modifier
+			}
 			tech_county_effect = { TECHNAME = construction }
+			tech_county_effect = { TECHNAME = urbanization }
 			tech_county_effect = { TECHNAME = mining }
 		}
 		change_global_variable = { name = election_term subtract = 1 }

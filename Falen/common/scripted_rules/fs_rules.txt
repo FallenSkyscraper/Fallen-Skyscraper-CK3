@@ -1,19 +1,7 @@
 can_traverse_river = {
 	OR = {
-		AND = {
-			OR = {
-				fs_character_technology_requirement_trigger = {
-					TECHNOLOGY = navigation
-					LEVEL = 1
-				}
-				fs_character_technology_requirement_trigger = {
-					TECHNOLOGY = navigation
-					LEVEL = 1
-				}
-				culture = {
-					has_cultural_parameter = can_travel_along_rivers
-				}
-			}
+		culture = {
+			has_cultural_parameter = can_travel_along_rivers
 		}
 		AND = {
 			exists = dynasty

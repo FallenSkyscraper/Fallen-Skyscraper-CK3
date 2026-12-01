@@ -1162,100 +1162,106 @@ tech_base_effect = {
 	}
 }
 tech_county_effect = {
+	tech_county_modifier_effect = {
+		TECHNAME = $TECHNAME$
+		MODIFIERNAME = tech_$TECHNAME$_modifier
+	}
+}
+tech_county_modifier_effect = {
 	# remove previous modifiers
 	if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_10 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_10
+		limit = { has_county_modifier = $MODIFIERNAME$_10 }
+		remove_county_modifier = $MODIFIERNAME$_10
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_9 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_9
+		limit = { has_county_modifier = $MODIFIERNAME$_9 }
+		remove_county_modifier = $MODIFIERNAME$_9
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_8 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_8
+		limit = { has_county_modifier = $MODIFIERNAME$_8 }
+		remove_county_modifier = $MODIFIERNAME$_8
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_7 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_7
+		limit = { has_county_modifier = $MODIFIERNAME$_7 }
+		remove_county_modifier = $MODIFIERNAME$_7
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_6 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_6
+		limit = { has_county_modifier = $MODIFIERNAME$_6 }
+		remove_county_modifier = $MODIFIERNAME$_6
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_5 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_5
+		limit = { has_county_modifier = $MODIFIERNAME$_5 }
+		remove_county_modifier = $MODIFIERNAME$_5
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_4 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_4
+		limit = { has_county_modifier = $MODIFIERNAME$_4 }
+		remove_county_modifier = $MODIFIERNAME$_4
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_3 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_3
+		limit = { has_county_modifier = $MODIFIERNAME$_3 }
+		remove_county_modifier = $MODIFIERNAME$_3
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_2 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_2
+		limit = { has_county_modifier = $MODIFIERNAME$_2 }
+		remove_county_modifier = $MODIFIERNAME$_2
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_1 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_1
+		limit = { has_county_modifier = $MODIFIERNAME$_1 }
+		remove_county_modifier = $MODIFIERNAME$_1
 	}
 	else_if = {
-		limit = { has_county_modifier = tech_$TECHNAME$_modifier_0 }
-		remove_county_modifier = tech_$TECHNAME$_modifier_0
+		limit = { has_county_modifier = $MODIFIERNAME$_0 }
+		remove_county_modifier = $MODIFIERNAME$_0
 	}
 	# add new modifiers
 	if = {
 		limit = {
 			has_variable = tech_$TECHNAME$
 		}
-	if = {
-		limit = { var:tech_$TECHNAME$ >= 10 }
-		add_county_modifier = tech_$TECHNAME$_modifier_10
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 9 }
-		add_county_modifier = tech_$TECHNAME$_modifier_9
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 8 }
-		add_county_modifier = tech_$TECHNAME$_modifier_8
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 7 }
-		add_county_modifier = tech_$TECHNAME$_modifier_7
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 6 }
-		add_county_modifier = tech_$TECHNAME$_modifier_6
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 5 }
-		add_county_modifier = tech_$TECHNAME$_modifier_5
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 4 }
-		add_county_modifier = tech_$TECHNAME$_modifier_4
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 3 }
-		add_county_modifier = tech_$TECHNAME$_modifier_3
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 2 }
-		add_county_modifier = tech_$TECHNAME$_modifier_2
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 1 }
-		add_county_modifier = tech_$TECHNAME$_modifier_1
-	}
-	else_if = {
-		limit = { var:tech_$TECHNAME$ >= 0 }
-		add_county_modifier = tech_$TECHNAME$_modifier_0
-	}
+		if = {
+			limit = { var:tech_$TECHNAME$ >= 10 }
+			add_county_modifier = $MODIFIERNAME$_10
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 9 }
+			add_county_modifier = $MODIFIERNAME$_9
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 8 }
+			add_county_modifier = $MODIFIERNAME$_8
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 7 }
+			add_county_modifier = $MODIFIERNAME$_7
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 6 }
+			add_county_modifier = $MODIFIERNAME$_6
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 5 }
+			add_county_modifier = $MODIFIERNAME$_5
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 4 }
+			add_county_modifier = $MODIFIERNAME$_4
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 3 }
+			add_county_modifier = $MODIFIERNAME$_3
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 2 }
+			add_county_modifier = $MODIFIERNAME$_2
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 1 }
+			add_county_modifier = $MODIFIERNAME$_1
+		}
+		else_if = {
+			limit = { var:tech_$TECHNAME$ >= 0 }
+			add_county_modifier = $MODIFIERNAME$_0
+		}
 	}
 }
 
