@@ -1,4 +1,4 @@
-#Mults:
+﻿#Mults:
 
 #Qanat: Up to 50%
 
@@ -1415,8 +1415,6 @@ grain_distillery_1 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -1437,6 +1435,9 @@ grain_distillery_1 = {
 		trade_good = trade_good_grain
 		amount = basic_resource_need
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -1453,9 +1454,11 @@ grain_distillery_1 = {
 	type_icon = "resource_buildings/distillery.dds"
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_grain CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_new_building_modifier = yes
 	}
 
@@ -1470,8 +1473,6 @@ grain_distillery_2 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -1495,6 +1496,9 @@ grain_distillery_2 = {
 		can_be_filled_multiple_times = 2
 
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -1510,9 +1514,11 @@ grain_distillery_2 = {
 	next_building = grain_distillery_3
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_grain CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
@@ -1527,8 +1533,6 @@ grain_distillery_3 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -1552,6 +1556,9 @@ grain_distillery_3 = {
 		can_be_filled_multiple_times = 3
 
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -1567,9 +1574,11 @@ grain_distillery_3 = {
 	next_building = grain_distillery_4
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_grain CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
@@ -1584,8 +1593,6 @@ grain_distillery_4 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -1609,6 +1616,9 @@ grain_distillery_4 = {
 		can_be_filled_multiple_times = 4
 
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -1624,9 +1634,11 @@ grain_distillery_4 = {
 	next_building = grain_distillery_5
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_grain CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 
@@ -1641,8 +1653,6 @@ grain_distillery_5 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -1666,6 +1676,9 @@ grain_distillery_5 = {
 		can_be_filled_multiple_times = 5
 
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -1680,9 +1693,11 @@ grain_distillery_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_grain CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 

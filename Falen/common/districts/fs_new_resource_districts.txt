@@ -1,4 +1,4 @@
-# Resource districts for field crops, medicinal crops, and coal.
+﻿# Resource districts for field crops, medicinal crops, and coal.
 
 tobacco_district = {
 	primary_building = tobacco_resource_building_1
@@ -9,6 +9,14 @@ tobacco_district = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_tobacco }
 	}
 	buildings = {
+		# Secondary crop cultivation
+		minor_tobacco_farms_1
+		minor_potato_farms_1
+		minor_maize_farms_1
+		minor_chili_farms_1
+		minor_sweet_potato_farms_1
+		minor_opium_farms_1
+		minor_ginseng_farms_1
 		# Shared infrastructure and secondary resource production
 		amber_collectors_1
 		beehives_1
@@ -162,12 +170,14 @@ tobacco_district = {
 		pearl_fishery_1
 		perfumery_1
 		pipe_making_shops_1
+		potato_distillery_1
 		preserved_fruit_workshops_1
 		pupae_grinder_1
 		quarry_port_1
 		quilting_workshop_1
 		rice_bran_mill_1
 		rice_confectionary_1
+		rice_distillery_1
 		rice_straw_weaving_1
 		rice_thatching_1
 		rice_winery_1
@@ -251,6 +261,14 @@ potato_district = {
 		NOT = { terrain = desert }
 	}
 	buildings = {
+		# Secondary crop cultivation
+		minor_tobacco_farms_1
+		minor_potato_farms_1
+		minor_maize_farms_1
+		minor_chili_farms_1
+		minor_sweet_potato_farms_1
+		minor_opium_farms_1
+		minor_ginseng_farms_1
 		# Shared infrastructure and secondary resource production
 		amber_collectors_1
 		beehives_1
@@ -404,12 +422,14 @@ potato_district = {
 		pearl_fishery_1
 		perfumery_1
 		pipe_making_shops_1
+		potato_distillery_1
 		preserved_fruit_workshops_1
 		pupae_grinder_1
 		quarry_port_1
 		quilting_workshop_1
 		rice_bran_mill_1
 		rice_confectionary_1
+		rice_distillery_1
 		rice_straw_weaving_1
 		rice_thatching_1
 		rice_winery_1
@@ -493,6 +513,14 @@ maize_district = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_maize }
 	}
 	buildings = {
+		# Secondary crop cultivation
+		minor_tobacco_farms_1
+		minor_potato_farms_1
+		minor_maize_farms_1
+		minor_chili_farms_1
+		minor_sweet_potato_farms_1
+		minor_opium_farms_1
+		minor_ginseng_farms_1
 		# Shared infrastructure and secondary resource production
 		amber_collectors_1
 		beehives_1
@@ -646,12 +674,14 @@ maize_district = {
 		pearl_fishery_1
 		perfumery_1
 		pipe_making_shops_1
+		potato_distillery_1
 		preserved_fruit_workshops_1
 		pupae_grinder_1
 		quarry_port_1
 		quilting_workshop_1
 		rice_bran_mill_1
 		rice_confectionary_1
+		rice_distillery_1
 		rice_straw_weaving_1
 		rice_thatching_1
 		rice_winery_1
@@ -735,6 +765,14 @@ chili_district = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_chili }
 	}
 	buildings = {
+		# Secondary crop cultivation
+		minor_tobacco_farms_1
+		minor_potato_farms_1
+		minor_maize_farms_1
+		minor_chili_farms_1
+		minor_sweet_potato_farms_1
+		minor_opium_farms_1
+		minor_ginseng_farms_1
 		# Shared infrastructure and secondary resource production
 		amber_collectors_1
 		beehives_1
@@ -888,12 +926,14 @@ chili_district = {
 		pearl_fishery_1
 		perfumery_1
 		pipe_making_shops_1
+		potato_distillery_1
 		preserved_fruit_workshops_1
 		pupae_grinder_1
 		quarry_port_1
 		quilting_workshop_1
 		rice_bran_mill_1
 		rice_confectionary_1
+		rice_distillery_1
 		rice_straw_weaving_1
 		rice_thatching_1
 		rice_winery_1
@@ -977,6 +1017,14 @@ sweet_potato_district = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_sweet_potato }
 	}
 	buildings = {
+		# Secondary crop cultivation
+		minor_tobacco_farms_1
+		minor_potato_farms_1
+		minor_maize_farms_1
+		minor_chili_farms_1
+		minor_sweet_potato_farms_1
+		minor_opium_farms_1
+		minor_ginseng_farms_1
 		# Shared infrastructure and secondary resource production
 		amber_collectors_1
 		beehives_1
@@ -1130,12 +1178,14 @@ sweet_potato_district = {
 		pearl_fishery_1
 		perfumery_1
 		pipe_making_shops_1
+		potato_distillery_1
 		preserved_fruit_workshops_1
 		pupae_grinder_1
 		quarry_port_1
 		quilting_workshop_1
 		rice_bran_mill_1
 		rice_confectionary_1
+		rice_distillery_1
 		rice_straw_weaving_1
 		rice_thatching_1
 		rice_winery_1
@@ -1219,6 +1269,14 @@ opium_district = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_opium }
 	}
 	buildings = {
+		# Secondary crop cultivation
+		minor_tobacco_farms_1
+		minor_potato_farms_1
+		minor_maize_farms_1
+		minor_chili_farms_1
+		minor_sweet_potato_farms_1
+		minor_opium_farms_1
+		minor_ginseng_farms_1
 		# Shared infrastructure and secondary resource production
 		amber_collectors_1
 		beehives_1
@@ -1372,12 +1430,14 @@ opium_district = {
 		pearl_fishery_1
 		perfumery_1
 		pipe_making_shops_1
+		potato_distillery_1
 		preserved_fruit_workshops_1
 		pupae_grinder_1
 		quarry_port_1
 		quilting_workshop_1
 		rice_bran_mill_1
 		rice_confectionary_1
+		rice_distillery_1
 		rice_straw_weaving_1
 		rice_thatching_1
 		rice_winery_1
@@ -1461,6 +1521,14 @@ coal_district = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_coal }
 	}
 	buildings = {
+		# Secondary crop cultivation
+		minor_tobacco_farms_1
+		minor_potato_farms_1
+		minor_maize_farms_1
+		minor_chili_farms_1
+		minor_sweet_potato_farms_1
+		minor_opium_farms_1
+		minor_ginseng_farms_1
 		# Shared infrastructure and secondary resource production
 		amber_collectors_1
 		beehives_1
@@ -1614,12 +1682,14 @@ coal_district = {
 		pearl_fishery_1
 		perfumery_1
 		pipe_making_shops_1
+		potato_distillery_1
 		preserved_fruit_workshops_1
 		pupae_grinder_1
 		quarry_port_1
 		quilting_workshop_1
 		rice_bran_mill_1
 		rice_confectionary_1
+		rice_distillery_1
 		rice_straw_weaving_1
 		rice_thatching_1
 		rice_winery_1
@@ -1703,6 +1773,14 @@ ginseng_district = {
 		county = { has_potential_for_trade_good = trade_good_type:trade_good_ginseng }
 	}
 	buildings = {
+		# Secondary crop cultivation
+		minor_tobacco_farms_1
+		minor_potato_farms_1
+		minor_maize_farms_1
+		minor_chili_farms_1
+		minor_sweet_potato_farms_1
+		minor_opium_farms_1
+		minor_ginseng_farms_1
 		# Shared infrastructure and secondary resource production
 		amber_collectors_1
 		beehives_1
@@ -1856,12 +1934,14 @@ ginseng_district = {
 		pearl_fishery_1
 		perfumery_1
 		pipe_making_shops_1
+		potato_distillery_1
 		preserved_fruit_workshops_1
 		pupae_grinder_1
 		quarry_port_1
 		quilting_workshop_1
 		rice_bran_mill_1
 		rice_confectionary_1
+		rice_distillery_1
 		rice_straw_weaving_1
 		rice_thatching_1
 		rice_winery_1

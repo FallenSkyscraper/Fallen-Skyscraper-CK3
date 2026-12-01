@@ -776,7 +776,11 @@ tradition_talchum = {
 		characters_are_better_court_musicians = yes # Also hooked in to increase the Feast opinion bonus
 		unlock_maa_hahoe_warrior = yes
 	}
-
+	county_modifier = {
+		trade_good_hemp_production_mult = 0.25
+		trade_good_opium_production_mult = 0.15
+		trade_good_spirits_production_mult = 0.25
+	}
 	is_shown = {
 		OR ={
 			this = culture:andong
@@ -2186,8 +2190,12 @@ tradition_heritage_of_usa = {
 		expensive_convert_to_local_culture = yes
 	}
 	character_modifier = {
-		men_at_arms_maintenance = -0.2
+		men_at_arms_maintenance = -0.1
 		heavy_infantry_max_size_add = 3
+		trade_good_slave_buy_price_mult = -0.025
+	}
+	county_modifier = {
+		trade_good_cotton_production_mult = 0.25
 	}
 	province_modifier = {
 		levy_size = -0.5

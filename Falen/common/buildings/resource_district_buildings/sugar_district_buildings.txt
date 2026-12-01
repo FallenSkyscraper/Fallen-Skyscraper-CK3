@@ -1,4 +1,4 @@
-
+﻿
 
 small_sugar_plantations_1 = {
 	construction_time = construction_time_6_months
@@ -61,8 +61,6 @@ sugar_distillery_1 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -81,8 +79,11 @@ sugar_distillery_1 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_sugar
-		amount = basic_resource_need
+		amount = luxury_resource_need
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -99,9 +100,11 @@ sugar_distillery_1 = {
 	type_icon = "resource_buildings/distillery.dds"
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_sugar }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_new_building_modifier = yes
 	}
 
@@ -116,8 +119,6 @@ sugar_distillery_2 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -136,11 +137,14 @@ sugar_distillery_2 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_sugar
-		amount = basic_resource_need
+		amount = luxury_resource_need
 
 		can_be_filled_multiple_times = 2
 
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -156,9 +160,11 @@ sugar_distillery_2 = {
 	next_building = sugar_distillery_3
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_sugar }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
@@ -173,8 +179,6 @@ sugar_distillery_3 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -193,11 +197,14 @@ sugar_distillery_3 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_sugar
-		amount = basic_resource_need
+		amount = luxury_resource_need
 
 		can_be_filled_multiple_times = 3
 
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -213,9 +220,11 @@ sugar_distillery_3 = {
 	next_building = sugar_distillery_4
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_sugar }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
@@ -230,8 +239,6 @@ sugar_distillery_4 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -250,11 +257,14 @@ sugar_distillery_4 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_sugar
-		amount = basic_resource_need
+		amount = luxury_resource_need
 
 		can_be_filled_multiple_times = 4
 
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -270,9 +280,11 @@ sugar_distillery_4 = {
 	next_building = sugar_distillery_5
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_sugar }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 
@@ -287,8 +299,6 @@ sugar_distillery_5 = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -307,11 +317,14 @@ sugar_distillery_5 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_sugar
-		amount = basic_resource_need
+		amount = luxury_resource_need
 
 		can_be_filled_multiple_times = 5
 
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
 				monthly_artisan_tax = resource_tier_2_main_income #Artisan Income
@@ -326,9 +339,11 @@ sugar_distillery_5 = {
 	}
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_sugar }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 

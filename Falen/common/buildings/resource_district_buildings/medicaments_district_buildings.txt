@@ -1,4 +1,4 @@
-herb_gardens_1 = {
+﻿herb_gardens_1 = {
 	construction_time = construction_time_6_months
 
 	can_construct_potential = {
@@ -1352,6 +1352,21 @@ apothecary_1 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = luxury_resource_need
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = 0.01
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = 0.005
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -1409,6 +1424,22 @@ apothecary_2 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = 0.01
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = 0.005
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -1465,6 +1496,22 @@ apothecary_3 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = 0.01
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = 0.005
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -1521,6 +1568,22 @@ apothecary_4 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = 0.01
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = 0.005
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -1577,6 +1640,22 @@ apothecary_5 = {
 			}
 		}
 	}
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = luxury_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = 0.01
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = 0.005
+			}
+		}
+	}
+
 	on_complete = {
 
 	}

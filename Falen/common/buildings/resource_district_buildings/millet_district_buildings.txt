@@ -1,4 +1,4 @@
-millet_fields_1 = {
+﻿millet_fields_1 = {
 	construction_time = construction_time_6_months
 
 	can_construct_potential = {
@@ -1270,8 +1270,6 @@ millet_distillery_1 = {
 	}
 
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 
 	show_disabled = yes
@@ -1283,26 +1281,32 @@ millet_distillery_1 = {
 
 	province_government_modifier = {
 		not_parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_1
+		monthly_artisan_tax = resource_tier_1_main_income
 	}
 	province_government_modifier = {
 		parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_1_tribal
+		monthly_artisan_tax = resource_tier_1_main_income_tribal
 	}
 
 
 
+	market_modifier = {
+		trade_good_millet_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_millet
 		amount = basic_resource_need
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need
+				monthly_artisan_tax = resource_tier_2_main_income
 			}
 			province_government_modifier = {
 				parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need_tribal
+				monthly_artisan_tax = resource_tier_2_main_income_tribal
 			}
 		}
 	}
@@ -1315,9 +1319,11 @@ millet_distillery_1 = {
 
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_millet CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_new_building_modifier = yes
 	}
 }
@@ -1332,8 +1338,6 @@ millet_distillery_2 = {
 	}
 
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 
 	show_disabled = yes
@@ -1345,28 +1349,34 @@ millet_distillery_2 = {
 
 	province_government_modifier = {
 		not_parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_2
+		monthly_artisan_tax = resource_tier_2_main_income
 	}
 	province_government_modifier = {
 		parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_2_tribal
+		monthly_artisan_tax = resource_tier_2_main_income_tribal
 	}
 
 
 
+	market_modifier = {
+		trade_good_millet_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_millet
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need
+				monthly_artisan_tax = resource_tier_2_main_income
 			}
 			province_government_modifier = {
 				parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need_tribal
+				monthly_artisan_tax = resource_tier_2_main_income_tribal
 			}
 		}
 	}
@@ -1378,9 +1388,11 @@ millet_distillery_2 = {
 
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_millet CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 }
@@ -1395,8 +1407,6 @@ millet_distillery_3 = {
 	}
 
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 
 	show_disabled = yes
@@ -1408,28 +1418,34 @@ millet_distillery_3 = {
 
 	province_government_modifier = {
 		not_parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_3
+		monthly_artisan_tax = resource_tier_3_main_income
 	}
 	province_government_modifier = {
 		parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_3_tribal
+		monthly_artisan_tax = resource_tier_3_main_income_tribal
 	}
 
 
 
+	market_modifier = {
+		trade_good_millet_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_millet
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 3
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need
+				monthly_artisan_tax = resource_tier_2_main_income
 			}
 			province_government_modifier = {
 				parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need_tribal
+				monthly_artisan_tax = resource_tier_2_main_income_tribal
 			}
 		}
 	}
@@ -1441,9 +1457,11 @@ millet_distillery_3 = {
 
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_millet CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 }
@@ -1458,8 +1476,6 @@ millet_distillery_4 = {
 	}
 
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 
 	show_disabled = yes
@@ -1471,28 +1487,34 @@ millet_distillery_4 = {
 
 	province_government_modifier = {
 		not_parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_4
+		monthly_artisan_tax = resource_tier_4_main_income
 	}
 	province_government_modifier = {
 		parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_4_tribal
+		monthly_artisan_tax = resource_tier_4_main_income_tribal
 	}
 
 
 
+	market_modifier = {
+		trade_good_millet_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_millet
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 4
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need
+				monthly_artisan_tax = resource_tier_2_main_income
 			}
 			province_government_modifier = {
 				parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need_tribal
+				monthly_artisan_tax = resource_tier_2_main_income_tribal
 			}
 		}
 	}
@@ -1504,9 +1526,11 @@ millet_distillery_4 = {
 
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_millet CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 }
@@ -1521,8 +1545,6 @@ millet_distillery_5 = {
 	}
 
 	can_construct_showing_failures_only = {
-	
-		fs_province_technology_requirement_trigger = { TECHNOLOGY = construction LEVEL = 7 }
 	}
 
 	show_disabled = yes
@@ -1534,28 +1556,34 @@ millet_distillery_5 = {
 
 	province_government_modifier = {
 		not_parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_5
+		monthly_artisan_tax = resource_tier_5_main_income
 	}
 	province_government_modifier = {
 		parameter = government_is_tribal
-		monthly_agricultural_tax = millet_distillery_income_tier_5_tribal
+		monthly_artisan_tax = resource_tier_5_main_income_tribal
 	}
 
 
 
+	market_modifier = {
+		trade_good_millet_sell_price_mult = price_basic_building_1
+	}
 	trade_good_need = {
 		trade_good = trade_good_millet
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
 		modifiers = {
+			province_modifier = {
+				trade_good_spirits_production_add = 8
+			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need
+				monthly_artisan_tax = resource_tier_2_main_income
 			}
 			province_government_modifier = {
 				parameter = government_is_tribal
-				monthly_agricultural_tax = millet_distillery_income_per_millet_need_tribal
+				monthly_artisan_tax = resource_tier_2_main_income_tribal
 			}
 		}
 	}
@@ -1566,9 +1594,11 @@ millet_distillery_5 = {
 
 	ai_value = {
 		base = 10
+		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_millet CATEGORY = trade_category_cereals }
 		directive_to_build_economy_modifier = yes
 		ai_income_building_modifier = yes
+		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 }

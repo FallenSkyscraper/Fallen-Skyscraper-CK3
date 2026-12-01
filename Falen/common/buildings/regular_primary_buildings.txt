@@ -1,4 +1,4 @@
-# Need Types Used In This File
+﻿# Need Types Used In This File
 # - trade_good: trade_good_books_paper, trade_good_incense, trade_good_silk, trade_good_stone, trade_good_wine
 # - trade_good_category: trade_category_carpentry_supplies, trade_category_clothes
 #
@@ -4551,6 +4551,18 @@ pb_urban_housing_01 = {
 
 	next_building = pb_urban_housing_02
 
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = housing_comfort_need
+		culture_parameter = housing_spirits_demand
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+
 	ai_value = {
 		base = 10
 		#Do I have Food? If so build this.
@@ -4712,6 +4724,19 @@ pb_urban_housing_02 = {
 
 	next_building = pb_urban_housing_03
 
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = housing_comfort_need
+		culture_parameter = housing_spirits_demand
+		not_rite_parameter = alcohol_forbidden
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+
 	ai_value = {
 		base = 10
 		#Do I have Food? If so build this.
@@ -4859,6 +4884,19 @@ pb_urban_housing_03 = {
 
 	next_building = pb_urban_housing_04
 
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = housing_comfort_need
+		culture_parameter = housing_spirits_demand
+		not_rite_parameter = alcohol_forbidden
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+
 	ai_value = {
 		base = 10
 		#Do I have Food? If so build this.
@@ -4996,6 +5034,19 @@ pb_urban_housing_04 = {
 		trade_good = trade_good_cheese
 		amount = housing_comfort_need
 		culture_parameter = housing_cheese_demand
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = housing_comfort_popular_opinion
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_spirits
+		amount = housing_comfort_need
+		culture_parameter = housing_spirits_demand
+		not_rite_parameter = alcohol_forbidden
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
