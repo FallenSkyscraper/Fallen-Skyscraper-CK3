@@ -482,12 +482,14 @@ fs_constituency_pardon_effect = {
 		}
 		$TARGET$ = { remove_trait = fs_election_offender }
 		$PRESIDENT$ = { fs_constituency_pardon_stress_effect = yes }
-		$TARGET$ = {
-			send_interface_toast = {
-				type = event_toast_effect_neutral
-				title = fs_constituency_pardon_granted_title
-				left_icon = $PRESIDENT$
-				custom_tooltip = fs_constituency_pardon_granted_tt
+		hidden_effect = {
+			$TARGET$ = {
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = fs_constituency_pardon_granted_title
+					left_icon = $PRESIDENT$
+					custom_tooltip = fs_constituency_pardon_granted_tt
+				}
 			}
 		}
 	}

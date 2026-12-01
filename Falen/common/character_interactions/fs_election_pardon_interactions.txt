@@ -49,12 +49,14 @@ fs_request_election_pardon_interaction = {
 				scope:actor = { fs_constituency_pardon_target_trigger = yes }
 			}
 			scope:recipient = { fs_constituency_refuse_pardon_stress_effect = yes }
-			scope:actor = {
-				send_interface_toast = {
-					type = event_toast_effect_neutral
-					title = fs_constituency_pardon_refused_title
-					left_icon = scope:recipient
-					custom_tooltip = fs_constituency_pardon_refused_tt
+			hidden_effect = {
+				scope:actor = {
+					send_interface_toast = {
+						type = event_toast_effect_neutral
+						title = fs_constituency_pardon_refused_title
+						left_icon = scope:recipient
+						custom_tooltip = fs_constituency_pardon_refused_tt
+					}
 				}
 			}
 		}
