@@ -31,6 +31,10 @@
 			type = military_district
 			level = 2
 		}
+		district = {
+			type = entertainment_district
+			level = 3
+		}
 	}
 }
 931 = { # Dalseo
@@ -41,11 +45,24 @@
 			type = urban_housing_district
 			level = 4
 		}
+		district = {
+			type = guild_district
+			level = 3
+		}
 	}
 }
 928 = { # Seongseo
 	holding = church_holding
 	province_size = 3
+	districts = {
+		district = {
+			type = urban_housing_district
+			level = 2
+		}
+		district = {
+			type = market_district
+			level = 1
+		}
 }
 96 = { # Mutae
 	holding = city_holding
@@ -57,6 +74,10 @@
 		district = {
 			type = urban_housing_district
 			level = 2
+		}
+		district = {
+			type = market_district
+			level = 3
 		}
 	}
 	province_size = 4
@@ -87,10 +108,26 @@
 }
 2496 = { # Gongsan
 	holding = church_holding
+	districts = {
+		district = {
+			type = religious_community_district
+			level = 1
+		}
+	}
 }
 94 = { # Ansim(Banyawol)
 	holding = city_holding
 	province_size = 3
+	districts = {
+		district = {
+			type = urban_housing_district
+			level = 2
+		}
+		district = {
+			type = entertainment_district
+			level = 1
+		}
+	}
 }
 ### c_suseong
 930={#Suseong
@@ -111,6 +148,10 @@
 			type = patrician_district
 			level = 3
 		}
+		district = {
+			type = entertainment_district
+			level = 2
+		}
 	}
 }
 175 = {# Gachang
@@ -121,11 +162,11 @@
 	culture = daegu
 	rite = roman_rite
 	holding = castle_holding
-
+	province_size = 2
 	districts = {
 		district = {
 			type = rice_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -141,7 +182,7 @@
 	districts = {
 		district = {
 			type = cattle_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -150,6 +191,7 @@
 }
 778 = { # Wolbae
 	holding = city_holding
+	province_size = 2
 }
 ### c_hyeonpung
 2609={# Hyeonpung
@@ -160,7 +202,7 @@
 	districts = {
 		district = {
 			type = rice_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -180,7 +222,7 @@
 	culture = daegu
 	rite = roman_rite
 	holding = castle_holding
-
+	province_size = 2
 	districts = {
 		district = {
 			type = fruit_district
@@ -212,7 +254,7 @@
 	districts = {
 		district = {
 			type = honey_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -240,7 +282,7 @@
 	districts = {
 		district = {
 			type = honey_district
-			level = 1
+			level = 4
 		}
 	}
 }
@@ -266,7 +308,7 @@
 	districts = {
 		district = {
 			type = cattle_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -287,11 +329,23 @@
 	culture = daegu
 	rite = roman_rite
 	holding = castle_holding
-
+	province_size = 3
 	districts = {
 		district = {
 			type = rice_district
-			level = 1
+			level = 3
+		}
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = urban_housing_district
+			level = 2
+		}
+		district = {
+			type = walls_district
+			level = 2
 		}
 	}
 }
@@ -307,11 +361,15 @@
 	culture = daegu
 	rite = roman_rite
 	holding = castle_holding
-
+	province_size = 2
 	districts = {
 		district = {
 			type = fruit_district
-			level = 1
+			level = 3
+		}
+		district = {
+			type = villages_district
+			level = 2
 		}
 	}
 }
@@ -333,7 +391,7 @@
 	districts = {
 		district = {
 			type = cattle_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -354,13 +412,13 @@
 	districts = {
 		district = {
 			type = fruit_district
-			level = 1
+			level = 2
 		}
 	}
 }
 
 1151 = {	#Sobo
-	holding = none
+	holding = church_holding
 }
 1153 = {	#Hyoryeong
 	holding = none
@@ -391,5 +449,5 @@
 	holding = none
 }
 166 = {	#Goro
-	holding = none
+	holding = church_holding
 }
