@@ -191,7 +191,7 @@ mokpo_grand_market = {
 	character_modifier = {
 		martial = 1
 		stewardship_per_prestige_level = 1
-		all_tax_mult = 0.15
+		commerce_tax_mult = 0.25
 		monthly_prestige = 0.25
 	}
 	ai_value = {
@@ -201,7 +201,35 @@ mokpo_grand_market = {
 			free_district_slots > 0
 		}
 	}
-	
+	# kinda entrepot
+	market_modifier = {
+		trade_good_salt_sell_price_mult = entrepot_sell_price_tier_5
+		trade_good_slave_sell_price_mult = entrepot_sell_price_tier_5
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = entrepot_need_amount
+		
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 30
+		modifiers = {
+			province_modifier = {
+				trade_good_salt_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_slave
+		amount = entrepot_need_amount
+		
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 20
+		modifiers = {
+			province_modifier = {
+				trade_good_slave_production_flat = entrepot_need_amount
+			}
+		}
+	}
 	flag = duchy_building
 	
 	flag = travel_point_of_interest_economic
@@ -295,7 +323,46 @@ seoul_central_mosque = {
 			free_district_slots > 0
 		}
 	}
+	market_modifier = {
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+
 	flag = travel_point_of_interest_religious
+	flag = holy_building
+	flag = holy_building_islam
+	flag = religious_studies_location
+	market_rite_modifier = {
+		parameter = can_go_on_pilgrimage
+		trade_good_incense_sell_price_mult = holy_site_pilgrim_sell_price_mult
+		trade_good_oil_sell_price_mult = holy_site_pilgrim_sell_price_mult
+		trade_good_honey_sell_price_mult = holy_site_pilgrim_sell_price_mult
+		trade_good_ceramics_sell_price_mult = holy_site_pilgrim_sell_price_mult
+	}
+	market_rite_modifier = {
+		parameter = mandatory_pilgrimage
+		trade_good_incense_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
+		trade_good_oil_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
+		trade_good_honey_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
+		trade_good_ceramics_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
+	}
+	market_rite_modifier = {
+		parameter = mandatory_hajj
+		trade_good_incense_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
+		trade_good_oil_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
+		trade_good_honey_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
+		trade_good_ceramics_sell_price_mult = holy_site_mandatory_pilgrimage_sell_price_mult
+	}
 }
 
 #고대 핵 실험장(길주)
@@ -439,6 +506,46 @@ dosan_academy = {
 		province_size_baseline_add = 50
 	}
 	
+	market_modifier = {
+		trade_good_incense_sell_price_mult = special_building_need_sell_price
+		trade_good_books_paper_sell_price_mult = special_building_production_sell_price
+		trade_good_hemp_sell_price_mult = special_building_need_sell_price
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity_high
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = special_building_need_tax
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_hemp
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				control_baseline_add = -2
+			}
+			county_modifier = {
+				popular_opinion_add = 4
+			}
+		}
+	}
 	ai_value = {
 		base = 8
 		modifier = { # Fill all building slots before going for special buildings
