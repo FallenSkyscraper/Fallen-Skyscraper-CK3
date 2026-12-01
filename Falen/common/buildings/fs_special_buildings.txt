@@ -41,8 +41,7 @@ seoul_metropolis_01 = {
         building_requirement_tribal = no
     }
 	cost = { gold = 2000 }
-	
-	levy = 100
+
 	province_modifier = {
 		monthly_urban_tax = 5
 		fort_level = 2
@@ -55,7 +54,18 @@ seoul_metropolis_01 = {
 		hostile_raid_time = 0.5
 		levy_size = 0.3
 	}
-	
+	trade_good_need = {
+		trade_good_category = trade_category_fuel
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+				popular_opinion_add = 4
+			}
+		}
+	}
 	ai_value = {
 		base = 100
 		modifier = { # Fill all building slots before going for special buildings
@@ -66,6 +76,47 @@ seoul_metropolis_01 = {
 	
 	#type = special
 
+	flag = travel_point_of_interest_economic
+}
+# Ordinary building-chain upgrade: universities keep their special-building slot.
+seoul_metropolis_02 = {
+	type_icon = "icon_building_guild_halls.dds"
+	can_construct_potential = { has_variable = fs_seoul_project_building_installation }
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = 7
+		fort_level = 2
+		garrison_size = 0.5
+		travel_danger = -20
+		province_size_baseline_add = 800
+	}
+	county_modifier = {
+		prosperity_growth_factor = 0.25
+		urban_tax_mult = 0.1
+		hostile_raid_time = 0.5
+		levy_size = 0.3
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_fuel
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 10
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+				popular_opinion_add = 4
+			}
+		}
+	}
+	ai_value = {
+		base = 100
+		modifier = { # Fill all building slots before going for special buildings
+			factor = 0
+			free_district_slots > 0
+		}
+	}
+	
 	flag = travel_point_of_interest_economic
 }
 

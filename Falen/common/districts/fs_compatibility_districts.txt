@@ -1,27 +1,20 @@
 ﻿# Existing custom building chains retain their slot category.
 # History-only regular districts cannot be constructed in other provinces.
 
-salt_farm_00_district = {
-	primary_building = salt_farm_00
-	type = regular
-	background = { reference = "gfx/interface/illustrations/holding_types/city_western.dds" }
-	can_construct_potential = { always = no }
-}
-
-seoul_metropolis_01_district = {
+seoul_metropolis_district = {
 	primary_building = seoul_metropolis_01
 	type = regular
 	background = { reference = "gfx/interface/illustrations/holding_types/city_western.dds" }
 	can_construct_potential = { always = no }
 }
 
-hanyang_city_01_district = {
+hanyang_city_district = {
 	primary_building = hanyang_city_01
 	type = duchy_capital
 	background = { reference = "gfx/interface/illustrations/holding_types/city_western.dds" }
 }
 
-seoul_national_university_01_district = {
+seoul_national_university_district = {
 	can_construct_potential = {
 		OR = {
 			this = province:50
@@ -175,14 +168,14 @@ chungbuk_university_district = {
 	background = { reference = "gfx/interface/illustrations/holding_types/city_western.dds" }
 }
 
-Incheon_Port_00_district = {
+incheon_port_district = {
 	primary_building = Incheon_Port_00
 	type = regular
 	background = { reference = "gfx/interface/illustrations/holding_types/city_western.dds" }
 	can_construct_potential = { always = no }
 }
 
-Busan_Port_00_district = {
+busan_port_district = {
 	primary_building = Busan_Port_00
 	type = regular
 	background = { reference = "gfx/interface/illustrations/holding_types/city_western.dds" }

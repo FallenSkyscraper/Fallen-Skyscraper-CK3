@@ -2,10 +2,90 @@ trade_category_fuel = {
 	need = yes
 	color = { 0.35 0.40 0.45 1 }
 	trade_goods = { trade_good_coal }
+	per_level_interval = {
+		trade_category_fuel_sell_price_mult = 0.001
+	}
+	milestone_interval = {
+		every_level = 5
+		trade_category_carpentry_supplies_buy_price_mult = -0.00375
+		trade_category_fuel_xp_gain_mult = -0.15
+	}
+	milestone_interval = {
+		every_level = 10
+		trade_category_base_metals_xp_gain_mult = 0.1
+		trade_category_base_metals_sell_price_mult = 0.005
+	}
+	milestone_interval = {
+		every_level = 25
+		health = 0.1
+	}
+	levels = {
+		l1 = {} l2 = {} l3 = {} l4 = {} l5 = {}
+		l6 = {} l7 = {} l8 = {} l9 = {} l10 = {}
+		l11 = {} l12 = {} l13 = {} l14 = {} l15 = {}
+		l16 = {} l17 = {} l18 = {} l19 = {} l20 = {}
+		l21 = {} l22 = {} l23 = {} l24 = {} l25 = {}
+		l26 = {} l27 = {} l28 = {} l29 = {} l30 = {}
+		l31 = {} l32 = {} l33 = {} l34 = {} l35 = {}
+		l36 = {} l37 = {} l38 = {} l39 = {} l40 = {}
+		l41 = {} l42 = {} l43 = {} l44 = {} l45 = {}
+		l46 = {} l47 = {} l48 = {} l49 = {} l50 = {}
+		l51 = {} l52 = {} l53 = {} l54 = {} l55 = {}
+		l56 = {} l57 = {} l58 = {} l59 = {} l60 = {}
+		l61 = {} l62 = {} l63 = {} l64 = {} l65 = {}
+		l66 = {} l67 = {} l68 = {} l69 = {} l70 = {}
+		l71 = {} l72 = {} l73 = {} l74 = {} l75 = {}
+		l76 = {} l77 = {} l78 = {} l79 = {} l80 = {}
+		l81 = {} l82 = {} l83 = {} l84 = {} l85 = {}
+		l86 = {} l87 = {} l88 = {} l89 = {} l90 = {}
+		l91 = {} l92 = {} l93 = {} l94 = {} l95 = {}
+		l96 = {} l97 = {} l98 = {} l99 = {} l100 = {}
+	}
 }
 
 trade_category_slaves = {
 	need = yes
 	color = { 0.55 0.43 0.32 1 }
 	trade_goods = { trade_good_slave }
+	per_level_interval = {
+		trade_category_slaves_sell_price_mult = 0.001
+	}
+	milestone_interval = {
+		every_level = 5
+		trade_category_salt_buy_price_mult = -0.00375
+		trade_category_slaves_xp_gain_mult = -0.15
+	}
+	milestone_interval = {
+		every_level = 10
+		dread_gain_mult = 0.1
+		popular_opinion_add = -1
+		enemy_hostile_scheme_success_chance_add = -5
+	}
+	milestone_interval = {
+		every_level = 25
+		monthly_piety_gain = -1
+		dread_baseline_add = 10
+	}
+	levels = {
+		l1 = {} l2 = {} l3 = {} l4 = {} l5 = {}
+		l6 = {} l7 = {} l8 = {} l9 = {} l10 = {}
+		l11 = {} l12 = {} l13 = {} l14 = {} l15 = {}
+		l16 = {} l17 = {} l18 = {} l19 = {} l20 = {}
+		l21 = {} l22 = {} l23 = {} l24 = {} l25 = {}
+		l26 = {} l27 = {} l28 = {} l29 = {} l30 = {}
+		l31 = {} l32 = {} l33 = {} l34 = {} l35 = {}
+		l36 = {} l37 = {} l38 = {} l39 = {} l40 = {}
+		l41 = {} l42 = {} l43 = {} l44 = {} l45 = {}
+		l46 = {} l47 = {} l48 = {} l49 = {} l50 = {}
+		l51 = {} l52 = {} l53 = {} l54 = {} l55 = {}
+		l56 = {} l57 = {} l58 = {} l59 = {} l60 = {}
+		l61 = {} l62 = {} l63 = {} l64 = {} l65 = {}
+		l66 = {} l67 = {} l68 = {} l69 = {} l70 = {}
+		l71 = {} l72 = {} l73 = {} l74 = {} l75 = {}
+		l76 = {} l77 = {} l78 = {} l79 = {} l80 = {}
+		l81 = {} l82 = {} l83 = {} l84 = {} l85 = {}
+		l86 = {} l87 = {} l88 = {} l89 = {} l90 = {}
+		l91 = {} l92 = {} l93 = {} l94 = {} l95 = {}
+		l96 = {} l97 = {} l98 = {} l99 = {} l100 = {}
+	}
 }

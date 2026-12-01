@@ -40,7 +40,7 @@ fs_seoul_complete_restoration_effect = {
 	scope:province = {
 		set_variable = { name = fs_seoul_project_building_installation value = yes }
 		every_built_regular_district = {
-			limit = { district_type = district_type:seoul_metropolis_01_district }
+			limit = { district_type = district_type:seoul_metropolis_district }
 			add_building = seoul_metropolis_02
 		}
 		remove_variable = fs_seoul_project_building_installation

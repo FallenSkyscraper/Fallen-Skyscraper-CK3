@@ -100,11 +100,6 @@ republic_government = {
 	royal_court = none
 	min_appointment_tier = county
 
-	can_move_realm_capital = {
-		# Not allowed to move the capital if it's in the de jure capital
-		capital_county != primary_title.title_capital_county
-	}
-
 	vassal_contract_group = republic_vassal
 
 	character_modifier = {

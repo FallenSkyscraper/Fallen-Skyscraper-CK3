@@ -132,6 +132,7 @@ seoul_national_university_02 = {
 	province_modifier = {
 		monthly_civic_tax = 3
 		fort_level = good_building_fort_level_tier_1
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	county_modifier = {
 		civic_tax_mult = 0.15
@@ -140,15 +141,55 @@ seoul_national_university_02 = {
 		prosperity_growth_factor = 0.25
 		prosperity_growth = 0.1
 	}
-	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		OR = { has_variable = fs_seoul_project_building_installation scope:holder.culture = { has_innovation = innovation_university } }
@@ -228,20 +269,59 @@ yonsei_university = {
 		cultural_head_fascination_mult = 0.05
 		monthly_dynasty_prestige = 0.25
 	}
-	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		OR = { has_variable = fs_seoul_project_building_installation scope:holder.culture = { has_innovation = innovation_university } }
@@ -321,20 +401,59 @@ dongguk_university = {
 		cultural_head_fascination_mult = 0.05
 		monthly_dynasty_prestige = 0.25
 	}
-	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		OR = { has_variable = fs_seoul_project_building_installation scope:holder.culture = { has_innovation = innovation_university } }
@@ -414,20 +533,59 @@ sogang_university = {
 		cultural_head_fascination_mult = 0.05
 		monthly_dynasty_prestige = 0.25
 	}
-	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		OR = { has_variable = fs_seoul_project_building_installation scope:holder.culture = { has_innovation = innovation_university } }
@@ -507,20 +665,59 @@ sungkyunkwan_university = {
 		cultural_head_fascination_mult = 0.05
 		monthly_dynasty_prestige = 0.25
 	}
-	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		OR = { has_variable = fs_seoul_project_building_installation scope:holder.culture = { has_innovation = innovation_university } }
@@ -600,20 +797,59 @@ korea_university = {
 		cultural_head_fascination_mult = 0.05
 		monthly_dynasty_prestige = 0.25
 	}
-	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		OR = { has_variable = fs_seoul_project_building_installation scope:holder.culture = { has_innovation = innovation_university } }
@@ -692,20 +928,59 @@ kyunghee_university = {
 		cultural_head_fascination_mult = 0.05
 		monthly_dynasty_prestige = 0.25
 	}
-	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		OR = { has_variable = fs_seoul_project_building_installation scope:holder.culture = { has_innovation = innovation_university } }
@@ -774,19 +1049,59 @@ kyungpook_national_university = {
 		monthly_dynasty_prestige = 0.25
 	}
 	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		scope:holder.culture = { has_innovation = innovation_university }
@@ -853,19 +1168,59 @@ pusan_national_university = {
 		monthly_dynasty_prestige = 0.25
 	}
 	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		scope:holder.culture = { has_innovation = innovation_university }
@@ -932,19 +1287,59 @@ POSTECH = {
 		monthly_dynasty_prestige = 0.25
 	}
 	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 }
 
 #안동 태학
@@ -1006,20 +1401,59 @@ andong_taehak = {
 		cultural_head_fascination_mult = 0.05
 		monthly_dynasty_prestige = 0.25
 	}
-	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 }
 
 #경상대
@@ -1081,20 +1515,59 @@ gyeongsang_university = {
 		cultural_head_fascination_mult = 0.05
 		monthly_dynasty_prestige = 0.25
 	}
-	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		scope:holder.culture = { has_innovation = innovation_university }
@@ -1163,19 +1636,59 @@ KAIST = {
 		monthly_dynasty_prestige = 0.25
 	}
 	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
 		}
 	}
 	flag = travel_point_of_interest_learning
+	flag = special_university
 }
 
 #충북대
@@ -1238,19 +1751,60 @@ chungbuk_university = {
 		monthly_dynasty_prestige = 0.25
 	}
 	
-	county_modifier = {
-		prosperity_growth_factor = 0.1
-		prosperity_growth = 0.1
+	province_modifier = {
+		province_size_baseline_add = special_building_province_size_baseline
 	}
 	
 	ai_value = {
-		base = 8
+		base = 9
 		modifier = { # Fill all building slots before going for special buildings
 			factor = 0
-			free_district_slots > 0
+			free_building_slots > 0
+		}
+		ai_special_district_modifier = { LEVEL = 1 }
+	}
+
+	character_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		trade_competitiveness_mult = roman_law_university_competitiveness_value
+	}
+
+	province_culture_modifier = {
+		parameter = roman_law_university_bonuses
+		popular_opinion_add = roman_law_university_popular_opinion_value
+	}
+	market_modifier = {
+		trade_category_books_sell_price_mult = special_building_need_sell_price
+		trade_good_leather_sell_price_mult = special_building_need_sell_price
+	}
+	
+
+	trade_good_need = {
+		trade_good_category = trade_category_books
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth_factor = special_building_need_prosperity
+			}
 		}
 	}
+
+	trade_good_need = {
+		trade_good = trade_good_leather
+		amount = special_building_need_amount
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			county_modifier = {
+				prosperity_growth = special_building_need_prosperity
+			}
+		}
+	}
+	
 	flag = travel_point_of_interest_learning
+	flag = special_university
 
 	can_construct_showing_failures_only = {
 		scope:holder.culture = { has_innovation = innovation_university }
