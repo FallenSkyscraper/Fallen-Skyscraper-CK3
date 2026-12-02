@@ -65,6 +65,8 @@ huscarl = {
 
 landsknecht = {
 	type = pikemen
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 30
 	toughness = 24
@@ -130,6 +132,8 @@ longbowmen = {
 
 goedendag = {
 	type = skirmishers
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 13
 	toughness = 18
@@ -155,6 +159,8 @@ goedendag = {
 
 gendarme = {
 	type = heavy_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 125
 	toughness = 40
@@ -195,6 +201,8 @@ gendarme = {
 
 chasseur = {
 	type = light_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 40
 	toughness = 15
@@ -234,6 +242,8 @@ chasseur = {
 
 picchieri = {
 	type = pikemen
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 40
 	toughness = 24
@@ -291,6 +301,7 @@ condottieri = {
 	}
 
 	can_recruit = {
+		culture = { has_cultural_parameter = unlock_innovation_condottieri }
 		has_gdp_dlc_trigger = yes
 		AND = {
 			fs_character_technology_requirement_trigger = {
@@ -312,6 +323,8 @@ condottieri = {
 
 praetorian = {
 	type = heavy_infantry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 60
 	toughness = 30
@@ -337,6 +350,8 @@ praetorian = {
 
 caballero = {
 	type = light_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 22
 	toughness = 16
@@ -465,6 +480,8 @@ cataphract = {
 
 hobelar = {
 	type = light_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 22
 	toughness = 15
@@ -502,6 +519,8 @@ hobelar = {
 
 schiltron = {
 	type = pikemen
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 36
 	toughness = 28
@@ -767,6 +786,8 @@ archers_of_the_nile = { #Nile Archers
 
 paiks = { #Indian Footmen - carrying bows but also swords and spears.
 	type = archers
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 28
 	toughness = 16
@@ -1091,6 +1112,8 @@ mountaineer = {
 
 sahel_horsemen = {
 	type = light_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 22
 	toughness = 15
@@ -1166,6 +1189,8 @@ guinea_warrior = { #AKA Guinean uplander
 
 sarawit = { #AKA Ethiopian mountaineer
 	type = heavy_infantry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 32
 	toughness = 26
@@ -1312,6 +1337,8 @@ palace_guards = {
 
 shenbigong = {
 	type = archers
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 44
 	toughness = 18
@@ -1352,6 +1379,8 @@ shenbigong = {
 
 guanch_vaulter = {
 	type = skirmishers
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 10
 	toughness = 12
@@ -1385,6 +1414,8 @@ guanch_vaulter = {
 
 teulu = {
 	type = light_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 
 	damage = 25
 	toughness = 25
@@ -1407,22 +1438,7 @@ teulu = {
 		gunpowder = 1
 	}
 
-	can_recruit = {
-		culture = {
-			OR = {
-				this = culture:welsh
-				this = culture:cumbrian
-				any_parent_culture_or_above = {
-					OR = {
-						this = culture:welsh
-						this = culture:cumbrian
-					}
-					has_cultural_pillar = heritage_brythonic
-				}
-			}
-		}
-	}
-	
+
 	buy_cost = { gold = teulu_recruitment_cost }
 	low_maintenance_cost = { gold = teulu_low_maint_cost }
 	high_maintenance_cost = { gold = teulu_high_maint_cost }

@@ -21,6 +21,8 @@
 
 camel_rider = {
 	type = camel_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 22
 	toughness = 15
@@ -61,6 +63,8 @@ camel_rider = {
 
 war_elephant = {
 	type = elephant_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 	
 	damage = 250
 	toughness = 50
@@ -94,16 +98,7 @@ war_elephant = {
 	high_maintenance_cost = { gold = war_elephant_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_bankrupting
 	
-	can_recruit = {
-		OR = {
-			AND = {
-				culture ?= { has_innovation = innovation_elephantry }
-				NOT = { has_government = landless_adventurer_government }
-			}
-			domicile ?= { has_domicile_parameter = camp_reinforce_elephant_regiments_anywhere }
-		}
-	}
-	
+
 	stack = 25
 	hired_stack_size = 10
 	ai_quality = { value = culture_ai_weight_elephants }

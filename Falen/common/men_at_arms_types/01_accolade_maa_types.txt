@@ -446,16 +446,9 @@ accolade_maa_crossbowers = {
 
 accolade_maa_cameliers = {
 	type = camel_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 
-	can_recruit = {
-		any_accolade = {
-			accolade_attribute_level = {
-				type = camelry_attribute
-				level >= 2
-			}
-		}
-		NOT = { exists = scope:title }
-	}
 
 	max_regiments = 1
 	
@@ -492,7 +485,6 @@ accolade_maa_cameliers = {
 	provision_cost = @provisions_cost_cavalry_moderate
 	
 	stack = 100
-	allowed_in_hired_troops = no
 	ai_quality = {
 		value = culture_ai_weight_camels
 		add = 75
@@ -504,19 +496,9 @@ accolade_maa_cameliers = {
 
 accolade_maa_elephantiers = {
 	type = elephant_cavalry
+	special_recruit_only = yes
+	allowed_in_hired_troops = no
 
-	can_recruit = {
-		any_accolade = {
-			accolade_attribute_level = {
-				type = elephantry_attribute
-				level >= 2
-			}
-		}
-		NOT = {
-			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
-		}
-		NOT = { exists = scope:title }
-	}
 
 	max_regiments = 1
 	
@@ -554,7 +536,6 @@ accolade_maa_elephantiers = {
 	
 	stack = 25
 	hired_stack_size = 10
-	allowed_in_hired_troops = no
 	ai_quality = {
 		value = culture_ai_weight_elephants
 		add = 100
