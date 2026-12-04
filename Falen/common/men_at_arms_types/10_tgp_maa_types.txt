@@ -44,7 +44,7 @@ emishi_horse_archers = {
 	}
 
 	can_recruit = {
-		culture = { has_cultural_parameter = unlock_emishi_horse_archers_units }
+		valid_for_maa_trigger = { PARAMETER = unlock_emishi_horse_archers_units }
 	}
 
 	buy_cost = { gold = light_cavalry_recruitment_cost }
@@ -362,6 +362,7 @@ zhanmadao_infantry = {
 			vassal_contract_has_flag = celestial_province_military
 			vassal_contract_has_flag = celestial_province_protectorate
 			is_independent_ruler = yes
+			NOT = { government_has_flag = government_is_celestial }
 		}
 		NOT = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }

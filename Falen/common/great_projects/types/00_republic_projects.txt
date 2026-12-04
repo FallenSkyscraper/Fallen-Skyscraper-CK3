@@ -502,13 +502,40 @@ gdp_republic_great_plaza_project = {
 				is_planning_great_project = gdp_republic_great_plaza_project
 			}
 		}
-		capital_province = { has_great_district = no }
+		capital_province = { gdp_great_plaza_valid_great_district_trigger = { RULER = root } }
 	}
 
 	is_location_valid = {
 		scope:province = {
 			is_county_capital = yes
-			has_great_district = no
+			gdp_great_plaza_valid_great_district_trigger = { RULER = root }
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
+			trigger_if = {
+				limit = { province_has_district = great_project_cathedral_01_district }
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					NOT = {
+						any_great_project_in_province = {
+							OR = {
+								great_project_type = pam_cathedral_02
+								great_project_type = pam_cathedral_03
+							}
+							great_project_construction_phase_is = in_progress
+						}
+					}
+				}
+			}
 			custom_tooltip = {
 				text = GREAT_PROJECT_CAN_PLAN
 				NOT = {
@@ -522,10 +549,12 @@ gdp_republic_great_plaza_project = {
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { gdp_great_plaza_valid_great_district_trigger = { RULER = scope:owner } }
+	}
 
 	cost = {
-		treasury_or_gold = great_project_base_starting_cost
+		treasury_or_gold = great_plaza_project_base_starting_cost
 	}
 
 	construction_time = {
@@ -573,7 +602,24 @@ gdp_republic_great_plaza_project = {
 
 	on_complete = {
 		scope:province ?= {
-			add_great_district = republic_great_plaza_district
+			if = {
+				limit = { province_has_district = great_project_cathedral_01_district }
+				custom_tooltip = gdp_great_plaza_replaces_cathedral_warning_tt
+				hidden_effect = { gdp_great_plaza_replace_cathedral_effect = yes }
+				set_great_district = republic_great_plaza_district
+			}
+			else_if = {
+				limit = { province_has_district = mandala_capital_01_district }
+				custom_tooltip = gdp_great_plaza_replaces_mandala_warning_tt
+				set_great_district = republic_great_plaza_district
+				if = {
+					limit = { has_ruined_great_district = yes }
+					rebuild_great_district = yes
+				}
+			}
+			else = {
+				add_great_district = republic_great_plaza_district
+			}
 		}
 	}
 
@@ -581,7 +627,7 @@ gdp_republic_great_plaza_project = {
 		# Mandatory Contributions
 		recruit_architects = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -613,7 +659,7 @@ gdp_republic_great_plaza_project = {
 		}
 		manage_paperwork = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -646,7 +692,7 @@ gdp_republic_great_plaza_project = {
 		}
 		labor = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -676,7 +722,7 @@ gdp_republic_great_plaza_project = {
 		}
 		materials = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -728,7 +774,7 @@ gdp_republic_great_plaza_project = {
 		}
 		plan_logistics = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -776,7 +822,7 @@ gdp_republic_great_plaza_project = {
 		}
 		fund_institution = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -876,15 +922,29 @@ gdp_republic_expand_great_plaza_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
-		treasury_or_gold = great_project_base_starting_cost
+		treasury_or_gold = great_plaza_project_base_starting_cost
 	}
 
 	construction_time = {
@@ -930,7 +990,7 @@ gdp_republic_expand_great_plaza_project = {
 		# Mandatory Contributions
 		recruit_architects = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -962,7 +1022,7 @@ gdp_republic_expand_great_plaza_project = {
 		}
 		manage_paperwork = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -1034,7 +1094,7 @@ gdp_republic_expand_great_plaza_project = {
 		}
 		labor = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -1064,7 +1124,7 @@ gdp_republic_expand_great_plaza_project = {
 		}
 		materials = {
 			cost = {
-				treasury_or_gold = great_project_base_contribution_cost
+				treasury_or_gold = great_plaza_project_base_contribution_cost
 			}
 
 			contributor_cooldown = 0
@@ -1203,12 +1263,26 @@ gdp_republic_great_plaza_loggia_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -2023,12 +2097,26 @@ gdp_republic_great_plaza_statute_hall_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -2867,12 +2955,26 @@ gdp_republic_great_plaza_council_chamber_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -3694,12 +3796,26 @@ gdp_republic_great_plaza_debt_office_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -4473,12 +4589,26 @@ gdp_republic_great_plaza_civic_hospital_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -5260,12 +5390,26 @@ gdp_republic_great_plaza_weigh_house_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -6041,12 +6185,26 @@ gdp_republic_great_plaza_clock_tower_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -6811,12 +6969,26 @@ gdp_republic_great_plaza_civic_ward_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -7609,12 +7781,26 @@ gdp_republic_great_plaza_league_chapter_house_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -8377,12 +8563,26 @@ gdp_republic_great_plaza_podesta_residence_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -9164,12 +9364,26 @@ gdp_republic_great_plaza_fountain_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -9953,12 +10167,26 @@ gdp_republic_great_plaza_saint_sanctuary_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost
@@ -10741,12 +10969,26 @@ gdp_republic_great_plaza_basilica_project = {
 					}
 				}
 			}
+			trigger_if = {
+				limit = {
+					any_great_project_in_province = {
+						great_project_type = pam_cathedral_01
+						great_project_construction_phase_is = in_progress
+					}
+				}
+				custom_tooltip = {
+					text = no_cathedral_upgrade_in_progress_tt
+					always = no
+				}
+			}
 		}
 	}
 
 	owner = province_owner
 
-	is_valid = {}
+	is_valid = {
+		scope:province = { province_has_district = republic_great_plaza_district }
+	}
 
 	cost = {
 		treasury_or_gold = great_plaza_building_base_starting_cost

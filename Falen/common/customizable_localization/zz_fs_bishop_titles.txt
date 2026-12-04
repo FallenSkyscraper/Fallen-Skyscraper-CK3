@@ -420,7 +420,7 @@ GetActualBishopTitle = {
 	# Japanese Buddhism
 	text = {
 		trigger = {
-			liege.culture = { has_cultural_pillar = language_japonic }
+			liege.culture ?= { has_cultural_pillar = language_japonic }
 			religion = religion:buddhism_religion
 		}
 		localization_key = councillor_court_chaplain_japanese_buddhism_religion
@@ -518,10 +518,28 @@ GetActualBishopTitle = {
 		localization_key = councillor_court_chaplain_buddhist_korean_empire
 	}
 
+	# Muism
+	text = {
+		trigger = {
+			is_female = no
+			liege.culture ?= { has_cultural_pillar = language_korean }
+			religion = religion:muism_religion
+		}
+		localization_key = councillor_court_chaplain_korean_muism_religion_male
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			liege.culture ?= { has_cultural_pillar = language_korean }
+			religion = religion:muism_religion
+		}
+		localization_key = councillor_court_chaplain_korean_muism_religion_female
+	}
+
 	# Viet Buddhism
 	text = {
 		trigger = {
-			liege.culture = { has_cultural_pillar = language_vietnamese }
+			liege.culture ?= { has_cultural_pillar = language_vietnamese }
 			religion = religion:buddhism_religion
 		}
 		localization_key = councillor_court_chaplain_buddhist_viet

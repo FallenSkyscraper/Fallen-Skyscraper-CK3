@@ -909,7 +909,7 @@ ointment_maker_1 = { #Requires lvl 5 of main Building (Scouring House)
 		ai_resource_building_need_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wool }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_new_building_modifier = yes
 	}
@@ -964,7 +964,7 @@ ointment_maker_2 = { #
 		ai_resource_building_need_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wool }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -991,6 +991,8 @@ textiles_wool_building_1 = {
 	}
 	market_modifier = {
 		trade_good_wool_sell_price_mult = price_textiles_building_1
+		trade_good_alum_sell_price_mult = price_textiles_building_1
+		trade_good_dyes_sell_price_mult = price_textiles_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_wool
@@ -1009,6 +1011,28 @@ textiles_wool_building_1 = {
 			}
 		}
 	}
+
+	trade_good_need = {
+		trade_good = trade_good_alum
+		amount = textiles_alum_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = textiles_wool_building_2
@@ -1018,7 +1042,7 @@ textiles_wool_building_1 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wool }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_new_building_modifier = yes
 	}
@@ -1048,6 +1072,8 @@ textiles_wool_building_2 = {
 	}
 	market_modifier = {
 		trade_good_wool_sell_price_mult = price_textiles_building_1
+		trade_good_alum_sell_price_mult = price_textiles_building_1
+		trade_good_dyes_sell_price_mult = price_textiles_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_wool
@@ -1068,6 +1094,32 @@ textiles_wool_building_2 = {
 			}
 		}
 	}
+
+	trade_good_need = {
+		trade_good = trade_good_alum
+		amount = textiles_alum_dyes_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = textiles_wool_building_3
@@ -1076,7 +1128,7 @@ textiles_wool_building_2 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wool }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1106,6 +1158,8 @@ textiles_wool_building_3 = {
 	}
 	market_modifier = {
 		trade_good_wool_sell_price_mult = price_textiles_building_1
+		trade_good_alum_sell_price_mult = price_textiles_building_1
+		trade_good_dyes_sell_price_mult = price_textiles_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_wool
@@ -1126,6 +1180,32 @@ textiles_wool_building_3 = {
 			}
 		}
 	}
+
+	trade_good_need = {
+		trade_good = trade_good_alum
+		amount = textiles_alum_dyes_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = textiles_wool_building_4
@@ -1134,7 +1214,7 @@ textiles_wool_building_3 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wool }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -1164,6 +1244,8 @@ textiles_wool_building_4 = {
 	}
 	market_modifier = {
 		trade_good_wool_sell_price_mult = price_textiles_building_1
+		trade_good_alum_sell_price_mult = price_textiles_building_1
+		trade_good_dyes_sell_price_mult = price_textiles_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_wool
@@ -1184,6 +1266,32 @@ textiles_wool_building_4 = {
 			}
 		}
 	}
+
+	trade_good_need = {
+		trade_good = trade_good_alum
+		amount = textiles_alum_dyes_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = textiles_wool_building_5
@@ -1192,7 +1300,7 @@ textiles_wool_building_4 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wool }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1222,6 +1330,8 @@ textiles_wool_building_5 = {
 	}
 	market_modifier = {
 		trade_good_wool_sell_price_mult = price_textiles_building_1
+		trade_good_alum_sell_price_mult = price_textiles_building_1
+		trade_good_dyes_sell_price_mult = price_textiles_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_wool
@@ -1242,6 +1352,32 @@ textiles_wool_building_5 = {
 			}
 		}
 	}
+
+	trade_good_need = {
+		trade_good = trade_good_alum
+		amount = textiles_alum_dyes_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = textiles_alum_dyes_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_textiles_production_mult = textiles_mult_per_alum_dyes_need
+				prosperity_growth = textiles_prosperity_per_alum_dyes_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -1249,7 +1385,7 @@ textiles_wool_building_5 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wool }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1260,6 +1396,7 @@ textiles_wool_building_5 = {
 # Needs: trade_good_wool x1 -> province: inverted_prosperity_per_province_size_level
 rug_weaving_1 = {
 	construction_time = construction_time_6_months
+	district_level_requirement = 3
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1278,7 +1415,7 @@ rug_weaving_1 = {
 		amount = basic_resource_need
 		modifiers = {
 			province_modifier = {
-				inverted_prosperity_per_province_size_level = 0.001
+				inverted_prosperity_per_province_size_level = 0.0025
 			}
 		}
 	}
@@ -1300,7 +1437,7 @@ rug_weaving_1 = {
 # Needs: trade_good_wool x2 -> province: inverted_prosperity_per_province_size_level
 rug_weaving_2 = {
 	construction_time = construction_time_9_months
-	district_level_requirement = 2
+	district_level_requirement = 3
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1324,7 +1461,7 @@ rug_weaving_2 = {
 
 		modifiers = {
 			province_modifier = {
-				inverted_prosperity_per_province_size_level = 0.001
+				inverted_prosperity_per_province_size_level = 0.0025
 			}
 		}
 	}
@@ -1369,7 +1506,7 @@ rug_weaving_3 = {
 
 		modifiers = {
 			province_modifier = {
-				inverted_prosperity_per_province_size_level = 0.001
+				inverted_prosperity_per_province_size_level = 0.0025
 			}
 		}
 	}
@@ -1414,7 +1551,7 @@ rug_weaving_4 = {
 
 		modifiers = {
 			province_modifier = {
-				inverted_prosperity_per_province_size_level = 0.001
+				inverted_prosperity_per_province_size_level = 0.0025
 			}
 		}
 	}
@@ -1459,7 +1596,7 @@ rug_weaving_5 = {
 
 		modifiers = {
 			province_modifier = {
-				inverted_prosperity_per_province_size_level = 0.001
+				inverted_prosperity_per_province_size_level = 0.0025
 			}
 		}
 	}
@@ -1476,6 +1613,7 @@ rug_weaving_5 = {
 
 wool_oil_finishing_1 = {
 	construction_time = construction_time_6_months
+	district_level_requirement = 5
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1514,6 +1652,7 @@ wool_oil_finishing_1 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_oil CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
+		ai_income_from_input_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_new_building_modifier = yes
 	}
@@ -1521,7 +1660,7 @@ wool_oil_finishing_1 = {
 
 wool_oil_finishing_2 = {
 	construction_time = construction_time_9_months
-	district_level_requirement = 2
+	district_level_requirement = 5
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1563,6 +1702,7 @@ wool_oil_finishing_2 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_oil CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
+		ai_income_from_input_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1612,6 +1752,7 @@ wool_oil_finishing_3 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_oil CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
+		ai_income_from_input_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -1661,6 +1802,7 @@ wool_oil_finishing_4 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_oil CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
+		ai_income_from_input_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1709,6 +1851,7 @@ wool_oil_finishing_5 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_oil CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
+		ai_income_from_input_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_textiles }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1923,7 +2066,7 @@ wool_cheesemaker_1 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_salt CATEGORY = trade_category_salt }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_new_building_modifier = yes
 	}
@@ -1981,7 +2124,7 @@ wool_cheesemaker_2 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_salt CATEGORY = trade_category_salt }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -2039,7 +2182,7 @@ wool_cheesemaker_3 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_salt CATEGORY = trade_category_salt }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -2097,7 +2240,7 @@ wool_cheesemaker_4 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_salt CATEGORY = trade_category_salt }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -2154,7 +2297,7 @@ wool_cheesemaker_5 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_salt CATEGORY = trade_category_salt }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_cheese CATEGORY = trade_category_comforts }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}

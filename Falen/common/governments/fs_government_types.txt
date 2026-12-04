@@ -3,17 +3,21 @@
 military_government = {
 	government_rules = {
 		rulers_should_have_dynasty = yes		
-		regiments_prestige_as_gold = yes#상비군 구매시 명성 사용여부
+		regiments_prestige_as_gold = yes
+		dynasty_named_realms = no
 		allow_accolades = yes
 		affected_by_prosperity = no
+		treasury = yes
+		replace_gold_cost_by_treasury = yes
+		disable_regnal_numbers = yes
 	}
-	#court_generate_commanders = yes#궁정에 지휘관 생성?
 	supply_limit_mult_for_others = -0.3#다른 정부체제의 남작령에 진입시 보급한계제한
 
-	royal_court = any
+	royal_court = none
 
-	primary_holding = castle_holding#수도 백작령으로 둬야하는 남작령 종류
-	required_county_holdings = { castle_holding city_holding church_holding tribal_holding }#남작령 생성시 요구사항
+	primary_holding = castle_holding
+	valid_holdings = { metropolis_holding }
+	required_county_holdings = { castle_holding city_holding church_holding tribal_holding }
 	
 	# vassal_contract = { military_government_obligations }
 	
@@ -29,17 +33,18 @@ military_government = {
 		government_is_military
 		government_is_settled
 		government_is_settled_non_tribal
-		government_uses_royal_court
 		government_uses_domain_limit
+		government_has_treasury
+		government_uses_military_budget
 	}
 	color = hsv{ 130 45 55 }
-	build_queue_reserve_categories = { gold prestige }
+	build_queue_reserve_categories = { gold prestige treasury }
 }
 ## 해양 제국
 maritime_government = {
 	government_rules = {
-		rulers_should_have_dynasty = yes#지배자는 가문을 가져야함
-		dynasty_named_realms = no#가문이 해당 백작령 이름으로 정해진다.
+		rulers_should_have_dynasty = yes
+		dynasty_named_realms = no
 		legitimacy = yes
 		allow_accolades = yes
 		disable_regnal_numbers = yes
@@ -50,12 +55,11 @@ maritime_government = {
 
 	primary_holding = castle_holding#수도 백작령으로 둬야하는 남작령 종류
 	valid_holdings = { metropolis_holding }
-	required_county_holdings = { castle_holding city_holding church_holding }#남작령 생성시 요구사항
- 	supply_limit_mult_for_others = -0.3#다른 정부체제의 남작령에 진입시 보급한계제한
+	required_county_holdings = { castle_holding city_holding church_holding }
+ 	supply_limit_mult_for_others = -0.3
 	primary_cultures = { sinan }
 	fallback = 3
 	
-	# 다음부터 징세 징병관련 할 때 vassal_contracts 폴더에 military 혹은 페더, 혹은 리퍼블릭 형식으로 암튼 같은 방식으로 제작할것
 	vassal_contract_group = feudal_vassal_group
 	possible_grant_vassal_governments = { theocracy_government ecclesiastical_government koreanism_government }
 	character_modifier = {
@@ -71,6 +75,8 @@ maritime_government = {
 	# Use flags instead of government_has_flag for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_maritime
+		government_is_feudal
+		government_has_regal_household_district
 		government_is_settled
 		government_is_settled_non_tribal
 		government_uses_legitimacy
@@ -83,7 +89,7 @@ maritime_government = {
 	build_queue_reserve_categories = { gold }
 }
 
-## Seoul Special City
+## 서울특별시
 seoul_government = {
 	government_rules = {
 		create_cadet_branches = yes
@@ -126,6 +132,7 @@ seoul_government = {
 	flags = {
 		government_is_seoul
 		government_is_feudal
+		government_has_regal_household_district
 		government_is_settled
 		government_is_settled_non_tribal
 		government_uses_legitimacy
@@ -133,6 +140,7 @@ seoul_government = {
 		government_uses_domain_limit
 		government_has_influence
 		has_special_house_aspirations
+		government_has_house_ambitions
 	}
 
 	currency_levels_cap = {
@@ -193,6 +201,8 @@ secular_republic_government = {
 	# Use flags instead of government_has_flag for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_secular_republic
+		government_is_feudal
+		government_has_regal_household_district
 		government_is_settled
 		government_is_settled_non_tribal
 		government_uses_royal_court
@@ -239,10 +249,7 @@ oligarchic_republic_government = { ## DEPRECATED
 	royal_court = none
 	min_appointment_tier = county
 
-	can_move_realm_capital = {
-		# Not allowed to move the capital if it's in the de jure capital
-		capital_county != primary_title.title_capital_county
-	}
+	can_move_realm_capital = {}
 
 	vassal_contract_group = republic_vassal
 
@@ -250,7 +257,7 @@ oligarchic_republic_government = { ## DEPRECATED
 		men_at_arms_cap = -1
 		men_at_arms_limit = -2
 		mercenary_hire_limit = 2
-		monthly_popular_opinion_change = 0.1
+		monthly_popular_opinion_change_when_below_baseline_add = 0.1
 		prestige_standalone_gain_mult = -0.5
 		title_creation_cost_mult = 0.5
 
@@ -313,6 +320,8 @@ slavery_government = {
 	# Use flags instead of government_has_flag for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_slavery
+		government_is_feudal
+		government_has_regal_household_district
 		government_is_settled
 		government_is_settled_non_tribal
 		government_uses_royal_court
@@ -324,7 +333,6 @@ slavery_government = {
 }
 ### 신정제 계통 ###
 ## 한국교 헌정
-# Reuse ecclesiastical mechanics while keeping Koreanism a distinct government.
 koreanism_government = {
 	government_rules = {
 		inherit_from_dynastic_government = no
@@ -341,7 +349,7 @@ koreanism_government = {
 	royal_court = landed
 
 	primary_holding = church_holding
-	valid_holdings = { castle_holding tribal_holding nomad_holding herder_holding temple_citadel_holding }
+	valid_holdings = { castle_holding tribal_holding nomad_holding herder_holding temple_citadel_holding metropolis_holding }
 	required_county_holdings = { church_holding castle_holding city_holding }
 
 	ai = {

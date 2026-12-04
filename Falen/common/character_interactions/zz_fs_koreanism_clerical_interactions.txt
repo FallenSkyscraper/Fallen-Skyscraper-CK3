@@ -352,9 +352,9 @@ request_ecclesiastical_title_creation_interaction = {
 						government_has_flag = government_is_ecclesiastical
 					}
 				}
-				add_hook = {
-					type = loyalty_hook
-					target = scope:new_ecclesiastical_holder
+				add_hook_if_possible_default_length_effect = {
+					TARGET = scope:new_ecclesiastical_holder
+					TYPE = loyalty_hook
 				}
 			}
 		}

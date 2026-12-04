@@ -59,6 +59,15 @@ great_project_earthquake = {
 	on_complete = {
 		natural_disaster_great_project_save_scopes_effect = yes
 		scope:owner = {
+			if = {
+				limit = { is_ai = no }
+				scope:situation = {
+					add_to_variable_list = {
+						name = natural_disaster_pending_recovery_events
+						target = prev
+					}
+				}
+			}
 			trigger_event = natural_disaster.4001
 		}
 		scope:situation = {							
@@ -67,6 +76,12 @@ great_project_earthquake = {
 					limit = { 
 						is_ai = no
 						is_vassal_or_below_of = scope:owner
+					}
+					scope:situation = {
+						add_to_variable_list = {
+							name = natural_disaster_pending_recovery_events
+							target = prev
+						}
 					}
 					trigger_event = natural_disaster.4002
 				}
@@ -1704,6 +1719,15 @@ great_project_flood = {
 	on_complete = {
 		natural_disaster_great_project_save_scopes_effect = yes
 		scope:owner = {
+			if = {
+				limit = { is_ai = no }
+				scope:situation = {
+					add_to_variable_list = {
+						name = natural_disaster_pending_recovery_events
+						target = prev
+					}
+				}
+			}
 			trigger_event = natural_disaster.4001
 		}
 		scope:situation = {							
@@ -1712,6 +1736,12 @@ great_project_flood = {
 					limit = { 
 						is_ai = no
 						is_vassal_or_below_of = scope:owner
+					}
+					scope:situation = {
+						add_to_variable_list = {
+							name = natural_disaster_pending_recovery_events
+							target = prev
+						}
 					}
 					trigger_event = natural_disaster.4002
 				}

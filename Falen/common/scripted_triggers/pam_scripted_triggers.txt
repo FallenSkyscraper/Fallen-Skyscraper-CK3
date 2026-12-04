@@ -850,6 +850,39 @@ is_valid_cathedral_clerical_region_capital_trigger = {
 	}
 }
 
+pam_cathedral_valid_great_district_trigger = {
+	trigger_if = {
+		limit = {
+			$RULER$ ?= { is_ai = no }
+			province_has_district = republic_great_plaza_district
+		}
+		custom_tooltip = {
+			text = pam_cathedral_no_great_plaza_project_in_progress_tt
+			NOT = {
+				any_great_project_in_province = {
+					gdp_is_great_plaza_building_project_trigger = yes
+					great_project_construction_phase_is = in_progress
+				}
+			}
+		}
+	}
+	trigger_else = {
+		has_great_district = no
+		trigger_if = {
+			limit = {
+				any_great_project_in_province = {
+					great_project_type = gdp_republic_great_plaza_project
+					great_project_construction_phase_is = in_progress
+				}
+			}
+			custom_tooltip = {
+				text = pam_cathedral_no_great_plaza_project_in_progress_tt
+				always = no
+			}
+		}
+	}
+}
+
 is_valid_cathedral_spot_in_province_trigger = {
 	custom_tooltip = {
 		text = no_under_construction_or_same_level_great_project_cathedral_building_tt
@@ -864,7 +897,7 @@ is_valid_cathedral_spot_in_province_trigger = {
 			}
 		}
 	}
-	has_great_district = no
+	pam_cathedral_valid_great_district_trigger = { RULER = root }
 }
 
 has_cathedral_great_project_building_trigger = {
@@ -4854,11 +4887,11 @@ pam_valid_excommunication_target_trigger = {
 	}
 }
 actor_incite_holy_war_shown_trigger = {
-	is_ruler = yes
 	OR = {
 		government_has_flag = government_is_ecclesiastical
 		this = religious_head_or_challenger
 	}
+	is_ruler = yes
 	faith = {
 		NOR = {
 			has_doctrine_parameter = holy_wars_forbidden
@@ -4869,76 +4902,11 @@ actor_incite_holy_war_shown_trigger = {
 incite_holy_war_title_can_be_picked_trigger = {
 	tier <= tier_kingdom
 	tier >= tier_county
-	is_landless_type_title = no
-	any_in_de_jure_hierarchy = {
-		tier = tier_county
-		holder ?= {
-			target_is_same_character_or_above = $RECIPIENT$
-		}
+	save_temporary_scope_as = incite_holy_war_title
+	scope:puppet_or_actor = {
+		incite_holy_war_inciter_has_piety_for_target_trigger = { TITLE = scope:incite_holy_war_title }
 	}
-	trigger_if = {
-		limit = {
-			exists = $SECONDARY$
-		}
-		any_in_de_jure_hierarchy = {
-			tier = tier_county
-			holder ?= {
-				target_is_same_character_or_above = $RECIPIENT$
-			}
-			OR = {
-				holder.top_liege = $SECONDARY$.top_liege
-				any_title_to_title_neighboring_and_across_water_county = {
-					holder.top_liege = $SECONDARY$.top_liege
-				}
-			}
-		}
-	}
-	trigger_if = {
-		limit = {
-			tier >= tier_kingdom
-		}
-		custom_tooltip = {
-			text = piety_too_low_target_kingdom_tt
-			scope:puppet_or_actor = { piety_level >= 4 }
-		}
-	}
-	trigger_if = {
-		limit = {
-			tier >= tier_duchy
-		}
-		custom_tooltip = {
-			text = piety_too_low_target_duchy_tt
-			scope:puppet_or_actor = { piety_level >= 3 }
-		}
-	}
-	trigger_if = {
-		limit = {
-			scope:puppet_or_actor = {
-				is_at_war_with = $RECIPIENT$
-			}
-		}
-		custom_tooltip = {
-			text = not_at_war_for_target_title_or_above_tt
-			scope:puppet_or_actor = {
-				NOT = {
-					any_character_war = {
-						casus_belli = {
-							any_target_title = {
-								OR = {
-									any_this_title_or_de_jure_above = {
-										this = scope:target
-									}
-									any_in_de_jure_hierarchy = {
-										this = scope:target
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+	incite_holy_war_title_is_valid_target_trigger = { RECIPIENT = $RECIPIENT$ SECONDARY = $SECONDARY$ }
 }
 
 valid_claim_war_incited_attacker_trigger = {
@@ -5075,138 +5043,17 @@ claim_war_incited_attacker_can_be_picked_trigger = {
 incite_claim_war_title_can_be_picked_trigger = {
 	tier <= tier_kingdom
 	tier >= tier_county
-	is_landless_type_title = no
-	holder ?= {
-		target_is_same_character_or_above = $RECIPIENT$
+	save_temporary_scope_as = incite_claim_war_title
+	scope:puppet_or_actor = {
+		incite_war_inciter_has_piety_for_target_trigger = { TITLE = scope:incite_claim_war_title }
 	}
-	trigger_if = {
-		limit = {
-			exists = $SECONDARY$
-		}
-		custom_tooltip = {
-			text = sponsored_claim_war_attacker_must_have_claim_tt
-			$SECONDARY$ = { has_claim_on = scope:target }
-		}
-	}
-	trigger_else = {
-		custom_tooltip = {
-			text = sponsored_claim_war_someone_must_have_claim_tt
-			any_claimant = {
-				valid_claim_war_incited_attacker_trigger = { RECIPIENT = $RECIPIENT$ }
-			}
-		}
-	}
-	trigger_if = {
-		limit = {
-			tier >= tier_kingdom
-		}
-		custom_tooltip = {
-			text = piety_too_low_target_kingdom_tt
-			scope:puppet_or_actor = { piety_level >= 4 }
-		}
-	}
-	trigger_if = {
-		limit = {
-			tier >= tier_duchy
-		}
-		custom_tooltip = {
-			text = piety_too_low_target_duchy_tt
-			scope:puppet_or_actor = { piety_level >= 3 }
-		}
-	}
-	trigger_if = {
-		limit = {
-			scope:puppet_or_actor = {
-				is_at_war_with = $RECIPIENT$
-			}
-		}
-		custom_tooltip = {
-			text = not_at_war_for_target_title_or_above_tt
-			scope:puppet_or_actor = {
-				NOT = {
-					any_character_war = {
-						casus_belli = {
-							any_target_title = {
-								OR = {
-									any_this_title_or_de_jure_above = {
-										this = scope:target
-									}
-									any_in_de_jure_hierarchy = {
-										this = scope:target
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+	incite_claim_war_title_is_valid_target_trigger = { RECIPIENT = $RECIPIENT$ SECONDARY = $SECONDARY$ }
 }
 incite_holy_war_ai_invalidation_trigger = {
-	#One condition must be true, and none of the NOR true
-	OR = {
-		$SECONDARY$ = { ai_zeal >= 80 }
-		$SECONDARY$ = { ai_boldness >= 100 }
-		#Being forced to (despite having precariously comparable mil strength)
-		scope:use_hook ?= yes
-		trigger_if = {
-			limit = {
-				exists = $SECONDARY$
-			}
-			AND = {
-				scope:fund_war ?= yes
-				scope:puppet_or_actor.major_gold_value >= $SECONDARY$.monumental_gold_value
-			}
-		}
-		AND = {
-			scope:join_war ?= yes
-			scope:puppet_or_actor.current_military_strength >= $RECIPIENT$.half_current_military_strength
-		}
-		#Can probably win
-		trigger_if = {
-			limit = {
-				exists = $SECONDARY$
-			}
-			current_military_strength <= $SECONDARY$.seventy_percent_of_current_military_strength
-		}
-		scope:puppet_or_actor = { is_allied_to = $SECONDARY$ }
-		AND = {
-			scope:puppet_or_actor.house.house_head ?= scope:puppet_or_actor
-			$SECONDARY$.house ?= scope:puppet_or_actor.house
-		}
-		$SECONDARY$ = {
-			has_relation_best_friend = scope:puppet_or_actor
-		}
-		AND = {
-			$SECONDARY$ = {
-				target_is_liege_or_above = scope:puppet_or_actor
-				has_dread_level_towards = {
-					target = scope:puppet_or_actor
-					level >= 2
-				}
-			}
-		}
-	}
+	incite_war_ai_invalidation_trigger = { RECIPIENT = $RECIPIENT$ SECONDARY = $SECONDARY$ }
 	$SECONDARY$ = {
 		NOR = {
-			ai_zeal < -80
-			opinion = {
-				target = scope:puppet_or_actor
-				value <= -90
-			}
-			opinion = {
-				target = $RECIPIENT$
-				value >= 75
-			}
-			has_any_good_relationship_with_character_trigger = { CHARACTER = $RECIPIENT$ }
 			rite = { rite_has_parameter = holy_wars_forbidden }
-			any_personal_tenet = {
-				OR = {
-					this = tenet:tenet_pacifism
-					this = tenet:tenet_dharmic_pacifism
-				}
-			}
 			AND = {
 				scope:puppet_or_actor = {
 					NOT = { rite = $SECONDARY$.rite }
@@ -5225,31 +5072,6 @@ incite_holy_war_ai_invalidation_trigger = {
 						}
 					}
 				}
-			}
-			$RECIPIENT$ = {
-				has_trait = greatest_of_khans
-			}
-			scope:target ?= {
-				NOT = {
-					tier = tier_county
-				}
-				any_de_jure_county = {
-					count >= 4
-					holder = {
-						target_is_same_character_or_above = $RECIPIENT$
-					}
-					any_county_province = {
-						is_county_capital = yes
-						OR = {
-							has_holding_type = nomad_holding
-							has_holding_type = herder_holding
-						}
-					}
-				}
-			}
-			has_dread_level_towards = {
-				target = $RECIPIENT$
-				level >= 2
 			}
 		}
 	}
@@ -7663,6 +7485,305 @@ can_create_faith_holy_site_authority_trigger = {
 					value > 0
 				}
 			}
+		}
+	}
+}
+
+incite_holy_war_title_is_valid_target_trigger = {
+	tier <= tier_kingdom
+	tier >= tier_county
+	is_landless_type_title = no
+	save_temporary_scope_as = incite_holy_war_title
+	trigger_if = {
+		limit = {
+			exists = $SECONDARY$
+		}
+		any_in_de_jure_hierarchy = {
+			tier = tier_county
+			holder ?= {
+				target_is_same_character_or_above = $RECIPIENT$
+			}
+			OR = {
+				holder.top_liege = $SECONDARY$.top_liege
+				any_title_to_title_neighboring_and_across_water_county = {
+					holder.top_liege = $SECONDARY$.top_liege
+				}
+			}
+		}
+	}
+	trigger_else = {
+		any_in_de_jure_hierarchy = {
+			tier = tier_county
+			holder ?= {
+				target_is_same_character_or_above = $RECIPIENT$
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			scope:puppet_or_actor = {
+				is_at_war_with = $RECIPIENT$
+			}
+		}
+		custom_tooltip = {
+			text = not_at_war_for_target_title_or_above_tt
+			scope:puppet_or_actor = {
+				NOT = {
+					any_character_war = {
+						casus_belli = {
+							any_target_title = {
+								OR = {
+									any_this_title_or_de_jure_above = {
+										this = scope:incite_holy_war_title
+									}
+									any_in_de_jure_hierarchy = {
+										this = scope:incite_holy_war_title
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+incite_holy_war_inciter_has_christian_church_discount_trigger = {
+	# Falen does not load the Christian Church situation.
+	always = no
+}
+
+incite_holy_war_inciter_has_piety_for_target_trigger = {
+	trigger_if = {
+		limit = { incite_holy_war_inciter_has_christian_church_discount_trigger = yes }
+		trigger_if = {
+			limit = {
+				$TITLE$ ?= {
+					tier >= tier_kingdom
+				}
+			}
+			custom_tooltip = {
+				text = piety_too_low_target_kingdom_special_tt
+				piety_level >= 3
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				$TITLE$ ?= {
+					tier >= tier_duchy
+				}
+			}
+			custom_tooltip = {
+				text = piety_too_low_target_duchy_special_tt
+				piety_level >= 2
+			}
+		}
+		trigger_else = {
+			piety_level >= 1
+		}
+	}
+	trigger_else = {
+		incite_war_inciter_has_piety_for_target_trigger = { TITLE = $TITLE$ }
+	}
+}
+
+incite_claim_war_title_is_valid_target_trigger = {
+	tier <= tier_kingdom
+	tier >= tier_county
+	is_landless_type_title = no
+	save_temporary_scope_as = incite_claim_war_title
+	holder ?= {
+		target_is_same_character_or_above = $RECIPIENT$
+	}
+	trigger_if = {
+		limit = {
+			exists = $SECONDARY$
+		}
+		custom_tooltip = {
+			text = sponsored_claim_war_attacker_must_have_claim_tt
+			$SECONDARY$ = { has_claim_on = scope:incite_claim_war_title }
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = sponsored_claim_war_someone_must_have_claim_tt
+			any_claimant = {
+				valid_claim_war_incited_attacker_trigger = { RECIPIENT = $RECIPIENT$ }
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			scope:puppet_or_actor = {
+				is_at_war_with = $RECIPIENT$
+			}
+		}
+		custom_tooltip = {
+			text = not_at_war_for_target_title_or_above_tt
+			scope:puppet_or_actor = {
+				NOT = {
+					any_character_war = {
+						casus_belli = {
+							any_target_title = {
+								OR = {
+									any_this_title_or_de_jure_above = {
+										this = scope:incite_claim_war_title
+									}
+									any_in_de_jure_hierarchy = {
+										this = scope:incite_claim_war_title
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+incite_war_inciter_has_piety_for_target_trigger = {
+	trigger_if = {
+		limit = {
+			$TITLE$ ?= {
+				tier >= tier_kingdom
+			}
+		}
+		custom_tooltip = {
+			text = piety_too_low_target_kingdom_tt
+			piety_level >= 4
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			$TITLE$ ?= {
+				tier >= tier_duchy
+			}
+		}
+		custom_tooltip = {
+			text = piety_too_low_target_duchy_tt
+			piety_level >= 3
+		}
+	}
+	trigger_else = {
+		piety_level >= 2
+	}
+}
+
+incite_war_ai_invalidation_trigger = {
+	#One condition must be true, and none of the NOR true
+	OR = {
+		$SECONDARY$ = { ai_zeal >= 80 }
+		$SECONDARY$ = { ai_boldness >= 100 }
+		#Being forced to (despite having precariously comparable mil strength)
+		scope:use_hook ?= yes
+		trigger_if = {
+			limit = {
+				exists = $SECONDARY$
+			}
+			AND = {
+				scope:fund_war ?= yes
+				scope:puppet_or_actor.major_gold_value >= $SECONDARY$.monumental_gold_value
+			}
+		}
+		AND = {
+			scope:join_war ?= yes
+			scope:puppet_or_actor.current_military_strength >= $RECIPIENT$.half_current_military_strength
+		}
+		#Can probably win
+		trigger_if = {
+			limit = {
+				exists = $SECONDARY$
+			}
+			current_military_strength <= $SECONDARY$.seventy_percent_of_current_military_strength
+		}
+		scope:puppet_or_actor = { is_allied_to = $SECONDARY$ }
+		AND = {
+			scope:puppet_or_actor.house.house_head ?= scope:puppet_or_actor
+			$SECONDARY$.house ?= scope:puppet_or_actor.house
+		}
+		$SECONDARY$ = {
+			has_relation_best_friend = scope:puppet_or_actor
+		}
+		AND = {
+			$SECONDARY$ = {
+				target_is_liege_or_above = scope:puppet_or_actor
+				has_dread_level_towards = {
+					target = scope:puppet_or_actor
+					level >= 2
+				}
+			}
+		}
+	}
+	$SECONDARY$ = {
+		NOR = {
+			ai_zeal < -80
+			opinion = {
+				target = scope:puppet_or_actor
+				value <= -90
+			}
+			opinion = {
+				target = $RECIPIENT$
+				value >= 75
+			}
+			has_any_good_relationship_with_character_trigger = { CHARACTER = $RECIPIENT$ }
+			any_personal_tenet = {
+				OR = {
+					this = tenet:tenet_pacifism
+					this = tenet:tenet_dharmic_pacifism
+				}
+			}
+			$RECIPIENT$ = {
+				has_trait = greatest_of_khans
+			}
+			scope:target ?= {
+				NOT = {
+					tier = tier_county
+				}
+				any_de_jure_county = {
+					count >= 4
+					holder = {
+						target_is_same_character_or_above = $RECIPIENT$
+					}
+					any_county_province = {
+						is_county_capital = yes
+						OR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+				}
+			}
+			has_dread_level_towards = {
+				target = $RECIPIENT$
+				level >= 2
+			}
+		}
+	}
+}
+
+can_lift_excommunication_interaction_trigger = {
+	$EXCOMMUNICATED$ = {
+		has_trait = excommunicated
+		save_temporary_scope_as = excommunicated_temp
+	}
+	$LIFTER$ = {
+		save_temporary_scope_as = lifter_temp
+		#Pope or Bishop
+		OR = {
+			AND = {
+				is_clergy = yes
+				is_ruler = yes
+				highest_held_title_tier >= tier_duchy
+			}
+			religious_head_or_challenger ?= scope:lifter_temp
+		}
+		NOT = { religious_head_or_challenger ?= scope:excommunicated_temp }
+		faith ?= {
+			has_doctrine = doctrine_spiritual_head
+			faith_has_sacraments_central_trigger = yes
+			this = scope:excommunicated_temp.faith
 		}
 	}
 }

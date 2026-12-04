@@ -734,7 +734,7 @@ spice_apothecary_1 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_new_building_modifier = yes
 	}
@@ -801,7 +801,7 @@ spice_apothecary_2 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -868,7 +868,7 @@ spice_apothecary_3 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -935,7 +935,7 @@ spice_apothecary_4 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1000,7 +1000,7 @@ spice_apothecary_5 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_medicaments }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1442,7 +1442,6 @@ comfit_maker_5 = {
 garbler_office_1 = {
 
 	construction_time = construction_time_6_months
-	district_level_requirement = 3
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1487,7 +1486,7 @@ garbler_office_1 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_new_building_modifier = yes
 	}
 
@@ -1496,7 +1495,7 @@ garbler_office_1 = {
 garbler_office_2 = {
 
 	construction_time = construction_time_9_months
-	district_level_requirement = 3
+	district_level_requirement = 2
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1542,7 +1541,7 @@ garbler_office_2 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
@@ -1597,7 +1596,7 @@ garbler_office_3 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
@@ -1652,7 +1651,7 @@ garbler_office_4 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 
@@ -1706,7 +1705,7 @@ garbler_office_5 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_spices }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 

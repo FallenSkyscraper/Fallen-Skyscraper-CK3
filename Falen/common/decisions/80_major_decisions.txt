@@ -1453,7 +1453,9 @@ repay_loan_decision = {
 	}
 
 	is_valid_showing_failures_only = {
-		is_available = yes
+		is_available_quick = {
+			imprisoned = no
+		}
 		gold >= var:loan_amount_owed
 	}
 

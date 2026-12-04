@@ -22,24 +22,17 @@ drinks_alcohol_trigger = {
 
 faith_forbids_alcohol_trigger = {
 	OR = {
-		religion = religion:islam_religion # Prohibited by khamr, a prohibition against intoxicants
-		religion = religion:jainism_religion # Prohibited along with the consumption of any fermented food
+		rite = { rite_has_parameter = alcohol_forbidden }
 		AND = {
 			has_trait = zealous
 			religion = religion:buddhism_religion # Discouraged as it disrupts progress along the eightfold path
 		}
-		faith = faith:mandaean_faith # Whoever drinks wine in a tavern, he will be torn to pieces with toothed saws
 	}
 }
 
 # If you need to check if a county drinks alcohol.
 faith_only_forbids_alcohol_trigger = {
-	OR = {
-		religion = religion:islam_religion # Prohibited by khamr, a prohibition against intoxicants
-		religion = religion:jainism_religion # Prohibited along with the consumption of any fermented food
-		religion = religion:buddhism_religion # Discouraged as it disrupts progress along the eightfold path
-		this = faith:mandaean_faith # Whoever drinks wine in a tavern, he will be torn to pieces with toothed saws
-	}
+	rite = { rite_has_parameter = alcohol_forbidden }
 }
 
 holder_or_above_is_player_of_culture = {

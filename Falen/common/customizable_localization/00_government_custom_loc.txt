@@ -1305,6 +1305,12 @@ GetFollowerOrVassal = {
 		localization_key = associate
 	}
 	text = {
+		trigger = {
+			is_landless_administrative = yes
+		}
+		localization_key = courtier
+	}
+	text = {
 		trigger = { always = no }
 		localization_key = vassal
 		fallback = yes

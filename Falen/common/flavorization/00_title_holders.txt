@@ -6391,6 +6391,9 @@ baron_feudal_male = {
 	tier = barony
 	priority = 5
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 baron_feudal_female = {
 	type = character
@@ -6399,12 +6402,18 @@ baron_feudal_female = {
 	tier = barony
 	priority = 5
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 barony_feudal = {
 	type = title
 	tier = barony
 	priority = 5
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 count_feudal_male = {
 	type = character
@@ -6413,6 +6422,9 @@ count_feudal_male = {
 	tier = county
 	priority = 16
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 count_feudal_female = {
 	type = character
@@ -6421,12 +6433,18 @@ count_feudal_female = {
 	tier = county
 	priority = 16
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 county_feudal = {
 	type = title
 	tier = county
 	priority = 16
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 duke_feudal_male = {
 	type = character
@@ -6435,6 +6453,9 @@ duke_feudal_male = {
 	tier = duchy
 	priority = 26
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 duke_feudal_female = {
 	type = character
@@ -6443,12 +6464,18 @@ duke_feudal_female = {
 	tier = duchy
 	priority = 26
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 duchy_feudal = {
 	type = title
 	tier = duchy
 	governments = { feudal_government maritime_government }
 	priority = 27
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 # Independent dukes of certain culture groups are known as Petty Kings instead of Dukes
 duke_feudal_independent = {
@@ -6518,6 +6545,9 @@ king_feudal_male = {
 	tier = kingdom
 	priority = 46
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 king_feudal_female = {
 	type = character
@@ -6526,12 +6556,18 @@ king_feudal_female = {
 	tier = kingdom
 	priority = 46
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 kingdom_feudal = {
 	type = title
 	tier = kingdom
 	priority = 46
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 emperor_feudal_male = {
 	type = character
@@ -6540,6 +6576,9 @@ emperor_feudal_male = {
 	tier = empire
 	priority = 101
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 emperor_feudal_female = {
 	type = character
@@ -6548,12 +6587,18 @@ emperor_feudal_female = {
 	tier = empire
 	priority = 101
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 empire_feudal = {
 	type = title
 	tier = empire
 	priority = 101
 	governments = { feudal_government maritime_government }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
 }
 
  #Default Republic tiers
@@ -6565,6 +6610,7 @@ baron_republic_male = {
 	priority = 7
 	flavourization_rules = { 
 		top_liege = no
+		spouse_takes_title = no
 	}
 	governments = { republic_government oligarchic_republic_government }
 }
@@ -6576,6 +6622,7 @@ baron_republic_female = {
 	priority = 7
 	flavourization_rules = { 
 		top_liege = no
+		spouse_takes_title = no
 	}
 	governments = { republic_government oligarchic_republic_government }
 }
@@ -6596,6 +6643,7 @@ count_republic_male = {
 	priority = 17
 	flavourization_rules = { 
 		top_liege = no
+		spouse_takes_title = no
 	}
 	governments = { republic_government oligarchic_republic_government }
 }
@@ -6607,6 +6655,7 @@ count_republic_female = {
 	priority = 17
 	flavourization_rules = { 
 		top_liege = no
+		spouse_takes_title = no
 	}
 	governments = { republic_government oligarchic_republic_government }
 }
@@ -6627,6 +6676,7 @@ duke_republic_male = {
 	priority = 27
 	flavourization_rules = { 
 		top_liege = no
+		spouse_takes_title = no
 	}
 	governments = { republic_government oligarchic_republic_government }
 }
@@ -6638,6 +6688,7 @@ duke_republic_female = {
 	priority = 27
 	flavourization_rules = { 
 		top_liege = no
+		spouse_takes_title = no
 	}
 	governments = { republic_government oligarchic_republic_government }
 }
@@ -6657,6 +6708,9 @@ king_republic_male = {
 	tier = kingdom
 	priority = 47
 	governments = { republic_government oligarchic_republic_government }
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
 }
 king_republic_female = {
 	type = character
@@ -6665,6 +6719,9 @@ king_republic_female = {
 	tier = kingdom
 	priority = 47
 	governments = { republic_government oligarchic_republic_government }
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
 }
 kingdom_republic = {
 	type = title
@@ -6683,6 +6740,7 @@ emperor_republic_male = {
 	priority = 102
 	flavourization_rules = { 
 		top_liege = no
+		spouse_takes_title = no
 	}
 	governments = { republic_government oligarchic_republic_government }
 }
@@ -6694,6 +6752,7 @@ emperor_republic_female = {
 	priority = 102
 	flavourization_rules = { 
 		top_liege = no
+		spouse_takes_title = no
 	}
 	governments = { republic_government oligarchic_republic_government }
 }
@@ -6704,6 +6763,117 @@ empire_republic = {
 		top_liege = no
 	}
 	priority = 102
+	governments = { republic_government oligarchic_republic_government }
+}
+
+spouse_republic_baron_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 6
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_baron_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 6
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_count_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 16
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_count_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 16
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_duke_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 26
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_duke_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 26
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_king_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 46
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_king_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 46
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_emperor_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 101
+	flavourization_rules = {
+		top_liege = no
+	}
+	governments = { republic_government oligarchic_republic_government }
+}
+spouse_republic_emperor_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 101
+	flavourization_rules = {
+		top_liege = no
+	}
 	governments = { republic_government oligarchic_republic_government }
 }
 #Default Merchant Republic tiers
@@ -7167,6 +7337,9 @@ baron_clan_male = {
 	tier = barony
 	priority = 6
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 baron_clan_female = {
 	type = character
@@ -7175,12 +7348,18 @@ baron_clan_female = {
 	tier = barony
 	priority = 6
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 barony_clan = {
 	type = title
 	tier = barony
 	priority = 6
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 count_clan_male = {
 	type = character
@@ -7189,6 +7368,9 @@ count_clan_male = {
 	tier = county
 	priority = 16
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 count_clan_female = {
 	type = character
@@ -7197,12 +7379,18 @@ count_clan_female = {
 	tier = county
 	priority = 16
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 county_clan = {
 	type = title
 	tier = county
 	priority = 16
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 duke_clan_male = {
 	type = character
@@ -7211,6 +7399,9 @@ duke_clan_male = {
 	tier = duchy
 	priority = 26
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 duke_clan_female = {
 	type = character
@@ -7219,12 +7410,18 @@ duke_clan_female = {
 	tier = duchy
 	priority = 26
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 duchy_clan = {
 	type = title
 	tier = duchy
 	priority = 26
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 king_clan_male = {
 	type = character
@@ -7233,6 +7430,9 @@ king_clan_male = {
 	tier = kingdom
 	priority = 46
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 king_clan_female = {
 	type = character
@@ -7241,12 +7441,18 @@ king_clan_female = {
 	tier = kingdom
 	priority = 46
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 kingdom_clan = {
 	type = title
 	tier = kingdom
 	priority = 46
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 emperor_clan_male = {
 	type = character
@@ -7255,6 +7461,9 @@ emperor_clan_male = {
 	tier = empire
 	priority = 101
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 emperor_clan_female = {
 	type = character
@@ -7263,12 +7472,18 @@ emperor_clan_female = {
 	tier = empire
 	priority = 101
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 empire_clan = {
 	type = title
 	tier = empire
 	priority = 101
 	governments = { clan_government }
+	flavourization_rules = {
+		top_liege = no
+	}
 }
 
  #Default Tribal / Nomadic tiers

@@ -176,6 +176,7 @@ trade_category_meat = {
 	milestone_interval = {
 		every_level = 10
 		trade_capacity_add = 2
+		monthly_income_from_trade_mult = 0.01
 	}
 	milestone_interval = {
 		every_level = 25
@@ -318,6 +319,7 @@ trade_category_clothes = {
 	}
 	milestone_interval = {
 		every_level = 5
+		domicile_monthly_gold_add = 0.05
 		trade_category_clothes_xp_gain_mult = -0.15
 	}
 	milestone_interval = {
@@ -508,17 +510,18 @@ trade_category_stone = {
 	}
 	milestone_interval = {
 		every_level = 5
+		trade_category_beasts_of_burden_buy_price_mult = -0.00375
 		trade_category_stone_xp_gain_mult = -0.15
 	}
 	milestone_interval = {
 		every_level = 10
 		domicile_build_gold_cost = -0.02
 		build_gold_cost = -0.02
+		trade_capacity_add = 1
 	}
 	milestone_interval = {
 		every_level = 25
-		domicile_build_speed = -0.03
-		build_speed = -0.03
+		trade_capacity_mult = 0.02
 	}
 	levels = {
 		l1 = {} l2 = {} l3 = {} l4 = {} l5 = {}
@@ -564,10 +567,11 @@ trade_category_carpentry_supplies = {
 		every_level = 10
 		domicile_build_gold_cost = -0.02
 		build_gold_cost = -0.02
+		trade_capacity_add = 1
 	}
 	milestone_interval = {
-		every_level = 50
-		trade_route_length_add = 1
+		every_level = 25
+		trade_route_length_add = 2
 	}
 	levels = {
 		l1 = {} l2 = {} l3 = {} l4 = {} l5 = {}
@@ -611,7 +615,7 @@ trade_category_base_metals = {
 	}
 	milestone_interval = {
 		every_level = 10
-		knight_effectiveness_mult = 0.06
+		trade_competitiveness_per_knight_mult = 0.0025
 		domicile_build_gold_cost = -0.02
 	}
 	milestone_interval = {
@@ -663,6 +667,7 @@ trade_category_luxury_items = {
 	}
 	milestone_interval = {
 		every_level = 5
+		trade_category_dyes_buy_price_mult = -0.00375
 		trade_category_luxury_items_xp_gain_mult = -0.15
 	}
 	milestone_interval = {
@@ -809,11 +814,13 @@ trade_category_medicaments = {
 	}
 	milestone_interval = {
 		every_level = 5
+		trade_category_comforts_buy_price_mult = -0.00375
 		trade_category_medicaments_xp_gain_mult = -0.15
 	}
 	milestone_interval = {
 		every_level = 10
 		owned_hostile_scheme_success_chance_add = 1
+		trade_competitiveness_add = 2
 	}
 	milestone_interval = {
 		every_level = 25
@@ -907,6 +914,7 @@ trade_category_luxury_consumption = {
 	}
 	milestone_interval = {
 		every_level = 5
+		trade_category_alcohol_buy_price_mult = -0.00375
 		trade_category_luxury_consumption_xp_gain_mult = -0.15
 	}
 	milestone_interval = {
@@ -953,11 +961,12 @@ trade_category_books = {
 	}
 	milestone_interval = {
 		every_level = 5
+		trade_category_dyes_buy_price_mult = -0.00375
 		trade_category_books_xp_gain_mult = -0.15
 	}
 	milestone_interval = {
 		every_level = 10
-		monthly_learning_lifestyle_xp_gain_mult = 0.02
+		monthly_income_from_trade_mult = 0.01
 	}
 	milestone_interval = {
 		every_level = 25

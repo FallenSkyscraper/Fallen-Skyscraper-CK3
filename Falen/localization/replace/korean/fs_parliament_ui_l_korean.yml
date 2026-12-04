@@ -217,9 +217,9 @@
  increase_papabile_score_gold_option_desc: "대의를 위해 @gold_icon![gold|E]를 추가로 약속함"
  increase_papabile_score_place_first_option_desc: "$theocratic_elective_powerful$ 선두로 서기에 충분한 [piety|E]를 기여함 (#P +$PAM_PAPABILE_PLACE_FIRST|0$#!)"
  increase_papabile_score_already_powerful_tt: "[recipient.GetShortUIName|U](이)가 아직 $theocratic_elective_powerful$ 후보로 인정받지 않아야 함"
- increase_papabile_score_gold_option_place_first_tt: "[piety|E]만으로 선두를 차지하는 동안에는 이용할 수 없음"
+ increase_papabile_score_gold_option_place_first_tt: "[piety_i][piety|E]만으로 선두를 차지하는 동안에는 이용할 수 없음"
  increase_papabile_score_interaction_toast: "대통령 후보 점수 증가함"
- increase_papabile_score_interaction_tt: "대통령 승계에 대한 [recipient.GetShortUINamePossessive|U] [papabile_score|E]가 증가함"
+ increase_papabile_score_interaction_tt: "대통령 승계에 대한 [recipient.GetShortUINamePossessive|U] [papabile_score_i][papabile_score|E]가 증가함"
  tooltip_pam_papabile_score: "[papabile_score|E]: $VALUE|=+0$"
  tooltip_pam_elector_vote_fellow_sinner: "[candidate.GetSheHe|U]가 나와 같은 사특한 특성 보유: $VALUE|=+0$"
  tooltip_pam_elector_vote_cynical_low_zeal: "[candidate.GetSheHe|U]가 과하게 열광적이지 않음: $VALUE|=+0$"
@@ -258,7 +258,7 @@
  # Appointment, nomination and removal interactions
  # Vanilla source: localization/korean/dlc/pam/pam_character_interactions_l_korean.yml
  appoint_cardinal_interaction: "국회의원 임명"
- appoint_cardinal_interaction_desc: "[recipient.GetShortUIName](을)를 [cardinal|E]으로 임명합니다"
+ appoint_cardinal_interaction_desc: "[recipient.GetShortUINameNoTooltip](을)를 [cardinal|E]으로 임명합니다"
  appoint_cardinal_interaction_notification: "그대의 신앙심과 신중함에 관한 이야기가 내게까지 전해졌으며, 대한민국 헌법을 수호하는 데 있어서는 그대와 같은 종복이 귀중하오. 금뱃지를 받아 나의 의원단에 자리를 함께하시오. 내가 살아 있는 동안에는 내게 조언하고, 내가 떠난 뒤에는 내 뒤를 이을 이를 뽑는 데 힘을 보태시오."
  appoint_cardinal_interaction_toast: "국회의원 임명됨"
  appoint_cardinal_interaction_toast_puppeteer: "국회의원 임명됨"
@@ -329,5 +329,7 @@
  request_clerical_elector_title_interaction_desc: "당신을 [cardinal|E]으로 임명하도록 당신의 [head_of_faith|E]에게 탄원합니다. 당신의 [head_of_faith|E]는 당신의 [superior|e]이 됩니다."
  request_clerical_elector_title_interaction_notification: "저는 말뿐 아니라 행동으로도 헌법에 충실해 왔으며, 앞으로 각하를 더욱 가까이에서 섬기고자 합니다. 제게 금뱃지를 수여해 주십시오. 그러면 의원단이 투표할 때 당신은 제가 어느 쪽에 표를 던졌을지 짐작할 필요조차 없을 것입니다."
  request_clerical_elector_title_interaction_toast: "국회의원직 승인됨"
+ request_clerical_elector_title_interaction_accept_toast: "[cardinalate|E] 수여됨"
+ request_clerical_elector_title_interaction_decline_toast_title: "[cardinalate|E] 요청 거절됨"
  request_clerical_elector_title_interaction_decline_toast: "[recipient.GetShortUINameNoTooltip|U](이)가 [puppet_or_actor.GetShortUINamePossessiveNoTooltip]의 [cardinalate|E] 요청을 거부함"
  request_clerical_elector_title_interaction_accept_tt: "[recipient.GetShortUINameNoTooltip|U](이)가 [puppet_or_actor.GetShortUINamePossessiveNoTooltip]의 [cardinalate|E] 요청을 수락함"

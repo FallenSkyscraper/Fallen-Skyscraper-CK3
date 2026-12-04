@@ -201,13 +201,18 @@ great_project_cathedral_02 = {
 	}
 
 	can_construct_potential = {
-		always = no
+		has_building = great_project_cathedral_01
 	}
 
 	is_enabled = {
-		scope:holder = {
-			has_spiritual_fulfillment_type = christian_fulfillment
-			government_has_flag = government_is_ecclesiastical
+		trigger_if = {
+			limit = {
+				NOT = { has_variable = upgrading_grand_cathedral }
+			}
+			scope:holder = {
+				has_spiritual_fulfillment_type = christian_fulfillment
+				government_has_flag = government_is_ecclesiastical
+			}
 		}
 	}
 
@@ -307,13 +312,18 @@ great_project_cathedral_03 = {
 	}
 
 	can_construct_potential = {
-		always = no
+		has_building = great_project_cathedral_02
 	}
 
 	is_enabled = {
-		scope:holder = {
-			has_spiritual_fulfillment_type = christian_fulfillment
-			government_has_flag = government_is_ecclesiastical
+		trigger_if = {
+			limit = {
+				NOT = { has_variable = upgrading_grand_cathedral }
+			}
+			scope:holder = {
+				has_spiritual_fulfillment_type = christian_fulfillment
+				government_has_flag = government_is_ecclesiastical
+			}
 		}
 	}
 

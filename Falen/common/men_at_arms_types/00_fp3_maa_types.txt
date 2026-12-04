@@ -92,14 +92,7 @@ tarkhan = {
 	}
 	
 	can_recruit = {
-		OR = {
-			AND = {
-				has_government = landless_adventurer_government
-				has_perk = planned_cultivation_perk
-				location.culture ?= { has_cultural_parameter = unlock_maa_tarkhan }
-			}
-			culture = { has_cultural_parameter = unlock_maa_tarkhan }
-		}
+		valid_for_maa_trigger = { PARAMETER = unlock_maa_tarkhan }
 		NOT = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
@@ -127,14 +120,7 @@ zupin_warrior = {
 	control_value = 2
 
 	can_recruit = {
-		OR = {
-			AND = {
-				has_government = landless_adventurer_government
-				has_perk = planned_cultivation_perk
-				location.culture ?= { has_cultural_parameter = unlock_maa_zupin_warrior }
-			}
-			culture = { has_cultural_parameter = unlock_maa_zupin_warrior }
-		}
+		valid_for_maa_trigger = { PARAMETER = unlock_maa_zupin_warrior }
 	}
 	
 	terrain_bonus = {
@@ -190,14 +176,7 @@ tawashi = {
 	}
 
 	can_recruit = {
-		OR = {
-			AND = {
-				has_government = landless_adventurer_government
-				has_perk = planned_cultivation_perk
-				location.culture ?= { has_cultural_parameter = unlock_maa_tawashi }
-			}
-			culture = { has_cultural_parameter = unlock_maa_tawashi }
-		}
+		valid_for_maa_trigger = { PARAMETER = unlock_maa_tawashi }
 	}
 
 	winter_bonus = {

@@ -117,6 +117,9 @@ reception_suites_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -226,6 +229,9 @@ reception_suites_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -335,6 +341,9 @@ reception_suites_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -444,6 +453,9 @@ reception_suites_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -552,6 +564,9 @@ reception_suites_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -627,6 +642,8 @@ confectionaries_1 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 1 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
@@ -712,6 +729,8 @@ confectionaries_2 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
@@ -797,6 +816,8 @@ confectionaries_3 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
@@ -882,6 +903,8 @@ confectionaries_4 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
@@ -966,6 +989,8 @@ confectionaries_5 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_urban_input_modifier = { GOOD = trade_good_sugar INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
@@ -1025,6 +1050,8 @@ wine_cellars_1 = {
 			add = -1000
 			scope:character ?= { rite = { rite_has_parameter = alcohol_forbidden } }
 		}
+		ai_urban_input_modifier = { GOOD = trade_good_wine INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -1088,6 +1115,8 @@ wine_cellars_2 = {
 			add = -1000
 			scope:character ?= { rite = { rite_has_parameter = alcohol_forbidden } }
 		}
+		ai_urban_input_modifier = { GOOD = trade_good_wine INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1151,6 +1180,8 @@ wine_cellars_3 = {
 			add = -1000
 			scope:character ?= { rite = { rite_has_parameter = alcohol_forbidden } }
 		}
+		ai_urban_input_modifier = { GOOD = trade_good_wine INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -1214,6 +1245,8 @@ wine_cellars_4 = {
 			add = -1000
 			scope:character ?= { rite = { rite_has_parameter = alcohol_forbidden } }
 		}
+		ai_urban_input_modifier = { GOOD = trade_good_wine INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1276,6 +1309,8 @@ wine_cellars_5 = {
 			add = -1000
 			scope:character ?= { rite = { rite_has_parameter = alcohol_forbidden } }
 		}
+		ai_urban_input_modifier = { GOOD = trade_good_wine INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_spices INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1342,6 +1377,9 @@ family_chapels_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_glass INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -1412,6 +1450,9 @@ family_chapels_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_glass INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1482,6 +1523,9 @@ family_chapels_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_glass INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -1552,6 +1596,9 @@ family_chapels_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_glass INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1621,6 +1668,9 @@ family_chapels_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_glass INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1698,6 +1748,8 @@ fine_tailors_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -1781,6 +1833,8 @@ fine_tailors_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1864,6 +1918,8 @@ fine_tailors_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -1947,6 +2003,8 @@ fine_tailors_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -2029,6 +2087,8 @@ fine_tailors_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -2093,6 +2153,8 @@ confraternity_hall_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -2161,6 +2223,8 @@ confraternity_hall_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -2229,6 +2293,8 @@ confraternity_hall_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -2297,6 +2363,8 @@ confraternity_hall_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -2364,6 +2432,8 @@ confraternity_hall_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 2 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -2444,6 +2514,9 @@ patrician_audience_halls_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
 	}
@@ -2528,6 +2601,9 @@ patrician_audience_halls_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -2612,6 +2688,9 @@ patrician_audience_halls_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -2696,6 +2775,9 @@ patrician_audience_halls_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -2779,6 +2861,9 @@ patrician_audience_halls_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -2838,6 +2923,8 @@ funerary_complexes_1 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 1 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
@@ -2900,6 +2987,8 @@ funerary_complexes_2 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
@@ -2962,6 +3051,8 @@ funerary_complexes_3 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
@@ -3024,6 +3115,8 @@ funerary_complexes_4 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
@@ -3085,6 +3178,8 @@ funerary_complexes_5 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_urban_input_modifier = { GOOD = trade_good_jewelry INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
@@ -3122,6 +3217,7 @@ garden_calligraphy_houses_1 = {
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
 		trade_good_ceramics_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
 		trade_good_tea_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
@@ -3136,6 +3232,16 @@ garden_calligraphy_houses_1 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_ceramics
+		amount = luxury_resource_need
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige_gain_mult = patrician_prestige_mult_per_luxury_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
 		amount = luxury_resource_need
 
 		modifiers = {
@@ -3160,6 +3266,10 @@ garden_calligraphy_houses_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_tea INPUTS = 4 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = unlock_patrician_garden_calligraphy_houses }
 		ai_regular_new_building_modifier = yes
@@ -3195,6 +3305,7 @@ garden_calligraphy_houses_2 = {
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
 		trade_good_ceramics_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
 		trade_good_tea_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
@@ -3211,6 +3322,18 @@ garden_calligraphy_houses_2 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_ceramics
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige_gain_mult = patrician_prestige_mult_per_luxury_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
 		amount = luxury_resource_need
 
 		can_be_filled_multiple_times = 2
@@ -3239,6 +3362,10 @@ garden_calligraphy_houses_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_tea INPUTS = 4 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = unlock_patrician_garden_calligraphy_houses }
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
@@ -3274,6 +3401,7 @@ garden_calligraphy_houses_3 = {
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
 		trade_good_ceramics_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
 		trade_good_tea_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
@@ -3290,6 +3418,18 @@ garden_calligraphy_houses_3 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_ceramics
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige_gain_mult = patrician_prestige_mult_per_luxury_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
 		amount = luxury_resource_need
 
 		can_be_filled_multiple_times = 3
@@ -3318,6 +3458,10 @@ garden_calligraphy_houses_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_tea INPUTS = 4 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = unlock_patrician_garden_calligraphy_houses }
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
@@ -3353,6 +3497,7 @@ garden_calligraphy_houses_4 = {
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
 		trade_good_ceramics_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
 		trade_good_tea_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
@@ -3369,6 +3514,18 @@ garden_calligraphy_houses_4 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_ceramics
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige_gain_mult = patrician_prestige_mult_per_luxury_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
 		amount = luxury_resource_need
 
 		can_be_filled_multiple_times = 4
@@ -3397,6 +3554,10 @@ garden_calligraphy_houses_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_tea INPUTS = 4 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = unlock_patrician_garden_calligraphy_houses }
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
@@ -3431,6 +3592,7 @@ garden_calligraphy_houses_5 = {
 	market_modifier = {
 		trade_good_books_paper_sell_price_mult = price_basic_building_1
 		trade_good_ceramics_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
 		trade_good_tea_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
@@ -3447,6 +3609,18 @@ garden_calligraphy_houses_5 = {
 	}
 	trade_good_need = {
 		trade_good = trade_good_ceramics
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			character_modifier = {
+				monthly_prestige_gain_mult = patrician_prestige_mult_per_luxury_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
 		amount = luxury_resource_need
 
 		can_be_filled_multiple_times = 5
@@ -3475,6 +3649,10 @@ garden_calligraphy_houses_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_ceramics INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_tea INPUTS = 4 }
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = unlock_patrician_garden_calligraphy_houses }
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
@@ -3525,6 +3703,7 @@ garden_complex_1 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 1 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = garden_architects_garden_complex }
@@ -3576,6 +3755,7 @@ garden_complex_2 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = garden_architects_garden_complex }
@@ -3627,6 +3807,7 @@ garden_complex_3 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = garden_architects_garden_complex }
@@ -3678,6 +3859,7 @@ garden_complex_4 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 4 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = garden_architects_garden_complex }
@@ -3728,6 +3910,7 @@ garden_complex_5 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = garden_architects_garden_complex }
@@ -3772,6 +3955,7 @@ writing_offices_1 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
@@ -3815,6 +3999,7 @@ writing_offices_2 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 6 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
@@ -3858,6 +4043,7 @@ writing_offices_3 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 9 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
@@ -3901,6 +4087,7 @@ writing_offices_4 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 12 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
@@ -3943,6 +4130,7 @@ writing_offices_5 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 15 }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
@@ -3968,7 +4156,7 @@ menageries_1 = {
 	}
 	market_modifier = {
 		trade_good_fruit_sell_price_mult = price_basic_building_1
-		trade_good_grain_sell_price_mult = price_basic_building_1
+		trade_category_cereals_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -3976,17 +4164,17 @@ menageries_1 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
+		trade_good_category = trade_category_cereals
 		amount = basic_resource_need
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
@@ -3997,6 +4185,8 @@ menageries_1 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 1 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
@@ -4020,7 +4210,7 @@ menageries_2 = {
 	}
 	market_modifier = {
 		trade_good_fruit_sell_price_mult = price_basic_building_1
-		trade_good_grain_sell_price_mult = price_basic_building_1
+		trade_category_cereals_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -4030,19 +4220,19 @@ menageries_2 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
+		trade_good_category = trade_category_cereals
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 2
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
@@ -4053,6 +4243,8 @@ menageries_2 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
@@ -4076,7 +4268,7 @@ menageries_3 = {
 	}
 	market_modifier = {
 		trade_good_fruit_sell_price_mult = price_basic_building_1
-		trade_good_grain_sell_price_mult = price_basic_building_1
+		trade_category_cereals_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -4086,19 +4278,19 @@ menageries_3 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
+		trade_good_category = trade_category_cereals
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 3
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
@@ -4109,6 +4301,8 @@ menageries_3 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
@@ -4132,7 +4326,7 @@ menageries_4 = {
 	}
 	market_modifier = {
 		trade_good_fruit_sell_price_mult = price_basic_building_1
-		trade_good_grain_sell_price_mult = price_basic_building_1
+		trade_category_cereals_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -4142,19 +4336,19 @@ menageries_4 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
+		trade_good_category = trade_category_cereals
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 4
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
@@ -4165,6 +4359,8 @@ menageries_4 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
@@ -4187,7 +4383,7 @@ menageries_5 = {
 	}
 	market_modifier = {
 		trade_good_fruit_sell_price_mult = price_basic_building_1
-		trade_good_grain_sell_price_mult = price_basic_building_1
+		trade_category_cereals_sell_price_mult = price_basic_building_1
 	}
 	trade_good_need = {
 		trade_good = trade_good_fruit
@@ -4197,19 +4393,19 @@ menageries_5 = {
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
 	trade_good_need = {
-		trade_good = trade_good_grain
+		trade_good_category = trade_category_cereals
 		amount = basic_resource_need
 
 		can_be_filled_multiple_times = 5
 
 		modifiers = {
 			province_modifier = {
-				monthly_popular_opinion_change = menageries_popular_opinion_change_per_need
+				monthly_popular_opinion_change_when_below_baseline_add = menageries_popular_opinion_change_per_need
 			}
 		}
 	}
@@ -4220,6 +4416,8 @@ menageries_5 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 5 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_cereals INPUTS = 2 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
@@ -4264,6 +4462,7 @@ perfume_street_1 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_new_building_modifier = yes
@@ -4308,6 +4507,7 @@ perfume_street_2 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 4 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
@@ -4352,6 +4552,7 @@ perfume_street_3 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 6 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
@@ -4396,6 +4597,7 @@ perfume_street_4 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 8 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
@@ -4439,6 +4641,7 @@ perfume_street_5 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_opinion_baseline_building_modifier = { VALUE = 10 }
+		ai_urban_input_modifier = { GOOD = trade_good_incense INPUTS = 1 }
 		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }

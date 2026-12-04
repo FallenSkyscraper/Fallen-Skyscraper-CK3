@@ -209,15 +209,6 @@ mpo_misc.0001 = {
 			}
 			leave_behind_heritage_culture_effect = yes
 		}
-		# Northern Russia: Turkic Heritage (Bolghar)
-		else_if = {
-			limit = {
-				scope:old_capital_county.title_province = {
-					geographical_region = ghw_region_southern_russia
-				}
-			}
-			leave_behind_heritage_culture_effect = yes
-		}
 		# Baltic: Turkic Heritage (Bolghar)
 		else_if = {
 			limit = {
@@ -272,24 +263,6 @@ mpo_misc.0001 = {
 			}
 			leave_behind_heritage_culture_effect = yes
 		}
-		# Horn of Africa: Somali Heritage (Somali)
-		else_if = {
-			limit = {
-				scope:old_capital_county.title_province = {
-					geographical_region = horn_of_africa_nomad_area
-				}
-			}
-			leave_behind_heritage_culture_effect = yes
-		}
-		# Nubia: Beja Heritage (Beja)
-		else_if = {
-			limit = {
-				scope:old_capital_county.title_province = {
-					geographical_region = nubia_nomad_area
-				}
-			}
-			leave_behind_heritage_culture_effect = yes
-		}
 		# Karelia: Balto-Finnic Heritage (Karelian)
 		else_if = {
 			limit = {
@@ -311,14 +284,6 @@ mpo_misc.0001 = {
 			limit = {
 				scope:old_capital_county.title_province = {
 					geographical_region = world_asia_khitan_steppe
-				}
-			}
-			leave_behind_heritage_culture_effect = yes
-		}
-		else_if = {
-			limit = {
-				scope:old_capital_county.title_province = {
-					geographical_region = dlc_mpo_steppe_east_buryatia_addon
 				}
 			}
 			leave_behind_heritage_culture_effect = yes

@@ -621,7 +621,7 @@ horse_archers = {
 				has_perk = planned_cultivation_perk
 				location.county.culture ?= { culture_has_archer_cavalry_maa = yes }
 			}
-			culture = { has_cultural_parameter = unlock_maa_horse_archers }
+			valid_for_maa_trigger = { PARAMETER = unlock_maa_horse_archers }
 			mpo_can_recruit_nomad_maa_trigger = yes
 		}
 	}

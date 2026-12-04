@@ -30,22 +30,25 @@ artifact_value_trigger = {
 # also allowing the matching personal syncretism effect.
 # EXPECTS: character scope, as used by artifact template can_equip/can_benefit.
 christian_artifact_access_trigger = {
+	save_temporary_scope_as = char_temp
 	OR = {
-		christianity_or_syncretic_with_christianity_trigger = { CHARACTER = root }
+		christianity_or_syncretic_with_christianity_trigger = { CHARACTER = scope:char_temp }
 		has_personal_tenet_flag = can_use_christian_artifacts
 	}
 }
 
 islamic_artifact_access_trigger = {
+	save_temporary_scope_as = char_temp
 	OR = {
-		islam_or_syncretic_with_islam_trigger = { CHARACTER = root }
+		islam_or_syncretic_with_islam_trigger = { CHARACTER = scope:char_temp }
 		has_personal_tenet_flag = can_use_islamic_artifacts
 	}
 }
 
 jewish_artifact_access_trigger = {
+	save_temporary_scope_as = char_temp
 	OR = {
-		judaism_or_syncretic_with_judaism_trigger = { CHARACTER = root }
+		judaism_or_syncretic_with_judaism_trigger = { CHARACTER = scope:char_temp }
 		has_personal_tenet_flag = can_use_jewish_artifacts
 	}
 }
@@ -2643,4 +2646,22 @@ no_or_worse_equipped_artifact_type_trigger = {
 			}
 		}
 	}
+}
+
+court_artifact_modifier_trigger = {
+	trigger_if = {
+		limit = { exists = scope:owner }
+		scope:owner = { has_royal_court = yes }
+	}
+	trigger_else = {
+		artifact_owner ?= { has_royal_court = yes }
+	}
+}
+
+domicile_artifact_modifier_trigger = {
+	trigger_if = {
+		limit = { exists = scope:owner }
+		exists = scope:owner.domicile
+	}
+	trigger_else = { exists = artifact_owner.domicile }
 }

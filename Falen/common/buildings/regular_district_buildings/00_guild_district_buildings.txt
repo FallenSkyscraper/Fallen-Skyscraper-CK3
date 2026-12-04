@@ -1,6 +1,6 @@
 # Need Types Used In This File
 # - trade_good: trade_good_cattle, trade_good_wood, trade_good_stone, trade_good_glass,
-#   trade_good_grain, trade_good_fruit, trade_good_honey, trade_good_salt, trade_good_alum,
+#   trade_good_grain, trade_good_fruit, trade_good_honey, trade_good_rice, trade_good_salt, trade_good_alum,
 #   trade_good_leather, trade_good_wool, trade_good_silk, trade_good_books_paper
 # - trade_good_category: trade_category_jewelry_materials, trade_category_precious_metals,
 #   trade_category_base_metals, trade_category_clothes, trade_category_luxury_consumption,
@@ -17,6 +17,7 @@
 # - build_gold_cost
 # - trade_good_beer_production_add
 # - trade_good_beer_production_mult
+# - trade_good_wine_production_add
 # - trade_good_meat_production_add
 # - trade_good_meat_production_mult
 # - trade_good_leather_production_add
@@ -36,7 +37,7 @@
 #
 # Brewers' Guild
 # Gives: province: monthly_artisan_tax; market: trade_good_grain_sell_price_mult, trade_good_fruit_sell_price_mult, trade_good_honey_sell_price_mult
-# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add
+# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add; rice -> province: trade_good_wine_production_add
 brewers_guild_1 = {
 	construction_time = construction_time_6_months
 	can_construct_potential = {
@@ -104,6 +105,17 @@ brewers_guild_1 = {
 		}
 	}
 
+	trade_good_need = {
+		trade_good = trade_good_rice
+		amount = guild_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_good_wine_production_add = guild_brewery_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -117,8 +129,8 @@ brewers_guild_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_grain }
-		ai_urban_input_modifier = { GOOD = trade_good_fruit }
+		ai_urban_input_modifier = { GOOD = trade_good_grain INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_beer }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -129,7 +141,7 @@ brewers_guild_1 = {
 
 # Brewers' Guild
 # Gives: province: monthly_artisan_tax; market: trade_good_grain_sell_price_mult, trade_good_fruit_sell_price_mult, trade_good_honey_sell_price_mult
-# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add
+# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add; rice -> province: trade_good_wine_production_add
 brewers_guild_2 = {
 	construction_time = construction_time_9_months
 	district_level_requirement = 2
@@ -207,6 +219,19 @@ brewers_guild_2 = {
 		}
 	}
 
+	trade_good_need = {
+		trade_good = trade_good_rice
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_wine_production_add = guild_brewery_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -219,8 +244,8 @@ brewers_guild_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_grain }
-		ai_urban_input_modifier = { GOOD = trade_good_fruit }
+		ai_urban_input_modifier = { GOOD = trade_good_grain INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_beer }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -231,7 +256,7 @@ brewers_guild_2 = {
 
 # Brewers' Guild
 # Gives: province: monthly_artisan_tax; market: trade_good_grain_sell_price_mult, trade_good_fruit_sell_price_mult, trade_good_honey_sell_price_mult
-# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add
+# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add; rice -> province: trade_good_wine_production_add
 brewers_guild_3 = {
 	construction_time = construction_time_1_year
 
@@ -309,6 +334,19 @@ brewers_guild_3 = {
 		}
 	}
 
+	trade_good_need = {
+		trade_good = trade_good_rice
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_wine_production_add = guild_brewery_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -321,8 +359,8 @@ brewers_guild_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_grain }
-		ai_urban_input_modifier = { GOOD = trade_good_fruit }
+		ai_urban_input_modifier = { GOOD = trade_good_grain INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_beer }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -333,7 +371,7 @@ brewers_guild_3 = {
 
 # Brewers' Guild
 # Gives: province: monthly_artisan_tax; market: trade_good_grain_sell_price_mult, trade_good_fruit_sell_price_mult, trade_good_honey_sell_price_mult
-# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add
+# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add; rice -> province: trade_good_wine_production_add
 brewers_guild_4 = {
 	construction_time = construction_time_3_years
 
@@ -411,6 +449,19 @@ brewers_guild_4 = {
 		}
 	}
 
+	trade_good_need = {
+		trade_good = trade_good_rice
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_wine_production_add = guild_brewery_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -423,8 +474,8 @@ brewers_guild_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_grain }
-		ai_urban_input_modifier = { GOOD = trade_good_fruit }
+		ai_urban_input_modifier = { GOOD = trade_good_grain INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_beer }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -435,7 +486,7 @@ brewers_guild_4 = {
 
 # Brewers' Guild
 # Gives: province: monthly_artisan_tax; market: trade_good_grain_sell_price_mult, trade_good_fruit_sell_price_mult, trade_good_honey_sell_price_mult
-# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add
+# Needs: grain, fruit, and honey -> province: trade_good_beer_production_add; rice -> province: trade_good_wine_production_add
 brewers_guild_5 = {
 	construction_time = construction_time_5_years
 
@@ -513,6 +564,19 @@ brewers_guild_5 = {
 		}
 	}
 
+	trade_good_need = {
+		trade_good = trade_good_rice
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_wine_production_add = guild_brewery_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
 	on_complete = {
 
 	}
@@ -523,8 +587,8 @@ brewers_guild_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_grain }
-		ai_urban_input_modifier = { GOOD = trade_good_fruit }
+		ai_urban_input_modifier = { GOOD = trade_good_grain INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_fruit INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_beer }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -587,7 +651,7 @@ luxury_carpet_workshop_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wool }
+		ai_urban_input_modifier = { GOOD = trade_good_wool INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -647,7 +711,7 @@ luxury_carpet_workshop_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wool }
+		ai_urban_input_modifier = { GOOD = trade_good_wool INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -706,7 +770,7 @@ luxury_carpet_workshop_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wool }
+		ai_urban_input_modifier = { GOOD = trade_good_wool INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -768,7 +832,7 @@ luxury_carpet_workshop_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wool }
+		ai_urban_input_modifier = { GOOD = trade_good_wool INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -826,7 +890,7 @@ luxury_carpet_workshop_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wool }
+		ai_urban_input_modifier = { GOOD = trade_good_wool INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -874,7 +938,7 @@ guild_carpenters_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -930,7 +994,7 @@ guild_carpenters_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -986,7 +1050,7 @@ guild_carpenters_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1043,7 +1107,7 @@ guild_carpenters_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1097,7 +1161,7 @@ guild_carpenters_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1160,8 +1224,8 @@ guild_butchery_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_meat }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -1229,8 +1293,8 @@ guild_butchery_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_meat }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -1298,8 +1362,8 @@ guild_butchery_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_meat }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -1367,8 +1431,8 @@ guild_butchery_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_meat }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -1434,8 +1498,8 @@ guild_butchery_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_meat }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -1503,8 +1567,8 @@ guild_builders_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
-		ai_urban_input_modifier = { GOOD = trade_good_stone }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1575,8 +1639,8 @@ guild_builders_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
-		ai_urban_input_modifier = { GOOD = trade_good_stone }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 2 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1657,9 +1721,9 @@ guild_builders_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
-		ai_urban_input_modifier = { GOOD = trade_good_stone }
-		ai_urban_input_modifier = { GOOD = trade_good_glass }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_glass INPUTS = 3 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1740,9 +1804,9 @@ guild_builders_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
-		ai_urban_input_modifier = { GOOD = trade_good_stone }
-		ai_urban_input_modifier = { GOOD = trade_good_glass }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_glass INPUTS = 3 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1821,9 +1885,9 @@ guild_builders_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
-		ai_urban_input_modifier = { GOOD = trade_good_stone }
-		ai_urban_input_modifier = { GOOD = trade_good_glass }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 3 }
+		ai_urban_input_modifier = { GOOD = trade_good_glass INPUTS = 3 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -1911,10 +1975,10 @@ guild_tannery_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 3 }
 		ai_urban_output_modifier = { GOOD = trade_good_leather }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -2003,10 +2067,10 @@ guild_tannery_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 3 }
 		ai_urban_output_modifier = { GOOD = trade_good_leather }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -2095,10 +2159,10 @@ guild_tannery_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 3 }
 		ai_urban_output_modifier = { GOOD = trade_good_leather }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -2187,10 +2251,10 @@ guild_tannery_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 3 }
 		ai_urban_output_modifier = { GOOD = trade_good_leather }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -2277,10 +2341,10 @@ guild_tannery_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_cattle }
-		ai_urban_input_modifier = { GOOD = trade_good_salt }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_cattle INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 3 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 3 }
 		ai_urban_output_modifier = { GOOD = trade_good_leather }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -3369,9 +3433,9 @@ weavers_guild_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -3449,9 +3513,9 @@ weavers_guild_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -3529,9 +3593,9 @@ weavers_guild_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -3609,9 +3673,9 @@ weavers_guild_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -3687,9 +3751,9 @@ weavers_guild_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_fabrics INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -3766,9 +3830,9 @@ guild_textiles_silk_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_silk }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -3846,9 +3910,9 @@ guild_textiles_silk_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_silk }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -3926,9 +3990,9 @@ guild_textiles_silk_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_silk }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4005,9 +4069,9 @@ guild_textiles_silk_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_silk }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4082,9 +4146,9 @@ guild_textiles_silk_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_silk }
-		ai_urban_input_modifier = { GOOD = trade_good_alum }
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_silk INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_alum EXTRAS = 2 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_textiles }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4140,7 +4204,7 @@ guild_glassmakers_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_glass }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4197,7 +4261,7 @@ guild_glassmakers_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_glass }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4254,7 +4318,7 @@ guild_glassmakers_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_glass }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4311,7 +4375,7 @@ guild_glassmakers_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_glass }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4366,7 +4430,7 @@ guild_glassmakers_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_wood }
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_glass }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4434,8 +4498,8 @@ guild_goldsmiths_1 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_jewelry }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4505,8 +4569,8 @@ guild_goldsmiths_2 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_jewelry }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4576,8 +4640,8 @@ guild_goldsmiths_3 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_jewelry }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4647,8 +4711,8 @@ guild_goldsmiths_4 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_jewelry }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4716,8 +4780,8 @@ guild_goldsmiths_5 = {
 		ai_economical_building_preference_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_general_building_modifier = yes
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_jewelry_materials INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 2 }
 		ai_urban_output_modifier = { GOOD = trade_good_jewelry }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -4794,7 +4858,7 @@ guild_hall_1 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -4846,6 +4910,7 @@ guild_hall_2 = {
 	trade_good_need = {
 		trade_good = trade_good_books_paper
 		amount = guild_resource_need
+		can_be_filled_multiple_times = 2
 		modifiers = {
 			province_modifier = {
 				trade_category_books_production_mult = 0.1
@@ -4863,9 +4928,10 @@ guild_hall_2 = {
 		trade_good_category = trade_category_clothes
 		amount = guild_resource_need
 		not_rite_parameter = clothes_need_suppressed
+		can_be_filled_multiple_times = 2
 		modifiers = {
 			character_modifier = {
-				monthly_prestige = 0.5
+				monthly_prestige = 0.2
 			}
 		}
 	}
@@ -4873,9 +4939,10 @@ guild_hall_2 = {
 		trade_good = trade_good_textiles
 		amount = guild_resource_need
 		rite_parameter = leather_forbidden
+		can_be_filled_multiple_times = 2
 		modifiers = {
 			character_modifier = {
-				monthly_prestige = 0.5
+				monthly_prestige = 0.2
 			}
 		}
 	}
@@ -4888,7 +4955,7 @@ guild_hall_2 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -4940,6 +5007,7 @@ guild_hall_3 = {
 	trade_good_need = {
 		trade_good = trade_good_books_paper
 		amount = guild_resource_need
+		can_be_filled_multiple_times = 3
 		modifiers = {
 			province_modifier = {
 				trade_category_books_production_mult = 0.1
@@ -4957,9 +5025,10 @@ guild_hall_3 = {
 		trade_good_category = trade_category_clothes
 		amount = guild_resource_need
 		not_rite_parameter = clothes_need_suppressed
+		can_be_filled_multiple_times = 3
 		modifiers = {
 			character_modifier = {
-				monthly_prestige = 0.5
+				monthly_prestige = 0.2
 			}
 		}
 	}
@@ -4967,18 +5036,20 @@ guild_hall_3 = {
 		trade_good = trade_good_textiles
 		amount = guild_resource_need
 		rite_parameter = leather_forbidden
+		can_be_filled_multiple_times = 3
 		modifiers = {
 			character_modifier = {
-				monthly_prestige = 0.5
+				monthly_prestige = 0.2
 			}
 		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_luxury_consumption
 		amount = guild_resource_need
+		can_be_filled_multiple_times = 3
 		modifiers = {
 			province_modifier = {
-				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_3
+				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_1
 			}
 		}
 	}
@@ -4991,8 +5062,8 @@ guild_hall_3 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -5044,6 +5115,7 @@ guild_hall_4 = {
 	trade_good_need = {
 		trade_good = trade_good_books_paper
 		amount = guild_resource_need
+		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
 				trade_category_books_production_mult = 0.1
@@ -5061,6 +5133,7 @@ guild_hall_4 = {
 		trade_good_category = trade_category_clothes
 		amount = guild_resource_need
 		not_rite_parameter = clothes_need_suppressed
+		can_be_filled_multiple_times = 4
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = 0.2
@@ -5071,6 +5144,7 @@ guild_hall_4 = {
 		trade_good = trade_good_textiles
 		amount = guild_resource_need
 		rite_parameter = leather_forbidden
+		can_be_filled_multiple_times = 4
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = 0.2
@@ -5080,15 +5154,17 @@ guild_hall_4 = {
 	trade_good_need = {
 		trade_good_category = trade_category_luxury_consumption
 		amount = guild_resource_need
+		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_4
+				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_1
 			}
 		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_precious_metals
 		amount = precious_metals_resource_need
+		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
 				monthly_artisan_tax = normal_artisan_building_tax_tier_1
@@ -5104,9 +5180,9 @@ guild_hall_4 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 3 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 3 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -5158,6 +5234,7 @@ guild_hall_5 = {
 	trade_good_need = {
 		trade_good = trade_good_books_paper
 		amount = guild_resource_need
+		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
 				trade_category_books_production_mult = 0.1
@@ -5175,6 +5252,7 @@ guild_hall_5 = {
 		trade_good_category = trade_category_clothes
 		amount = guild_resource_need
 		not_rite_parameter = clothes_need_suppressed
+		can_be_filled_multiple_times = 5
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = 0.2
@@ -5185,6 +5263,7 @@ guild_hall_5 = {
 		trade_good = trade_good_textiles
 		amount = guild_resource_need
 		rite_parameter = leather_forbidden
+		can_be_filled_multiple_times = 5
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = 0.2
@@ -5194,15 +5273,17 @@ guild_hall_5 = {
 	trade_good_need = {
 		trade_good_category = trade_category_luxury_consumption
 		amount = guild_resource_need
+		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
-				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_5
+				monthly_province_size_change_when_below_baseline_add = regular_building_province_size_baseline_increase_tier_1
 			}
 		}
 	}
 	trade_good_need = {
 		trade_good_category = trade_category_precious_metals
 		amount = precious_metals_resource_need
+		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
 				monthly_artisan_tax = normal_artisan_building_tax_tier_1
@@ -5212,9 +5293,10 @@ guild_hall_5 = {
 	trade_good_need = {
 		trade_good_category = trade_category_luxury_items
 		amount = guild_resource_need
+		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
-				prosperity_per_province_size_level = 0.01
+				prosperity_per_province_size_level = 0.02
 			}
 		}
 	}
@@ -5225,10 +5307,10 @@ guild_hall_5 = {
 		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 4 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 4 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 4 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 4 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -5691,7 +5773,7 @@ guild_hospitals_1 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_pious_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_input_modifier = { GOOD = trade_good_medicaments INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -5759,7 +5841,7 @@ guild_hospitals_2 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_pious_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_input_modifier = { GOOD = trade_good_medicaments INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -5827,7 +5909,7 @@ guild_hospitals_3 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_pious_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_input_modifier = { GOOD = trade_good_medicaments INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -5895,7 +5977,7 @@ guild_hospitals_4 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_pious_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_input_modifier = { GOOD = trade_good_medicaments INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -5962,7 +6044,7 @@ guild_hospitals_5 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_pious_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_input_modifier = { GOOD = trade_good_medicaments INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -6017,7 +6099,7 @@ guild_notary_1 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 1 }
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -6072,7 +6154,7 @@ guild_notary_2 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 2 }
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -6127,7 +6209,7 @@ guild_notary_3 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 3 }
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -6182,7 +6264,7 @@ guild_notary_4 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 4 }
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -6236,7 +6318,7 @@ guild_notary_5 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 5 }
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_income_building_modifier = yes
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
@@ -6311,7 +6393,7 @@ trigger_else = { fs_province_technology_requirement_trigger = { TECHNOLOGY = com
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 1 }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -6383,7 +6465,7 @@ trigger_else = { fs_province_technology_requirement_trigger = { TECHNOLOGY = com
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 2 }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -6443,7 +6525,7 @@ guild_court_of_law_3 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 3 }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -6503,7 +6585,7 @@ guild_court_of_law_4 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 4 }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -6562,7 +6644,7 @@ guild_court_of_law_5 = {
 		directive_to_build_economy_modifier = yes
 		ai_economical_building_preference_modifier = yes
 		ai_control_baseline_building_modifier = { VALUE = 5 }
-		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_precious_metals INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_control_need_modifier = yes
 		ai_capital_preference_modifier = yes
@@ -6612,7 +6694,7 @@ scribe_shop_1 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_books_paper }
 		ai_income_production_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -6662,7 +6744,7 @@ scribe_shop_2 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_books_paper }
 		ai_income_production_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -6715,7 +6797,7 @@ scribe_shop_3 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_books_paper }
 		ai_income_production_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -6768,7 +6850,7 @@ scribe_shop_4 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_books_paper }
 		ai_income_production_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -6820,7 +6902,7 @@ scribe_shop_5 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_dyes }
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 1 }
 		ai_urban_output_modifier = { GOOD = trade_good_books_paper }
 		ai_income_production_building_modifier = yes
 		ai_urban_district_building_modifier = yes
@@ -6865,7 +6947,7 @@ scholarly_guilds_1 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -6910,7 +6992,7 @@ scholarly_guilds_2 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -6955,7 +7037,7 @@ scholarly_guilds_3 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -7000,7 +7082,7 @@ scholarly_guilds_4 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
@@ -7044,10 +7126,1167 @@ scholarly_guilds_5 = {
 		base = 10
 		ai_general_building_modifier = yes
 		ai_economical_building_preference_modifier = yes
-		ai_urban_input_modifier = { GOOD = trade_good_books_paper }
+		ai_urban_input_modifier = { GOOD = trade_good_books_paper INPUTS = 1 }
 		ai_urban_district_building_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = civic_religion_guild_charity_buildings }
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+# Lacquerers' Guild
+guild_lacquerware_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_1
+	district_level_requirement = 2
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_lacquerware_2
+
+	type_icon = "resource_buildings/lacquerware_workshop.dds"
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+guild_lacquerware_2 = {
+	construction_time = construction_time_9_months
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_2
+	district_level_requirement = 2
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_lacquerware_3
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+guild_lacquerware_3 = {
+	construction_time = construction_time_1_year
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_3
+	district_level_requirement = 3
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_lacquerware_4
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+guild_lacquerware_4 = {
+	construction_time = construction_time_3_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_4
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_4
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_lacquerware_5
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+guild_lacquerware_5 = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_5
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_5
+	}
+	market_modifier = {
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_add = guild_lacquerware_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_lacquerware_dyes_need
+		modifiers = {
+			province_modifier = {
+				trade_good_lacquerware_production_mult = guild_lacquerware_mult_per_dyes_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_wood INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 1 }
+		ai_urban_output_modifier = { GOOD = trade_good_lacquerware }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+
+# Potters' Guild
+guild_ceramics_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_1
+	district_level_requirement = 3
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_ceramics_2
+
+	type_icon = "resource_buildings/porcelain_buildings.dds"
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+guild_ceramics_2 = {
+	construction_time = construction_time_9_months
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_2
+	district_level_requirement = 3
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_ceramics_3
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+guild_ceramics_3 = {
+	construction_time = construction_time_1_year
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_3
+	district_level_requirement = 3
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_ceramics_4
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+guild_ceramics_4 = {
+	construction_time = construction_time_3_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_4
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_4
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_ceramics_5
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+guild_ceramics_5 = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_5
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = good_artisan_building_tax_tier_5
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_good_wood_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+		trade_good_salt_sell_price_mult = price_basic_building_1
+		trade_good_copper_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_add = guild_ceramics_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = guild_ceramics_fuel_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_fuel_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_salt
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = guild_ceramics_glaze_need
+		modifiers = {
+			province_modifier = {
+				trade_good_ceramics_production_mult = guild_ceramics_mult_per_glaze_need
+				artisan_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_wood EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_dyes EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_salt EXTRAS = 4 }
+		ai_urban_extra_input_modifier = { GOOD = trade_good_copper EXTRAS = 4 }
+		ai_urban_output_modifier = { GOOD = trade_good_ceramics }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+
+# Apothecaries' Guild
+guild_apothecaries_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_1
+	district_level_requirement = 2
+
+	province_modifier = {
+		monthly_artisan_tax = normal_artisan_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_apothecaries_2
+
+	type_icon = "resource_buildings/spice_apothecary.dds"
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+guild_apothecaries_2 = {
+	construction_time = construction_time_9_months
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_2
+	district_level_requirement = 2
+
+	province_modifier = {
+		monthly_artisan_tax = normal_artisan_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_apothecaries_3
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+guild_apothecaries_3 = {
+	construction_time = construction_time_1_year
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_3
+	district_level_requirement = 3
+
+	province_modifier = {
+		monthly_artisan_tax = normal_artisan_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_apothecaries_4
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+guild_apothecaries_4 = {
+	construction_time = construction_time_3_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_4
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = normal_artisan_building_tax_tier_4
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	next_building = guild_apothecaries_5
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+guild_apothecaries_5 = {
+	construction_time = construction_time_5_years
+
+	can_construct_potential = {
+	}
+
+	can_construct_showing_failures_only = {
+	}
+
+	can_construct = {
+	}
+
+	show_disabled = yes
+
+	cost_gold = premium_building_cost_tier_5
+	district_level_requirement = 4
+
+	province_modifier = {
+		monthly_artisan_tax = normal_artisan_building_tax_tier_5
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = guild_resource_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_medicaments_production_add = guild_apothecaries_medicaments_output_per_need
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = guild_apothecaries_luxury_consumption_need
+
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_incense_production_add = guild_apothecaries_incense_output_per_need
+				monthly_artisan_tax = guild_apothecaries_incense_artisan_tax
+				prosperity_growth = guild_prosperity_per_production_need
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_general_building_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_urban_output_modifier = { GOOD = trade_good_medicaments }
+		ai_urban_output_modifier = { GOOD = trade_good_incense }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
 		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
 	}
 }

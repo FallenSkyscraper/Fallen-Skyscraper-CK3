@@ -61,6 +61,12 @@ gdp_adopt_republic_government_decision = {
 		sub_realm_size < 25 # Large realm should just become admin instead
 		capital_province = {
 			province_size_level >= 3
+			OR = {
+				has_holding_type = city_holding
+				has_holding_type = castle_holding
+				has_holding_type = temple_citadel_holding
+				has_holding_type = metropolis_holding
+			}
 		}
 		OR = {
 			is_independent_ruler = yes
@@ -2665,6 +2671,7 @@ gdp_republic_recruit_talent_decision = {
 					template = trader_martial_template
 					culture = root.culture
 					faith = root.faith
+					rite = root.rite
 					dynasty = none
 					location = root.capital_province
 					save_scope_as = new_trader
@@ -2681,6 +2688,7 @@ gdp_republic_recruit_talent_decision = {
 					template = trader_diplomacy_template
 					culture = root.culture
 					faith = root.faith
+					rite = root.rite
 					dynasty = none
 					location = root.capital_province
 					save_scope_as = new_trader
@@ -2697,6 +2705,7 @@ gdp_republic_recruit_talent_decision = {
 					template = trader_stewardship_template
 					culture = root.culture
 					faith = root.faith
+					rite = root.rite
 					dynasty = none
 					location = root.capital_province
 					save_scope_as = new_trader
@@ -4422,9 +4431,7 @@ gdp_war_approval_decree_decision = {
 	cooldown = { years = 5 }
 
 	cost = {
-		treasury_or_gold = {
-			value = total_republic_decree_gold_cost
-		}
+		prestige = total_republic_decree_prestige_cost
 	}
 
 	ai_check_interval_by_tier = {
@@ -4557,8 +4564,10 @@ gdp_war_approval_decree_decision = {
 	}
 
 	ai_potential = {
-		this = liege # I.e. is independent
-		treasury > massive_treasury_value
+		OR = {
+			this = liege # I.e. is independent
+			ai_has_warlike_personality = yes
+		}
 		ai_has_cautious_personality = no
 	}
 
@@ -4629,9 +4638,7 @@ gdp_quarantine_ship_decree_decision = {
 	cooldown = { years = 5 }
 
 	cost = {
-		treasury_or_gold = {
-			value = total_republic_decree_gold_cost
-		}
+		prestige = total_republic_decree_prestige_cost
 	}
 
 	ai_check_interval_by_tier = {

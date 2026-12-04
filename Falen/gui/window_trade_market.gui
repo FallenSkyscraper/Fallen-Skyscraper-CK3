@@ -910,7 +910,7 @@ window = {
 			# Market Holder
 			hbox = {
 				datacontext = "[TradeMarket.GetLocationTitle.GetProvince.GetHolding]"
-				datacontext = "[TradeMarket.GetLocationTitle.GetHolder]"
+				datacontext = "[TradeMarket.GetOwner]"
 				layoutpolicy_horizontal = expanding
 
 				min_height = 80
@@ -1136,21 +1136,19 @@ window = {
 					ignoreinvisible = yes
 					using = tooltip_se
 
-					tooltipwidget = {
-						widget_market_tolls_tooltip_main_window = {
-							datacontext = "[GetPlayer]"
-							datacontext = "[TradeMarket.GetTollLevel]"
-						}
-					}
+
 
 					text_single = {
+						datacontext = "[TradeMarketWindow.GetTollIncomeTooltip]"
 						text = "TOLL_CURRENT_INCOME"
 						align = nobaseline
+						using = tooltip_se
+						tooltipwidget = { widget_value_breakdown_tooltip = {} }
 					}
 
 					button_standard = {
 						name = "toll_level_button"
-						visible = "[TradeMarket.GetLocationTitle.GetHolder.IsLocalPlayer]"
+						visible = "[TradeMarket.GetOwner.IsLocalPlayer]"
 						onclick = "[GetVariableSystem.SetOrToggle( 'market_subwindow', 'tolls' )]"
 						down = "[GetVariableSystem.HasValue( 'market_subwindow', 'tolls' )]"
 						size = { 160 40 }
@@ -1176,12 +1174,26 @@ window = {
 								alwaystransparent = yes
 							}
 						}
+
+						tooltipwidget = {
+							widget_market_tolls_tooltip_main_window = {
+								datacontext = "[GetPlayer]"
+								datacontext = "[TradeMarket.GetTollLevel]"
+							}
+						}
 					}
 
 					hbox_market_toll = {
 						datacontext = "[GetPlayer]"
-						visible = "[And( Not( TradeMarket.GetLocationTitle.GetHolder.IsLocalPlayer ), CanPlayerUseProfitMode )]"
+						visible = "[And( Not( TradeMarket.GetOwner.IsLocalPlayer ), CanPlayerUseProfitMode )]"
 						blockoverride "toll_tooltip" {}
+
+						tooltipwidget = {
+							widget_market_tolls_tooltip_main_window = {
+								datacontext = "[GetPlayer]"
+								datacontext = "[TradeMarket.GetTollLevel]"
+							}
+						}
 					}
 				}
 			}
@@ -1397,7 +1409,7 @@ window = {
 								datacontext = "[Title.GetCountyData]"
 								datacontext = "[AccessHoldingView]"
 
-								visible = "[And( Title.IsCountyCapital, Holding.HasTradePostDistrictSlot )]"
+								visible = "[Holding.HasTradePostDistrictSlot]"
 
 								layoutpolicy_horizontal = expanding
 								size = { 0 80 }
@@ -1881,7 +1893,7 @@ window = {
 								}
 
 								background = {
-									visible = "[And( Not( ObjectsEqual( TradeMarket.GetLocationTitle.GetHolder.GetTopLiege, Character.GetTopLiege ) ), Not( TradeMarket.IsHomeTradeMarketForMerchant( Character.Self ) ) )]"
+									visible = "[And( Not( ObjectsEqual( TradeMarket.GetOwner.GetTopLiege, Character.GetTopLiege ) ), Not( TradeMarket.IsHomeTradeMarketForMerchant( Character.Self ) ) )]"
 									using = Background_Area
 									alpha = 0.8
 								}
@@ -2058,7 +2070,7 @@ window = {
 												layoutpolicy_horizontal = expanding
 
 												text_single = {
-													visible = "[ObjectsEqual( TradeMarket.GetLocationTitle.GetHolder, Character.Self )]"
+													visible = "[ObjectsEqual( TradeMarket.GetOwner, Character.Self )]"
 													layoutpolicy_horizontal = expanding
 													autoresize = no
 													size = { 0 22 }
@@ -2068,7 +2080,7 @@ window = {
 												}
 
 												text_single = {
-													visible = "[And( Not( ObjectsEqual( TradeMarket.GetLocationTitle.GetHolder, Character.Self ) ), ObjectsEqual( TradeMarket.GetLocationTitle.GetHolder.GetTopLiege, Character.GetTopLiege ) )]"
+													visible = "[And( Not( ObjectsEqual( TradeMarket.GetOwner, Character.Self ) ), ObjectsEqual( TradeMarket.GetOwner.GetTopLiege, Character.GetTopLiege ) )]"
 													layoutpolicy_horizontal = expanding
 													autoresize = no
 													text = "THEIR_REALM_MARKET"
@@ -2396,14 +2408,20 @@ types TradeMarketTypes
 				}
 
 				market_good_balance_cell = {
-					visible = "[TradeMarketWindow.HasUnmetNeedsForCategory( TradeGoodCategory.Self )]"
+					visible = "[GreaterThan_CFixedPoint( TradeMarketWindow.GetBuildingNeedsForCategory( TradeGoodCategory.Self ), '(CFixedPoint)0' )]"
 					blockoverride "balance_label" {
 						text = "MARKET_GOOD_BALANCE_BUILDING_NEEDS"
 					}
 
 					blockoverride "balance_value" {
 						text = "MARKET_CATEGORY_BALANCE_BUILDING_NEEDS_VALUE"
-						default_format = "#trade_need"
+						default_format = "#trade_need;underline"
+
+						tooltipwidget = {
+							widget_value_breakdown_tooltip = {
+								datacontext = "[TradeMarketWindow.GetBuildingNeedsBreakdownForCategory( TradeGoodCategory.Self )]"
+							}
+						}
 					}
 				}
 
@@ -2468,42 +2486,8 @@ types TradeMarketTypes
 						spacing = 3
 
 						item = {
-							hbox = {
+							vbox_holding_need_with_buildings = {
 								layoutpolicy_horizontal = expanding
-								spacing = 8
-								margin = { 6 3 }
-
-								tooltipwidget = {
-									widget_trade_market_holding_needs_tooltip = {}
-								}
-
-								background = {
-									using = Background_Area_Characterlist
-								}
-
-								text_single = {
-									text = "[TradeMarketUnmetNeed.GetTitle.GetNameNoTierNoTooltip]"
-									align = nobaseline
-								}
-
-								expand = {}
-
-								text_single = {
-									text = "[TradeMarketUnmetNeed.GetTotalUnmet|1^]"
-									align = nobaseline
-									default_format = "#trade_need"
-								}
-
-								text_single = {
-									size = { 40 25 }
-									autoresize = no
-									text = "[TradeMarketUnmetNeed.GetMarketPriority|O]"
-									default_format = "#light_background"
-									align = nobaseline|center
-									tooltip = "HOLDING_MARKET_PRIORITY_TT"
-
-									using = Background_Letter_No_Frame
-								}
 							}
 						}
 					}
@@ -2649,39 +2633,128 @@ types TradeMarketTypes
 			vbox = {
 				datamodel = "[TradeMarketUnmetNeed.GetBuildings]"
 				layoutpolicy_horizontal = expanding
-				spacing = 3
+				spacing = 2
 
 				item = {
-					hbox = {
+					text_single = {
 						layoutpolicy_horizontal = expanding
-						spacing = 8
-						margin = { 6 3 }
-
-						background = {
-							using = Background_Area_Characterlist
-						}
-
-						text_single = {
-							text = "[TradeMarketUnmetNeedBuilding.GetBuildingName]"
-							align = nobaseline
-						}
-
-						text_single = {
-							visible = "[TradeMarketUnmetNeedBuilding.IsDisabled]"
-							text = "TRADE_MARKET_NEED_BUILDING_DISABLED"
-							align = nobaseline
-						}
-
-						expand = {}
-
-						text_single = {
-							visible = "[Not( TradeMarketUnmetNeedBuilding.IsDisabled )]"
-							text = "[TradeMarketUnmetNeedBuilding.GetUnmetAmount|1^]"
-							align = nobaseline
-							default_format = "#trade_need"
-						}
+						text = "[TradeMarketUnmetNeedBuilding.GetBuildingName]"
+						align = nobaseline
 					}
 				}
+			}
+		}
+	}
+
+	type hbox_trade_market_unmet_need_building = hbox {
+		# needed datacontext
+		#TradeMarketUnmetNeed
+		#TradeMarketUnmetNeedBuilding
+		spacing = 8
+		margin = { 10 0 }
+		using = tooltip_es
+
+		background = {
+			using = Background_Area
+			using = Color_Black
+			alpha = 0.8
+		}
+
+		text_single = {
+			text = "[TradeMarketUnmetNeedBuilding.GetBuildingNameNoTooltip]"
+			align = nobaseline
+		}
+
+		text_single = {
+			visible = "[TradeMarketUnmetNeedBuilding.IsDisabled]"
+			text = "TRADE_MARKET_NEED_BUILDING_DISABLED"
+			align = nobaseline
+		}
+
+		expand = {}
+
+		text_single = {
+			visible = "[Not( TradeMarketUnmetNeedBuilding.IsDisabled )]"
+			text = "[TradeMarketUnmetNeedBuilding.GetUnmetAmount|1^]"
+			align = nobaseline
+			default_format = "#trade_need"
+		}
+
+		tooltipwidget = {
+			building_need_single_tooltip = {
+				datacontext_from_model = {
+					datamodel = "[TradeMarketUnmetNeedBuilding.GetBuildingNeeds]"
+					index = 0
+				}
+				datacontext = "[TradeMarketUnmetNeed.GetTitle.GetHolder]"
+			}
+		}
+	}
+
+	# A holding's unmet need with each of its buildings that has it listed below. datacontext: TradeMarketUnmetNeed
+	type vbox_holding_need_with_buildings = vbox {
+		spacing = 2
+
+		hbox_holding_need_with_priority = {}
+
+		vbox = {
+			datamodel = "[TradeMarketUnmetNeed.GetBuildings]"
+			layoutpolicy_horizontal = expanding
+			spacing = 2
+
+			item = {
+				hbox_trade_market_unmet_need_building = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+				}
+			}
+		}
+	}
+
+	type hbox_holding_need_with_priority = hbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 8
+		margin = { 6 3 }
+		datacontext = "[TradeMarketUnmetNeed.GetTitle]"
+		datacontext = "[Title.GetTradeMarket]"
+
+		background = {
+			using = Background_Area_Characterlist
+		}
+
+		text_single = {
+			size = { 40 25 }
+			autoresize = no
+			text = "[TradeMarketUnmetNeed.GetMarketPriority|O]"
+			default_format = "#light_background"
+			align = nobaseline|center
+
+			using = Background_Letter_No_Frame
+
+			tooltip = "HOLDING_MARKET_PRIORITY_TT"
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 8
+
+			block "holding_needs_tooltip" {
+				tooltipwidget = {
+					widget_trade_market_holding_needs_tooltip = {}
+				}
+			}
+
+			text_single = {
+				text = "[Title.GetNameNoTierNoTooltip]"
+				align = nobaseline
+			}
+
+			expand = {}
+
+			text_single = {
+				text = "[TradeMarketUnmetNeed.GetTotalUnmet|1^]"
+				align = nobaseline
+				default_format = "#trade_need"
 			}
 		}
 	}
@@ -3300,49 +3373,8 @@ types TradeMarketTypes
 								spacing = 3
 
 								item = {
-									hbox = {
+									vbox_holding_need_with_buildings = {
 										layoutpolicy_horizontal = expanding
-										spacing = 8
-										margin = { 6 3 }
-										datacontext = "[TradeMarketUnmetNeed.GetTitle]"
-
-										background = {
-											using = Background_Area_Characterlist
-										}
-
-										text_single = {
-											size = { 40 25 }
-											autoresize = no
-											text = "[TradeMarketUnmetNeed.GetMarketPriority|O]"
-											default_format = "#light_background"
-											align = nobaseline|center
-
-											using = Background_Letter_No_Frame
-
-											tooltip = "HOLDING_MARKET_PRIORITY_TT"
-										}
-
-										hbox = {
-											layoutpolicy_horizontal = expanding
-											spacing = 8
-
-											tooltipwidget = {
-												widget_trade_market_holding_needs_tooltip = {}
-											}
-
-											text_single = {
-												text = "[Title.GetNameNoTierNoTooltip]"
-												align = nobaseline
-											}
-
-											expand = {}
-
-											text_single = {
-												text = "[TradeMarketUnmetNeed.GetTotalUnmet|1^]"
-												align = nobaseline
-												default_format = "#trade_need"
-											}
-										}
 									}
 								}
 							}
@@ -3854,6 +3886,7 @@ types TradeMarketTypes
 									button_ignore = none
 									using = TradeMarket_Mouse_Entry
 									onclick = "[OpenGameViewData( 'trade_market_window', TradeMarket.Self )]"
+									down = "[Or( TradeMarket.IsHovered, TradeMarket.IsSelected )]"
 
 									icon = {
 										size = { 15 15 }
@@ -4230,41 +4263,37 @@ types TradeMarketTypes
 
 	# requires a character datacontext
 	type hbox_market_toll = hbox {
-		datacontext = "[TradeMarket.GetTollLevelForCharacter( Character.Self )]"
+		hbox = {
+			datacontext = "[TradeMarket.GetTollLevelForCharacter( Character.Self )]"
 
-		block "toll_tooltip" {
-			tooltipwidget = {
-				widget_market_tolls_tooltip = {}
+			block "toll_tooltip" {
+				tooltipwidget = {
+					widget_market_tolls_tooltip = {}
+				}
 			}
-		}
 
-		icon = {
-			size = { 26 26 }
-			texture = "gfx/interface/icons/trade/icon_toll.dds"
-			alwaystransparent = yes
+			toll_level_icon = {
+				size = { 26 26 }
 
-			modify_texture = {
-				visible = "[Or(Not( TradeMarket.CharacterHasTollException( Character.Self )), TradeMarket.IsCharacterExemptFromTolls( Character.Self ))]"
-
-				color = { 0.4 0.4 0.4 1 }
-				blend_mode = normal
-				alpha = 0.5
 			}
-		}
+			spacer = {
+				size = { 5 0  }
+			}
 
-		text_single = {
-			visible = "[Not(TradeMarket.IsCharacterExemptFromTolls( Character.Self ))]"
-			text = "[TollLevel.GetName]"
-			align = nobaseline
-			alwaystransparent = yes
-			alpha = "[Select_float( TradeMarket.CharacterHasTollException( Character.Self ), '(float)1.0', '(float)0.5' )]"
-		}
+			text_single = {
+				visible = "[Not(TradeMarket.IsCharacterExemptFromTolls( Character.Self ))]"
+				text = "[TollLevel.GetName]"
+				align = nobaseline
+				alwaystransparent = yes
+				alpha = "[Select_float( TradeMarket.CharacterHasTollException( Character.Self ), '(float)1.0', '(float)0.5' )]"
+			}
 
-		text_single = {
-			visible = "[TradeMarket.IsCharacterExemptFromTolls( Character.Self )]"
-			text = "TOLL_EXEMPT_FROM_TOLLS"
-			align = nobaseline
-			alwaystransparent = yes
+			text_single = {
+				visible = "[TradeMarket.IsCharacterExemptFromTolls( Character.Self )]"
+				text = "TOLL_EXEMPT_FROM_TOLLS"
+				align = nobaseline
+				alwaystransparent = yes
+			}
 		}
 
 		expand = {}

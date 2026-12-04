@@ -244,8 +244,40 @@ fs_seoul_purchase_truce_interaction = {
 	is_shown = { fs_seoul_purchase_truce_participants_trigger = yes }
 	is_valid_showing_failures_only = { fs_seoul_purchase_truce_valid_trigger = yes }
 	on_accept = {
-		custom_tooltip = fs_seoul_purchase_truce_effects_tt
-		hidden_effect = { fs_seoul_purchase_truce_accept_effect = yes }
+		if = {
+			limit = { fs_seoul_purchase_truce_valid_trigger = yes }
+			scope:actor = {
+				change_influence = { value = fs_seoul_purchase_truce_cost multiply = -1 }
+				add_truce_both_ways = {
+					character = scope:recipient
+					days = fs_seoul_purchase_truce_days
+					name = TRUCE_PURCHASED
+				}
+				add_to_bought_truce_list = { TARGET = scope:recipient DAYS = fs_seoul_purchase_truce_days }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = fs_seoul_purchase_truce_accepted_actor
+					left_icon = scope:recipient
+				}
+			}
+			scope:recipient = {
+				change_influence = { value = fs_seoul_purchase_truce_recipient_influence }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = fs_seoul_purchase_truce_accepted_recipient
+					left_icon = scope:actor
+				}
+			}
+		}
+		else = {
+			scope:actor = {
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = fs_seoul_purchase_truce_terms_changed
+					left_icon = scope:recipient
+				}
+			}
+		}
 	}
 	on_decline = {
 		scope:actor = {

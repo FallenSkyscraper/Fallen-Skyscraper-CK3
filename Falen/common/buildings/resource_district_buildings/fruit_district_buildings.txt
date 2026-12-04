@@ -101,7 +101,7 @@ fruit_distillery_1 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_new_building_modifier = yes
 	}
@@ -161,7 +161,7 @@ fruit_distillery_2 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -221,7 +221,7 @@ fruit_distillery_3 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -281,7 +281,7 @@ fruit_distillery_4 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -340,7 +340,7 @@ fruit_distillery_5 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_spirits CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -963,6 +963,7 @@ fruit_resource_building_10 = {
 cider_brewery_1 = {
 
 	construction_time = construction_time_6_months
+	district_level_requirement = 3
 	can_construct_potential = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
@@ -1017,7 +1018,7 @@ cider_brewery_1 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_new_building_modifier = yes
 	}
@@ -1027,7 +1028,7 @@ cider_brewery_1 = {
 cider_brewery_2 = {
 
 	construction_time = construction_time_9_months
-	district_level_requirement = 2
+	district_level_requirement = 3
 	can_construct_potential = {
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
@@ -1085,7 +1086,7 @@ cider_brewery_2 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1153,7 +1154,7 @@ cider_brewery_3 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -1221,7 +1222,7 @@ cider_brewery_4 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1288,7 +1289,7 @@ cider_brewery_5 = {
 		ai_resource_building_need_category_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_category_shortage_modifier = { GOOD = trade_good_beer CATEGORY = trade_category_alcohol }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1510,7 +1511,6 @@ drying_terraces_5 = {
 preserved_fruit_workshops_1 = {
 
 	construction_time = construction_time_6_months
-	district_level_requirement = 3
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1555,7 +1555,7 @@ preserved_fruit_workshops_1 = {
 		base = 10
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_new_building_modifier = yes
 	}
 
@@ -1564,7 +1564,7 @@ preserved_fruit_workshops_1 = {
 preserved_fruit_workshops_2 = {
 
 	construction_time = construction_time_9_months
-	district_level_requirement = 3
+	district_level_requirement = 2
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1610,7 +1610,7 @@ preserved_fruit_workshops_2 = {
 		base = 10
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
@@ -1682,7 +1682,7 @@ preserved_fruit_workshops_3 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_sugar }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
@@ -1754,7 +1754,7 @@ preserved_fruit_workshops_4 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_sugar }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 
@@ -1825,7 +1825,7 @@ preserved_fruit_workshops_5 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_sugar }
 		directive_to_build_economy_modifier = yes
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 
@@ -1893,6 +1893,7 @@ syrup_boiling_vats_1 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_wine CATEGORY = trade_category_alcohol }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_new_building_modifier = yes
 	}
 
@@ -1963,6 +1964,7 @@ syrup_boiling_vats_2 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_wine CATEGORY = trade_category_alcohol }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
@@ -2033,6 +2035,7 @@ syrup_boiling_vats_3 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_wine CATEGORY = trade_category_alcohol }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
@@ -2103,6 +2106,7 @@ syrup_boiling_vats_4 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_wine CATEGORY = trade_category_alcohol }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 
@@ -2172,6 +2176,7 @@ syrup_boiling_vats_5 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_fruit CATEGORY = trade_category_comforts }
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_wine CATEGORY = trade_category_alcohol }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 

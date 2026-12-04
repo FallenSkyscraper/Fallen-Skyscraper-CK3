@@ -182,13 +182,13 @@ fs_silk_road_save_source_culture_effect = {
 	random_in_global_list = {
 		variable = silk_road_markets
 		limit = {
-			exists = trade_market_owner.title_province.culture
-			trade_market_owner.title_province.county = {
+			exists = trade_market_capital.title_province.culture
+			trade_market_capital.title_province.county = {
 				any_county_situation = {
 					this = root
 				}
 			}
-			trade_market_owner.title_province.culture = {
+			trade_market_capital.title_province.culture = {
 				any_known_innovation = {
 					OR = {
 						this = culture_innovation:innovation_NH
@@ -248,7 +248,7 @@ fs_silk_road_save_source_culture_effect = {
 				}
 			}
 		}
-		trade_market_owner.title_province.culture = {
+		trade_market_capital.title_province.culture = {
 			save_temporary_scope_as = fs_silk_road_source_culture
 		}
 	}

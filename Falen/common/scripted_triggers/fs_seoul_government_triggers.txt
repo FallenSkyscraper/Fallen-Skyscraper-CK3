@@ -96,24 +96,25 @@ fs_seoul_purchase_truce_valid_trigger = {
 	}
 }
 
-# Interaction scope. A Seoul ruler or any ruler below one may only receive
-# vassals who already belong to that same Seoul ruler's subrealm.
+# Interaction visibility. The source ruler identifies internal transfers
+# before a particular vassal has been selected.
 fs_seoul_vassalization_allowed_trigger = {
 	$NEW_LIEGE$ = {
-		custom_tooltip = {
-			text = fs_seoul_external_vassalization_forbidden_tt
-			OR = {
-				NOR = {
-					government_has_flag = government_is_seoul
-					any_liege_or_above = { government_has_flag = government_is_seoul }
+		OR = {
+			NOR = {
+				government_has_flag = government_is_seoul
+				any_liege_or_above = { government_has_flag = government_is_seoul }
+			}
+			AND = {
+				government_has_flag = government_is_seoul
+				$NEW_VASSAL$ = {
+					OR = { this = prev is_vassal_or_below_of = prev }
 				}
-				AND = {
-					government_has_flag = government_is_seoul
-					$NEW_VASSAL$ = { is_vassal_or_below_of = prev }
-				}
-				any_liege_or_above = {
-					government_has_flag = government_is_seoul
-					$NEW_VASSAL$ = { is_vassal_or_below_of = prev }
+			}
+			any_liege_or_above = {
+				government_has_flag = government_is_seoul
+				$NEW_VASSAL$ = {
+					OR = { this = prev is_vassal_or_below_of = prev }
 				}
 			}
 		}

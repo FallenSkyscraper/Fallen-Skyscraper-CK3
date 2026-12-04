@@ -531,6 +531,32 @@ duchy_landless_adventurer_camp = {
 	governments = { landless_adventurer_government }
 }
 
+duchy_landless_patrician_family = {
+	type = title
+	tier = duchy
+	priority = 30
+	governments = { republic_government }
+	domicile_type = merchant_company
+	special_title = noble_family
+
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+county_landless_patrician_family = {
+	type = title
+	tier = county
+	priority = 30
+	governments = { republic_government }
+	domicile_type = merchant_company
+	special_title = noble_family
+
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
 ### Devaraja ###
 devaraja = {
 	type = character
@@ -557,5 +583,184 @@ devarani = {
 
 	flavourization_rules = { 
 		only_independent = yes
+	}
+}
+
+# Republic patricians
+republic_estate_holder_male = {
+	type = character
+	gender = male
+	special = domicile
+	domicile_type = merchant_company
+	priority = 13
+	governments = { republic_government }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_female = {
+	type = character
+	gender = female
+	special = domicile
+	domicile_type = merchant_company
+	priority = 13
+	governments = { republic_government }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_latin_male = {
+	type = character
+	gender = male
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	heritages = { heritage_latin }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_latin_female = {
+	type = character
+	gender = female
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	heritages = { heritage_latin }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_germanic_male = {
+	type = character
+	gender = male
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	heritages = { heritage_central_germanic }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_germanic_female = {
+	type = character
+	gender = female
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	heritages = { heritage_central_germanic }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_frankish_male = {
+	type = character
+	gender = male
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	heritages = { heritage_frankish }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_frankish_female = {
+	type = character
+	gender = female
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	heritages = { heritage_frankish }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_greek_male = {
+	type = character
+	gender = male
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	heritages = { heritage_byzantine }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_greek_female = {
+	type = character
+	gender = female
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	heritages = { heritage_byzantine }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_arabic_male = {
+	type = character
+	gender = male
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	name_lists = { name_list_andalusian name_list_bedouin name_list_egyptian name_list_levantine name_list_maghrebi name_list_yemeni }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
+	}
+}
+
+republic_estate_holder_arabic_female = {
+	type = character
+	gender = female
+	special = domicile
+	domicile_type = merchant_company
+	priority = 14
+	governments = { republic_government }
+	name_lists = { name_list_andalusian name_list_bedouin name_list_egyptian name_list_levantine name_list_maghrebi name_list_yemeni }
+
+	flavourization_rules = {
+		top_liege = no
+		ignore_top_liege_government = yes
 	}
 }

@@ -651,6 +651,7 @@ ivory_resource_building_10 = {
 #Uses Ivory to produce monthly piety
 sacred_elephant_compound_1 = {
 	construction_time = construction_time_6_months
+	district_level_requirement = 3
 
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
@@ -717,7 +718,7 @@ sacred_elephant_compound_1 = {
 sacred_elephant_compound_2 = {
 	construction_time = construction_time_9_months
 
-	district_level_requirement = 2
+	district_level_requirement = 3
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 		OR = {
@@ -993,6 +994,7 @@ sacred_elephant_compound_5 = {
 #Uses Ivory to reduce stationed elephant cavalry maintenance
 military_elephant_compound_1 = {
 	construction_time = construction_time_6_months
+	district_level_requirement = 3
 
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
@@ -1021,8 +1023,8 @@ military_elephant_compound_1 = {
 		amount = basic_resource_need
 		modifiers = {
 			province_modifier = {
-				stationed_elephant_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_elephant_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_elephant_cavalry_damage_mult = low_maa_damage_tier_1
+				stationed_elephant_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 		}
 	}
@@ -1046,7 +1048,7 @@ military_elephant_compound_1 = {
 military_elephant_compound_2 = {
 	construction_time = construction_time_9_months
 
-	district_level_requirement = 2
+	district_level_requirement = 3
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -1079,8 +1081,8 @@ military_elephant_compound_2 = {
 		can_be_filled_multiple_times = 2
 		modifiers = {
 			province_modifier = {
-				stationed_elephant_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_elephant_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_elephant_cavalry_damage_mult = low_maa_damage_tier_1
+				stationed_elephant_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 		}
 	}
@@ -1136,8 +1138,8 @@ military_elephant_compound_3 = {
 		can_be_filled_multiple_times = 3
 		modifiers = {
 			province_modifier = {
-				stationed_elephant_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_elephant_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_elephant_cavalry_damage_mult = low_maa_damage_tier_1
+				stationed_elephant_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 		}
 	}
@@ -1193,8 +1195,8 @@ military_elephant_compound_4 = {
 		can_be_filled_multiple_times = 4
 		modifiers = {
 			province_modifier = {
-				stationed_elephant_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_elephant_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_elephant_cavalry_damage_mult = low_maa_damage_tier_1
+				stationed_elephant_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 		}
 	}
@@ -1250,8 +1252,8 @@ military_elephant_compound_5 = {
 		can_be_filled_multiple_times = 5
 		modifiers = {
 			province_modifier = {
-				stationed_elephant_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_elephant_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_elephant_cavalry_damage_mult = low_maa_damage_tier_1
+				stationed_elephant_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 		}
 	}

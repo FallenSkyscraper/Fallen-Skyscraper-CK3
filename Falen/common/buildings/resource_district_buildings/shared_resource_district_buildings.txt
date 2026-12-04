@@ -888,6 +888,7 @@ cooper_workshop_1 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_new_building_modifier = yes
 	}
 
@@ -943,6 +944,7 @@ cooper_workshop_2 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
@@ -998,6 +1000,7 @@ cooper_workshop_3 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
@@ -1053,6 +1056,7 @@ cooper_workshop_4 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 
@@ -1107,6 +1111,7 @@ cooper_workshop_5 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 
@@ -1123,7 +1128,6 @@ cooper_workshop_5 = {
 cattle_tannery_1 = {
 
 	construction_time = construction_time_6_months
-	district_level_requirement = 3
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 		NOT = { rite = { rite_has_parameter = leather_forbidden } }
@@ -1189,7 +1193,7 @@ cattle_tannery_1 = {
 		ai_resource_building_consumer_category_modifier = { GOOD = trade_good_cattle CATEGORY = trade_category_beasts_of_burden }
 		directive_to_build_economy_modifier = yes
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_new_building_modifier = yes
 	}
@@ -1199,7 +1203,7 @@ cattle_tannery_1 = {
 cattle_tannery_2 = {
 
 	construction_time = construction_time_9_months
-	district_level_requirement = 3
+	district_level_requirement = 2
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 		NOT = { rite = { rite_has_parameter = leather_forbidden } }
@@ -1303,7 +1307,7 @@ cattle_tannery_2 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1416,7 +1420,7 @@ cattle_tannery_3 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -1529,7 +1533,7 @@ cattle_tannery_4 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -1641,7 +1645,7 @@ cattle_tannery_5 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -1653,6 +1657,7 @@ cattle_tannery_5 = {
 wool_tannery_1 = {
 
 	construction_time = construction_time_6_months
+	district_level_requirement = 5
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 		NOT = { rite = { rite_has_parameter = leather_forbidden } }
@@ -1716,7 +1721,7 @@ wool_tannery_1 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wool }
 		directive_to_build_economy_modifier = yes
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_new_building_modifier = yes
 	}
@@ -1726,7 +1731,7 @@ wool_tannery_1 = {
 wool_tannery_2 = {
 
 	construction_time = construction_time_9_months
-	district_level_requirement = 2
+	district_level_requirement = 5
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 		NOT = { rite = { rite_has_parameter = leather_forbidden } }
@@ -1830,7 +1835,7 @@ wool_tannery_2 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -1943,7 +1948,7 @@ wool_tannery_3 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -2056,7 +2061,7 @@ wool_tannery_4 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -2168,7 +2173,7 @@ wool_tannery_5 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -2243,7 +2248,7 @@ furs_tannery_1 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_furs }
 		directive_to_build_economy_modifier = yes
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_new_building_modifier = yes
 	}
@@ -2357,7 +2362,7 @@ furs_tannery_2 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -2470,7 +2475,7 @@ furs_tannery_3 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -2583,7 +2588,7 @@ furs_tannery_4 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -2695,7 +2700,7 @@ furs_tannery_5 = {
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_salt }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_alum }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
-		ai_income_building_modifier = yes
+		ai_income_production_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_leather }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -2761,6 +2766,7 @@ paper_workshop_1 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_textiles }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_new_building_modifier = yes
 	}
@@ -2822,6 +2828,7 @@ paper_workshop_2 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_textiles }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -2883,6 +2890,7 @@ paper_workshop_3 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_textiles }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -2944,6 +2952,7 @@ paper_workshop_4 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_textiles }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
@@ -3004,6 +3013,7 @@ paper_workshop_5 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_textiles }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_books_paper }
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
@@ -3063,6 +3073,7 @@ dyehouse_1 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_dyes }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_new_building_modifier = yes
 	}
 
@@ -3143,6 +3154,7 @@ dyehouse_2 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_dyes }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
@@ -3243,6 +3255,7 @@ dyehouse_3 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_dyes }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
@@ -3363,6 +3376,7 @@ dyehouse_4 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_dyes }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 
@@ -3502,6 +3516,7 @@ dyehouse_5 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_dyes }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 
@@ -3510,6 +3525,7 @@ dyehouse_5 = {
 seasonal_labor_shared_1 = {
 
 	construction_time = construction_time_6_months
+	district_level_requirement = 5
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -3520,18 +3536,7 @@ seasonal_labor_shared_1 = {
 	}
 	cost_gold = resource_district_normal_tier_1_cost
 	province_modifier = {
-		trade_category_cereals_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_category_fabrics_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_category_luxury_consumption_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_hemp_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_fruit_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_cattle_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_honey_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_wine_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_tea_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_medicaments_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_opium_production_mult = seasonal_labor_shared_agri_mult_tier_1
-		trade_good_incense_production_mult = seasonal_labor_shared_agri_mult_tier_1
+		trade_category_seasonal_goods_production_mult = seasonal_labor_shared_agri_mult_tier_1
 		monthly_province_size_change_when_below_baseline_add = seasonal_labor_size_growth_tier_1
 		agricultural_tax_mult = seasonal_labor_shared_agri_tax_mult_tier_1
 	}
@@ -3550,7 +3555,7 @@ seasonal_labor_shared_1 = {
 seasonal_labor_shared_2 = {
 
 	construction_time = construction_time_9_months
-	district_level_requirement = 2
+	district_level_requirement = 5
 	can_construct_potential = {
 		building_requirement_non_tribal = yes
 	}
@@ -3563,18 +3568,7 @@ seasonal_labor_shared_2 = {
 	}
 	cost_gold = resource_district_normal_tier_2_cost
 	province_modifier = {
-		trade_category_cereals_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_category_fabrics_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_category_luxury_consumption_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_hemp_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_fruit_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_cattle_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_honey_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_wine_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_tea_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_medicaments_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_opium_production_mult = seasonal_labor_shared_agri_mult_tier_2
-		trade_good_incense_production_mult = seasonal_labor_shared_agri_mult_tier_2
+		trade_category_seasonal_goods_production_mult = seasonal_labor_shared_agri_mult_tier_2
 		monthly_province_size_change_when_below_baseline_add = seasonal_labor_size_growth_tier_2
 		agricultural_tax_mult = seasonal_labor_shared_agri_tax_mult_tier_2
 	}
@@ -3605,18 +3599,7 @@ seasonal_labor_shared_3 = {
 	}
 	cost_gold = resource_district_normal_tier_3_cost
 	province_modifier = {
-		trade_category_cereals_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_category_fabrics_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_category_luxury_consumption_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_hemp_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_fruit_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_cattle_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_honey_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_wine_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_tea_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_medicaments_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_opium_production_mult = seasonal_labor_shared_agri_mult_tier_3
-		trade_good_incense_production_mult = seasonal_labor_shared_agri_mult_tier_3
+		trade_category_seasonal_goods_production_mult = seasonal_labor_shared_agri_mult_tier_3
 		monthly_province_size_change_when_below_baseline_add = seasonal_labor_size_growth_tier_3
 		agricultural_tax_mult = seasonal_labor_shared_agri_tax_mult_tier_3
 	}
@@ -3647,18 +3630,7 @@ seasonal_labor_shared_4 = {
 	}
 	cost_gold = resource_district_normal_tier_4_cost
 	province_modifier = {
-		trade_category_cereals_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_category_fabrics_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_category_luxury_consumption_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_hemp_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_fruit_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_cattle_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_honey_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_wine_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_tea_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_medicaments_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_opium_production_mult = seasonal_labor_shared_agri_mult_tier_4
-		trade_good_incense_production_mult = seasonal_labor_shared_agri_mult_tier_4
+		trade_category_seasonal_goods_production_mult = seasonal_labor_shared_agri_mult_tier_4
 		monthly_province_size_change_when_below_baseline_add = seasonal_labor_size_growth_tier_4
 		agricultural_tax_mult = seasonal_labor_shared_agri_tax_mult_tier_4
 	}
@@ -3689,18 +3661,7 @@ seasonal_labor_shared_5 = {
 	}
 	cost_gold = resource_district_normal_tier_5_cost
 	province_modifier = {
-		trade_category_cereals_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_category_fabrics_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_category_luxury_consumption_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_hemp_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_fruit_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_cattle_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_honey_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_wine_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_tea_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_medicaments_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_opium_production_mult = seasonal_labor_shared_agri_mult_tier_5
-		trade_good_incense_production_mult = seasonal_labor_shared_agri_mult_tier_5
+		trade_category_seasonal_goods_production_mult = seasonal_labor_shared_agri_mult_tier_5
 		monthly_province_size_change_when_below_baseline_add = seasonal_labor_size_growth_tier_5
 		agricultural_tax_mult = seasonal_labor_shared_agri_tax_mult_tier_5
 	}
@@ -3943,10 +3904,12 @@ saddlers_1 = {
 		not_rite_parameter = leather_forbidden
 		modifiers = {
 			province_modifier = {
-				stationed_light_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_light_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_light_cavalry_toughness_mult = low_maa_toughness_tier_1
+				stationed_heavy_cavalry_toughness_mult = low_maa_toughness_tier_1
+			}
+			province_culture_modifier = {
+				parameter = unlock_maa_horse_archers
+				stationed_archer_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
@@ -3966,6 +3929,7 @@ saddlers_1 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_leather }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_new_building_modifier = yes
 	}
 
@@ -4009,10 +3973,12 @@ saddlers_2 = {
 
 		modifiers = {
 			province_modifier = {
-				stationed_light_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_light_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_light_cavalry_toughness_mult = low_maa_toughness_tier_1
+				stationed_heavy_cavalry_toughness_mult = low_maa_toughness_tier_1
+			}
+			province_culture_modifier = {
+				parameter = unlock_maa_horse_archers
+				stationed_archer_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
@@ -4031,6 +3997,7 @@ saddlers_2 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_leather }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
@@ -4074,10 +4041,12 @@ saddlers_3 = {
 
 		modifiers = {
 			province_modifier = {
-				stationed_light_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_light_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_light_cavalry_toughness_mult = low_maa_toughness_tier_1
+				stationed_heavy_cavalry_toughness_mult = low_maa_toughness_tier_1
+			}
+			province_culture_modifier = {
+				parameter = unlock_maa_horse_archers
+				stationed_archer_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
@@ -4096,6 +4065,7 @@ saddlers_3 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_leather }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
@@ -4139,10 +4109,12 @@ saddlers_4 = {
 
 		modifiers = {
 			province_modifier = {
-				stationed_light_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_light_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_light_cavalry_toughness_mult = low_maa_toughness_tier_1
+				stationed_heavy_cavalry_toughness_mult = low_maa_toughness_tier_1
+			}
+			province_culture_modifier = {
+				parameter = unlock_maa_horse_archers
+				stationed_archer_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
@@ -4161,6 +4133,7 @@ saddlers_4 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_leather }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
 	}
 
@@ -4204,10 +4177,12 @@ saddlers_5 = {
 
 			modifiers = {
 			province_modifier = {
-				stationed_light_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_light_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_low_modifier = stationed_maa_need_maintenance_reduction
-				stationed_heavy_cavalry_maintenance_high_modifier = stationed_maa_need_maintenance_reduction
+				stationed_light_cavalry_toughness_mult = low_maa_toughness_tier_1
+				stationed_heavy_cavalry_toughness_mult = low_maa_toughness_tier_1
+			}
+			province_culture_modifier = {
+				parameter = unlock_maa_horse_archers
+				stationed_archer_cavalry_toughness_mult = low_maa_toughness_tier_1
 			}
 			province_government_modifier = {
 				not_parameter = government_is_tribal
@@ -4225,6 +4200,7 @@ saddlers_5 = {
 		base = 10
 		ai_resource_building_consumer_modifier = { GOOD = trade_good_leather }
 		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 
@@ -4256,9 +4232,9 @@ small_mining_pit_1 = {
 	type_icon = "resource_buildings/mines.dds"
 	ai_value = {
 		base = 10
-		ai_resource_building_staple_need_modifier = { GOOD = trade_good_stone }
+		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
-		ai_market_staple_shortage_modifier = { GOOD = trade_good_stone }
+		ai_economical_building_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = ancient_miners_pit_mines }
 		ai_resource_new_building_modifier = yes
 	}
@@ -4295,9 +4271,9 @@ small_mining_pit_2 = {
 	type_icon = "resource_buildings/mines.dds"
 	ai_value = {
 		base = 10
-		ai_resource_building_staple_need_modifier = { GOOD = trade_good_stone }
+		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
-		ai_market_staple_shortage_modifier = { GOOD = trade_good_stone }
+		ai_economical_building_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = ancient_miners_pit_mines }
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
@@ -4333,9 +4309,9 @@ small_mining_pit_3 = {
 	type_icon = "resource_buildings/mines.dds"
 	ai_value = {
 		base = 10
-		ai_resource_building_staple_need_modifier = { GOOD = trade_good_stone }
+		ai_general_building_modifier = yes
 		directive_to_build_economy_modifier = yes
-		ai_market_staple_shortage_modifier = { GOOD = trade_good_stone }
+		ai_economical_building_preference_modifier = yes
 		ai_cultural_unlock_building_modifier = { PARAMETER = ancient_miners_pit_mines }
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -4767,6 +4743,7 @@ naphta_pit_1 = {
 	cost_gold = resource_district_normal_tier_1_cost
 	province_modifier = {
 		trade_good_medicaments_production_add = naphta_pit_medicaments_tier_1
+		stationed_maa_siege_value_mult = low_maa_siege_value_tier_1
 	}
 	province_government_modifier = {
 		not_parameter = government_is_tribal
@@ -4808,6 +4785,7 @@ naphta_pit_2 = {
 	cost_gold = resource_district_normal_tier_2_cost
 	province_modifier = {
 		trade_good_medicaments_production_add = naphta_pit_medicaments_tier_2
+		stationed_maa_siege_value_mult = low_maa_siege_value_tier_2
 	}
 	province_government_modifier = {
 		not_parameter = government_is_tribal
@@ -4848,6 +4826,7 @@ naphta_pit_3 = {
 	cost_gold = resource_district_normal_tier_3_cost
 	province_modifier = {
 		trade_good_medicaments_production_add = naphta_pit_medicaments_tier_3
+		stationed_maa_siege_value_mult = low_maa_siege_value_tier_3
 	}
 	province_government_modifier = {
 		not_parameter = government_is_tribal
@@ -4888,6 +4867,7 @@ naphta_pit_4 = {
 	cost_gold = resource_district_normal_tier_4_cost
 	province_modifier = {
 		trade_good_medicaments_production_add = naphta_pit_medicaments_tier_4
+		stationed_maa_siege_value_mult = low_maa_siege_value_tier_4
 	}
 	province_government_modifier = {
 		not_parameter = government_is_tribal
@@ -4928,6 +4908,7 @@ naphta_pit_5 = {
 	cost_gold = resource_district_normal_tier_5_cost
 	province_modifier = {
 		trade_good_medicaments_production_add = naphta_pit_medicaments_tier_5
+		stationed_maa_siege_value_mult = low_maa_siege_value_tier_5
 	}
 	province_government_modifier = {
 		not_parameter = government_is_tribal
@@ -4944,6 +4925,1369 @@ naphta_pit_5 = {
 		ai_resource_building_need_modifier = { GOOD = trade_good_medicaments }
 		directive_to_build_economy_modifier = yes
 		ai_market_shortage_modifier = { GOOD = trade_good_medicaments }
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+}
+
+tunnelers_guild_1 = {
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_1_tribal
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = tunnelers_guild_2
+	type_icon = "regular_buildings/siege_works.dds"
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_new_building_modifier = yes
+	}
+
+}
+
+tunnelers_guild_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_2_tribal
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = tunnelers_guild_3
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+}
+
+tunnelers_guild_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_3_tribal
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = tunnelers_guild_4
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+}
+
+tunnelers_guild_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_4
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_4_tribal
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = tunnelers_guild_5
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+}
+
+tunnelers_guild_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_5
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = tunnelers_guild_income_tier_5_tribal
+	}
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				stationed_siege_weapon_siege_value_mult = low_maa_siege_value_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_wood }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+}
+
+bowyers_workshop_1 = {
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_1
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_1_tribal
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				stationed_archers_damage_mult = low_maa_damage_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = bowyers_workshop_2
+	type_icon = "regular_buildings/archery_ranges.dds"
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_carpentry_supplies }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_new_building_modifier = yes
+	}
+
+}
+
+bowyers_workshop_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_2
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_2_tribal
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				stationed_archers_damage_mult = low_maa_damage_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = bowyers_workshop_3
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_carpentry_supplies }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+}
+
+bowyers_workshop_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_3
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_3_tribal
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				stationed_archers_damage_mult = low_maa_damage_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = bowyers_workshop_4
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_carpentry_supplies }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+}
+
+bowyers_workshop_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_4
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_4_tribal
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				stationed_archers_damage_mult = low_maa_damage_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = bowyers_workshop_5
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_carpentry_supplies }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+}
+
+bowyers_workshop_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_5
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_woodland_tax = bowyers_workshop_income_tier_5_tribal
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				stationed_archers_damage_mult = low_maa_damage_tier_1
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_carpentry_supplies }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+}
+
+harvest_levy_1 = {
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	levy = small_building_levy_tier_1
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = harvest_levy_2
+	type_icon = "regular_buildings/militia_musterhouses.dds"
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_new_building_modifier = yes
+	}
+
+}
+
+harvest_levy_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	levy = small_building_levy_tier_2
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_2
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = harvest_levy_3
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+}
+
+harvest_levy_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	levy = small_building_levy_tier_3
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_3
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = harvest_levy_4
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+}
+
+harvest_levy_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	levy = small_building_levy_tier_4
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_4
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = harvest_levy_5
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+}
+
+harvest_levy_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	levy = small_building_levy_tier_5
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_5
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = harvest_levy_agricultural_tax_per_cereals_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_cereals }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+}
+
+growers_levy_1 = {
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	levy = small_building_levy_tier_1
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = growers_levy_2
+	type_icon = "regular_buildings/militia_musterhouses.dds"
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_new_building_modifier = yes
+	}
+
+}
+
+growers_levy_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	levy = small_building_levy_tier_2
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_2
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = growers_levy_3
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+}
+
+growers_levy_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	levy = small_building_levy_tier_3
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_3
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = growers_levy_4
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+}
+
+growers_levy_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	levy = small_building_levy_tier_4
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_4
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = growers_levy_5
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+}
+
+growers_levy_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	levy = small_building_levy_tier_5
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_5
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = growers_levy_agricultural_tax_per_comforts_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_comforts }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+}
+
+fishermans_levy_1 = {
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	levy = small_building_levy_tier_1
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_fish
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = fishermans_levy_2
+	type_icon = "regular_buildings/militia_musterhouses.dds"
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_fish }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_new_building_modifier = yes
+	}
+
+}
+
+fishermans_levy_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	levy = small_building_levy_tier_2
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_2
+	}
+	trade_good_need = {
+		trade_good = trade_good_fish
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = fishermans_levy_3
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_fish }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+}
+
+fishermans_levy_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	levy = small_building_levy_tier_3
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_3
+	}
+	trade_good_need = {
+		trade_good = trade_good_fish
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = fishermans_levy_4
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_fish }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+}
+
+fishermans_levy_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	levy = small_building_levy_tier_4
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_4
+	}
+	trade_good_need = {
+		trade_good = trade_good_fish
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = fishermans_levy_5
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_fish }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+}
+
+fishermans_levy_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	levy = small_building_levy_tier_5
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_5
+	}
+	trade_good_need = {
+		trade_good = trade_good_fish
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_maritime_tax = fishermans_levy_maritime_tax_per_fish_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_modifier = { GOOD = trade_good_fish }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+
+}
+
+plantation_levy_1 = {
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	levy = small_building_levy_tier_1
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = basic_resource_need
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = plantation_levy_2
+	type_icon = "regular_buildings/militia_musterhouses.dds"
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_luxury_consumption }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_new_building_modifier = yes
+	}
+
+}
+
+plantation_levy_2 = {
+
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	levy = small_building_levy_tier_2
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_2
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = plantation_levy_3
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_luxury_consumption }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+
+}
+
+plantation_levy_3 = {
+
+	construction_time = construction_time_1_year
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	levy = small_building_levy_tier_3
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_3
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = plantation_levy_4
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_luxury_consumption }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+
+}
+
+plantation_levy_4 = {
+
+	construction_time = construction_time_2_years
+	district_level_requirement = 5
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	levy = small_building_levy_tier_4
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_4
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = plantation_levy_5
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_luxury_consumption }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+
+}
+
+plantation_levy_5 = {
+
+	construction_time = construction_time_3_years
+	district_level_requirement = 9
+	can_construct_potential = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	levy = small_building_levy_tier_5
+	province_modifier = {
+		supply_limit = poor_building_supply_limit_tier_5
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				levy_reinforcement_rate = 0.05
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_agricultural_tax = plantation_levy_agricultural_tax_per_luxury_consumption_need_tribal
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_luxury_consumption }
+		directive_to_build_economy_modifier = yes
+		ai_income_building_modifier = yes
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 

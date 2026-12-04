@@ -5263,9 +5263,11 @@ fund_inspiration.1001 = {
 			limit = {
 				has_character_flag = trigger_adventure_completion_event
 			}
-			create_artifact_animal_hide_small_effect = {
+			create_artifact_animal_hide_effect = {
 				OWNER = root
 				HUNTER = scope:inspiration_owner
+				LEGENDARY = no
+				ANIMAL = flag:none
 			}
 			save_scope_value_as = {
 				name = small_hide
@@ -6853,8 +6855,12 @@ fund_inspiration.1051 = {
 			}
 		}
 		inspiration_completion_effect = yes
-		scope:inspiration_owner.activity = {
-			complete_activity = yes
+		scope:inspiration_owner = {
+			if = {
+				limit = { has_variable = gone_adventuring }
+				remove_variable = gone_adventuring
+			}
+			set_location_to_default = yes
 		}
 		hidden_effect = {
 			if = {
@@ -10679,10 +10685,7 @@ fund_inspiration.2060 = {
 		}
 		scope:inspiration = { invest_gold = root.tiny_gold_value }
 		scope:barony_scope.county = {
-			add_county_modifier = {
-				modifier = ep1_fund_inspiration_2070_accept_modifier
-				years = 5
-			}
+			add_popular_opinion = 10
 		}
 		scope:inspiration_owner = {
 			change_artifact_quality_effect = { AMOUNT = 2 }
@@ -10766,10 +10769,7 @@ fund_inspiration.2060 = {
 			change_artifact_quality_effect = { AMOUNT = 2 }
 		}
 		scope:barony_scope.county = {
-			add_county_modifier = {
-				modifier = ep1_fund_inspiration_2070_mock_modifier
-				years = 5
-			}
+			add_popular_opinion = -20
 		}
 		stress_impact = {
 			humble = medium_stress_impact_gain
@@ -15372,8 +15372,11 @@ fund_inspiration.5021 = {
 				}
 			}
 			hidden_effect = {
-				scope:inspiration_owner.activity = {
-					move_activity = scope:adventuring_location.title_province
+				scope:inspiration_owner = {
+					set_location = {
+						location = scope:adventuring_location.title_province
+						stick_to_location = yes
+					}
 				}
 			}
 		}
@@ -17928,8 +17931,11 @@ fund_inspiration.6400 = {
 			add_character_flag = was_deadbeat
 		}
 		hidden_effect = {
-			scope:inspiration_owner.activity = {
-				move_activity = root.capital_province
+			scope:inspiration_owner = {
+				set_location = {
+					location = root.capital_province
+					stick_to_location = yes
+				}
 			}
 		}
 	}
