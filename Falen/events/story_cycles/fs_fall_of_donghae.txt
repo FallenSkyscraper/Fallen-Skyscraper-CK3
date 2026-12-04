@@ -109,13 +109,13 @@ donghae.4 = { # All vassals in Korea break up
 				}
 			}
 		}
-		scope:sobornost = {
+		title:k_sobornost.holder ?= {
 			trigger_event = {
 				id = donghae.6
 				days = 60
 			}
 		}
-		scope:communist = {
+		title:k_cprf.holder ?= {
 			trigger_event = {
 				id = donghae.6
 				days = 60
@@ -124,7 +124,7 @@ donghae.4 = { # All vassals in Korea break up
 	}
 	option = {
 		name = donghae.4.a
-		prestige = -1000
+		add_prestige = -1000
 	}
 }
 donghae.5 = { # Informs to vassal player
@@ -150,48 +150,66 @@ donghae.6 = {
 		character = root
 		animation = war_attacker
 	}
+	trigger = {
+		exists = title:e_donghae.holder
+		NOT = { has_title = title:e_donghae }
+		OR = {
+			has_title = title:k_sobornost
+			has_title = title:k_cprf
+		}
+	}
 	immediate = {
+		if = {
+			limit = { is_vassal_or_below_of = title:e_donghae.holder }
+			create_title_and_vassal_change = {
+				type = independency
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			becomes_independent = { change = scope:change }
+			resolve_title_and_vassal_change = scope:change
+		}
 		add_pressed_claim = title:e_donghae
 		start_war = {
-			casus_belli = major_religious_war
-			target = character:10002
+			cb = major_religious_war
+			target = title:e_donghae.holder
 			target_title = title:k_primorye
 		}
-		
+		if = {
+			limit = {
+				NOT = { has_global_variable = donghae_civilwar_started }
+				any_character_war = {
+					primary_attacker = root
+					primary_defender = title:e_donghae.holder
+					using_cb = major_religious_war
+					casus_belli = { any_target_title = { this = title:k_primorye } }
+				}
+			}
+			set_global_variable = donghae_civilwar_started
+			title:e_donghae.holder = {
+				trigger_event = { id = donghae.7 days = 1 }
+			}
+		}
 	}
 	option = {
 		name = donghae.6.a
 		trigger = {
-			root = scope:sobornost
+			has_title = title:k_sobornost
 		}
 		add_prestige = 500
 		add_gold = 300
 		add_piety = 800
 		add_piety_level = 1
-		hidden_tooltip = {
-			if = {
-				limit = { NOT = { has_global_variable = donghae_civilwar_started } }
-				title:e_donghae.holder = { trigger_event = donghae.7 }
-				set_global_variable = donghae_civilwar_started
-			}
-		}
 	}
 	option = {
 		name = donghae.6.b
 		trigger = {
-			NOT = { root = scope:sobornost }
+			has_title = title:k_cprf
 		}
 		add_prestige = 500
 		add_gold = 300
 		add_piety = 800
 		add_piety_level = 1
-		hidden_tooltip = {
-			if = {
-				limit = { NOT = { has_global_variable = donghae_civilwar_started } }
-				title:e_donghae.holder = { trigger_event = donghae.7 }
-				set_global_variable = donghae_civilwar_started
-			}
-		}
 	}
 }
 donghae.7 = { # Rebels declared war on me!
@@ -203,25 +221,11 @@ donghae.7 = { # Rebels declared war on me!
 		character = root
 		animation = war_attacker
 	}
-	immediate = {
-		create_title_and_vassal_change = {
-			type = independency
-			save_scope_as = change
-			add_claim_on_loss = no
-		}
-		every_vassal = {
-			limit = {
-				highest_held_title_tier = tier_kingdom
-			}
-			becomes_independent = { change = scope:change }
-		}
-		resolve_title_and_vassal_change = scope:change
-	}
 	option = {
 		name = donghae.7.a
 	}
 }
-donghae.8 = { # Not Work
+donghae.8 = {
 	type = character_event
 	title = donghae.8.t
 	desc = donghae.8.desc

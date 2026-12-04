@@ -12,13 +12,27 @@
 			level = 4
 		}
 		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
 			type = urban_housing_district
 			level = 3
+		}
+		district = {
+			type = port_district
+			level = 2
 		}
 	}
 }
 2803 = {	# 레닌스키
 	holding = city_holding
+	districts = {
+		district = {
+			type = urban_housing_district
+			level = 1
+		}
+	}
 }
 2801 = {	# 페르보레첸스키
 	holding = none
@@ -36,7 +50,7 @@
 	districts = {
 		district = {
 			type = grain_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -49,10 +63,14 @@
 	culture = pyotr
 	rite = primorsky_rite
 	holding = castle_holding
-
+	province_size = 2
 	districts = {
 		district = {
 			type = fish_district
+			level = 2
+		}
+		district = {
+			type = port_district
 			level = 1
 		}
 	}
@@ -73,7 +91,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -86,8 +104,8 @@
 
 	districts = {
 		district = {
-			type = fish_district
-			level = 1
+			type = forestry_district
+			level = 2
 		}
 	}
 }
@@ -104,7 +122,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -124,7 +142,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -145,7 +163,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -266,10 +284,14 @@
 	culture = pyotr
 	rite = primorsky_rite
 	holding = castle_holding
-
+	
 	districts = {
 		district = {
 			type = fish_district
+			level = 1
+		}
+		district = {
+			type = military_district
 			level = 1
 		}
 	}
@@ -379,6 +401,10 @@
 			type = forestry_district
 			level = 1
 		}
+		district = {
+			type = military_district
+			level = 1
+		}
 	}
 }
 2763 = {	# 루드나야
@@ -465,7 +491,15 @@
 
 	districts = {
 		district = {
-			type = forestry_district
+			type = furs_district
+			level = 3
+		}
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = walls_district
 			level = 1
 		}
 	}
@@ -592,7 +626,7 @@
 	districts = {
 		district = {
 			type = grain_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -609,7 +643,7 @@
 	districts = {
 		district = {
 			type = grain_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -644,6 +678,10 @@
 	districts = {
 		district = {
 			type = grain_district
+			level = 3
+		}
+		district = {
+			type = walls_district
 			level = 1
 		}
 	}
@@ -661,7 +699,7 @@
 	districts = {
 		district = {
 			type = grain_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -677,8 +715,8 @@
 
 	districts = {
 		district = {
-			type = forestry_district
-			level = 1
+			type = furs_district
+			level = 2
 		}
 	}
 }
@@ -696,6 +734,10 @@
 	districts = {
 		district = {
 			type = forestry_district
+			level = 3
+		}
+		district = {
+			type = walls_district
 			level = 1
 		}
 	}
@@ -713,7 +755,7 @@
 	districts = {
 		district = {
 			type = forestry_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -730,7 +772,7 @@
 	districts = {
 		district = {
 			type = grain_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -747,7 +789,7 @@
 	districts = {
 		district = {
 			type = grain_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -765,6 +807,10 @@
 	districts = {
 		district = {
 			type = grain_district
+			level = 3
+		}
+		district = {
+			type = walls_district
 			level = 1
 		}
 	}
@@ -782,7 +828,7 @@
 	districts = {
 		district = {
 			type = grain_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -799,7 +845,7 @@
 	districts = {
 		district = {
 			type = forestry_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -816,7 +862,7 @@
 	districts = {
 		district = {
 			type = forestry_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -830,10 +876,22 @@
 	culture = khanka
 	rite = anti_revisionism
 	holding = castle_holding
-
+	province_size = 3
 	districts = {
 		district = {
 			type = grain_district
+			level = 3
+		}
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = urban_housing_district
+			level = 1
+		}
+		district = {
+			type = walls_district
 			level = 1
 		}
 	}
@@ -854,7 +912,7 @@
 	districts = {
 		district = {
 			type = forestry_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -871,7 +929,7 @@
 	districts = {
 		district = {
 			type = forestry_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -888,7 +946,7 @@
 	districts = {
 		district = {
 			type = grain_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -905,7 +963,7 @@
 	districts = {
 		district = {
 			type = forestry_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -922,6 +980,10 @@
 	districts = {
 		district = {
 			type = grain_district
+			level = 3
+		}
+		district = {
+			type = border_forts_district
 			level = 1
 		}
 	}
@@ -939,7 +1001,7 @@
 	districts = {
 		district = {
 			type = honey_district
-			level = 1
+			level = 2
 		}
 	}
 }
