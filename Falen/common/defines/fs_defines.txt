@@ -10,6 +10,10 @@ NJominiMap = {
 	WATERLEVEL = 3.8 ### 0.06 in 0-1, 19 in 0-255, use 11% HSB in Photoshop
 }
 
+NCharacter = {	
+	LEVELS_MERIT = { 100 1000 2000 4000 6000 8000 11000 15000 20000 25000 40000 }
+}
+
 NGovernment = {
 	GOVERNMENT_TYPES = {
 		"feudal_government"
@@ -54,4 +58,8 @@ NProvince = {
 
 NCulture = {
 	FIRST_ERA_START_YEAR = 2100	
+}
+
+NAdministrative = {
+	APPOINTMENT_MERIT_TIER = { 0 2 4 6 8 9 10 }		# This and following defines set currency level required for a character to be valid
 }

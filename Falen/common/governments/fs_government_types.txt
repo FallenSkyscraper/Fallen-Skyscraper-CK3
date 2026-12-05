@@ -2,7 +2,7 @@
 ## 군정제
 military_government = {
 	government_rules = {
-		rulers_should_have_dynasty = yes		
+		rulers_should_have_dynasty = no
 		regiments_prestige_as_gold = yes
 		dynasty_named_realms = no
 		allow_accolades = yes
@@ -10,6 +10,7 @@ military_government = {
 		treasury = yes
 		replace_gold_cost_by_treasury = yes
 		disable_regnal_numbers = yes
+		merit = yes
 	}
 	supply_limit_mult_for_others = -0.3#다른 정부체제의 남작령에 진입시 보급한계제한
 
@@ -24,9 +25,16 @@ military_government = {
 	character_modifier = {
 		army_maintenance_mult = -0.5
 		prosperity_growth = -5
-	
+
+		character_max_merit_level_add = 2
+
 		ai_war_chance = 1.5
 	}
+	
+	currency_levels_cap = {
+		merit = 11
+	}
+	
 	mechanic_type = feudal	
 	# Use flags instead of government_has_flag for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
@@ -35,7 +43,9 @@ military_government = {
 		government_is_settled_non_tribal
 		government_uses_domain_limit
 		government_has_treasury
+		government_uses_salary_budget
 		government_uses_military_budget
+		government_has_merit
 	}
 	color = hsv{ 130 45 55 }
 	build_queue_reserve_categories = { gold prestige treasury }

@@ -8775,7 +8775,7 @@ types HUD
 		text_single = {
 			name = "rank_number"
 			visible = "[GreaterThanOrEqualTo_int32( Character.GetMeritLevel, '(int32)1' )]"
-			text = "[GetMeritLevelShortNameNoTooltip( MeritItem.GetCurrentLevel )|V]"
+			text = "[GetMeritLevelNameNoTooltip( MeritItem.GetCurrentLevel )|V]"
 
 			align = nobaseline
 		}
@@ -8783,7 +8783,7 @@ types HUD
 		text_single = {
 			name = "no_rank"
 			visible = "[LessThanOrEqualTo_int32( Character.GetMeritLevel, '(int32)0' )]"
-			text = "[GetMeritLevelShortNameNoTooltip( MeritItem.GetCurrentLevel )]"
+			text = "[GetMeritLevelNameNoTooltip( MeritItem.GetCurrentLevel )]"
 			default_format = "#weak"
 			max_width = 50
 
@@ -9368,7 +9368,7 @@ types HUD
 
 								blockoverride "marker_text"
 								{
-									text = "[GetMeritLevelShortNameNoTooltip( ComplexBarItem.GetIndex )]"
+									text = "[GetMeritLevelNameNoTooltip( ComplexBarItem.GetIndex )]"
 								}
 							}
 						}
