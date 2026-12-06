@@ -1,0 +1,93 @@
+﻿namespace = fs_military_officer_recruitment
+
+fs_military_officer_recruitment.0001 = {
+	hidden = yes
+
+	trigger = {
+		has_variable = fs_military_officer_recruits_remaining
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				fs_can_manage_military_officers_trigger = yes
+				exists = capital_province
+			}
+			save_temporary_scope_as = fs_military_officer_recruiter
+
+			every_realm_province = {
+				save_temporary_scope_as = fs_military_recruitment_province
+				if = {
+					limit = {
+						NOT = {
+							any_in_list = {
+								list = fs_military_recruitment_provinces
+								county.duchy = scope:fs_military_recruitment_province.county.duchy
+							}
+						}
+					}
+					add_to_temporary_list = fs_military_recruitment_provinces
+				}
+			}
+			every_in_list = {
+				list = fs_military_recruitment_provinces
+				save_temporary_scope_as = fs_military_recruitment_province
+				every_pool_character = {
+					province = scope:fs_military_recruitment_province
+					limit = {
+						is_pool_character = yes
+						NOT = { has_variable = fs_military_officer_recruiter }
+						guest_commander_candidate_trigger = { HOST = scope:fs_military_officer_recruiter }
+						fs_is_military_officer_candidate_trigger = { RULER = scope:fs_military_officer_recruiter }
+					}
+					add_to_temporary_list = fs_military_recruitment_candidates
+				}
+			}
+			random_in_list = {
+				list = fs_military_recruitment_candidates
+				weight = {
+					base = 1
+					modifier = { add = martial }
+				}
+				save_scope_as = fs_military_recruit_candidate
+			}
+			if = {
+				limit = { NOT = { exists = scope:fs_military_recruit_candidate } }
+				create_character = {
+					template = pool_repopulate_martial
+					location = capital_province
+					save_scope_as = fs_military_recruit_candidate
+				}
+			}
+			scope:fs_military_recruit_candidate = {
+				set_variable = {
+					name = fs_military_officer_recruiter
+					value = scope:fs_military_officer_recruiter
+					days = 365
+				}
+			}
+			add_visiting_courtier = scope:fs_military_recruit_candidate
+			send_interface_message = {
+				type = event_prowess_good_desc
+				title = fs_military_officer_candidate_arrived_title
+				desc = fs_military_officer_candidate_arrived_desc
+				left_icon = scope:fs_military_recruit_candidate
+			}
+
+			change_variable = {
+				name = fs_military_officer_recruits_remaining
+				subtract = 1
+			}
+			if = {
+				limit = { var:fs_military_officer_recruits_remaining > 0 }
+				clear_saved_scope = fs_military_recruit_candidate
+				trigger_event = {
+					id = fs_military_officer_recruitment.0001
+					days = { 100 200 }
+				}
+			}
+			else = { remove_variable = fs_military_officer_recruits_remaining }
+		}
+		else = { remove_variable = fs_military_officer_recruits_remaining }
+	}
+}

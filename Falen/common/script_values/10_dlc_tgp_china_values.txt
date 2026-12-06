@@ -9,6 +9,7 @@ massive_merit_value = 150
 monumental_merit_value = 250
 
 # These starting values should match the corresponding tier in define: "LEVELS_MERIT"
+barony_starting_merit_value = 1000 # Added by FS
 county_starting_merit_value = 4000
 duchy_starting_merit_value = 8000
 kingdom_starting_merit_value = 15000
@@ -1056,6 +1057,14 @@ building_construction_merit_gain_value = {
 merit_starting_boost_value = {
 	value = 0
 	if = {
+		limit = { merit >= merit_level_10_value }
+		add = merit_upgrade_level_10_value
+	}
+	else_if = {
+		limit = { merit >= merit_level_9_value }
+		add = merit_upgrade_level_9_value
+	}
+	else_if = {
 		limit = { merit >= merit_level_8_value }
 		add = merit_upgrade_level_8_value
 	}
@@ -1089,12 +1098,14 @@ merit_starting_boost_value = {
 merit_level_1_value = 100
 merit_level_2_value = 1000
 merit_level_3_value = 2000
-merit_level_4_value = 3500
-merit_level_5_value = 5500
-merit_level_6_value = 8500
-merit_level_7_value = 12000
-merit_level_8_value = 17000
-merit_level_9_value = 23000
+merit_level_4_value = 4000
+merit_level_5_value = 6000
+merit_level_6_value = 8000
+merit_level_7_value = 11000
+merit_level_8_value = 15000
+merit_level_9_value = 20000
+merit_level_10_value = 25000
+merit_level_11_value = 40000
 
 merit_upgrade_level_1_value = {
 	value = merit_level_2_value
@@ -1134,6 +1145,16 @@ merit_upgrade_level_7_value = {
 merit_upgrade_level_8_value = {
 	value = merit_level_9_value
 	subtract = merit_level_8_value
+}
+
+merit_upgrade_level_9_value = {
+	value = merit_level_10_value
+	subtract = merit_level_9_value
+}
+
+merit_upgrade_level_10_value = {
+	value = merit_level_11_value
+	subtract = merit_level_10_value
 }
 
 merit_gain_on_succession_1_value = 0.03

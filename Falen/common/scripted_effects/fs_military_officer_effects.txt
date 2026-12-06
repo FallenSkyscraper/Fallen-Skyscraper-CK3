@@ -1,0 +1,221 @@
+﻿fs_set_military_officer_career_effect = {
+	set_variable = {
+		name = appointment_trait_override
+		value = trait:education_martial_1
+	}
+	fs_sync_military_courtier_merit_cap_effect = yes
+}
+
+fs_sync_military_courtier_merit_cap_effect = {
+	if = {
+		limit = {
+			is_landed = no
+			is_courtier = yes
+			employer ?= { government_has_flag = government_is_military }
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = fs_military_courtier_merit_cap_modifier } }
+			add_character_modifier = fs_military_courtier_merit_cap_modifier
+			force_character_skill_recalculation = yes
+		}
+	}
+	else = { fs_remove_military_courtier_merit_cap_effect = yes }
+}
+
+fs_remove_military_courtier_merit_cap_effect = {
+	if = {
+		limit = { has_character_modifier = fs_military_courtier_merit_cap_modifier }
+		remove_character_modifier = fs_military_courtier_merit_cap_modifier
+		force_character_skill_recalculation = yes
+	}
+}
+
+fs_commission_military_officer_effect = {
+	if = {
+		limit = { merit_level < 1 }
+		fs_set_military_officer_career_effect = yes
+		change_merit = 100
+		if = {
+			limit = { has_variable = fs_military_officer_recruiter }
+			remove_variable = fs_military_officer_recruiter
+		}
+	}
+}
+
+fs_award_military_officer_service_merit_effect = {
+	if = {
+		limit = {
+			fs_is_military_officer_trigger = yes
+			NOT = { has_character_flag = fs_military_officer_service_merit_paid }
+		}
+		change_merit = 250
+		add_character_flag = {
+			flag = fs_military_officer_service_merit_paid
+			years = 1
+		}
+	}
+}
+
+fs_request_military_officer_promotion_effect = {
+	if = {
+		limit = { is_landed = yes }
+		top_liege = { save_temporary_scope_as = fs_military_promotion_authority }
+	}
+	else = {
+		employer.top_liege = { save_temporary_scope_as = fs_military_promotion_authority }
+	}
+
+	if = {
+		limit = {
+			can_be_general_officer_trigger = yes
+			NOT = { has_character_modifier = fs_passed_general_officer_modifier }
+		}
+		run_interaction = {
+			interaction = fs_request_general_officer_promotion_interaction
+			actor = this
+			recipient = scope:fs_military_promotion_authority
+			send_threshold = decline
+		}
+	}
+	else_if = {
+		limit = {
+			can_be_field_officer_trigger = yes
+			NOT = { has_character_modifier = fs_passed_field_officer_modifier }
+		}
+		run_interaction = {
+			interaction = fs_request_field_officer_promotion_interaction
+			actor = this
+			recipient = scope:fs_military_promotion_authority
+			send_threshold = decline
+		}
+	}
+}
+
+fs_military_officers_yearly_effect = {
+	every_knight = { fs_award_military_officer_service_merit_effect = yes }
+	cp:councillor_marshal ?= { fs_award_military_officer_service_merit_effect = yes }
+
+	every_courtier = {
+		limit = { fs_is_military_officer_trigger = yes }
+		fs_sync_military_courtier_merit_cap_effect = yes
+		if = {
+			limit = { is_ai = yes }
+			fs_request_military_officer_promotion_effect = yes
+		}
+	}
+
+	if = {
+		limit = { is_ai = yes }
+		if = {
+			limit = { fs_is_military_officer_trigger = yes }
+			fs_request_military_officer_promotion_effect = yes
+		}
+		save_temporary_scope_as = fs_officer_commissioning_ruler
+		if = {
+			limit = {
+				NOT = {
+					any_courtier = {
+						count >= 3
+						fs_is_military_officer_trigger = yes
+					}
+				}
+			}
+			ordered_courtier = {
+				limit = {
+					fs_can_commission_military_officer_trigger = { RULER = scope:fs_officer_commissioning_ruler }
+				}
+				order_by = martial
+				position = 0
+				fs_commission_military_officer_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				can_execute_decision = fs_recruit_military_officers_decision
+				NOT = {
+					any_courtier = {
+						fs_is_military_county_officer_candidate_trigger = { RULER = scope:fs_officer_commissioning_ruler }
+					}
+				}
+			}
+			execute_decision = fs_recruit_military_officers_decision
+		}
+	}
+}
+
+# Scope is the primary participant who won the war.
+military_career_war_victory_merit_effect = {
+	if = {
+		limit = {
+			trigger_if = {
+				limit = { fs_belongs_to_military_government_trigger = yes }
+				fs_is_military_officer_trigger = yes
+			}
+			trigger_else = {
+				government_has_flag = government_has_merit
+				OR = {
+					vassal_contract_has_flag = celestial_military_appointment
+					vassal_contract_has_flag = meritocratic_military_appointment
+				}
+			}
+		}
+		send_interface_message = {
+			type = msg_military_merit_gain
+			title = msg_military_merit_war_won
+			left_icon = this
+			right_icon = scope:loser
+			change_merit = military_province_war_victory_merit_value
+		}
+	}
+}
+
+fs_military_reconcile_succession_effect = {
+	if = {
+		limit = { fs_is_military_command_ruler_trigger = yes }
+		if = {
+			limit = { NOT = { has_realm_law_flag = fs_military_command_succession } }
+			add_realm_law_skip_effects = fs_military_hereditary_succession_law
+		}
+		else_if = {
+			limit = {
+				NOT = { has_realm_law = fs_military_hereditary_succession_law }
+				exists = designated_heir
+			}
+			clear_designated_heir = yes
+		}
+	}
+	else_if = {
+		limit = { fs_is_military_governor_trigger = yes }
+		if = {
+			limit = { NOT = { has_realm_law = fs_military_governor_appointment_succession_law } }
+			add_realm_law_skip_effects = fs_military_governor_appointment_succession_law
+		}
+	}
+	else_if = {
+		limit = { has_realm_law = fs_military_governor_appointment_succession_law }
+		remove_realm_law = fs_military_governor_appointment_succession_law
+	}
+	else_if = {
+		limit = { has_realm_law = fs_military_hereditary_succession_law }
+		remove_realm_law = fs_military_hereditary_succession_law
+	}
+	else_if = {
+		limit = { has_realm_law = fs_military_command_appointment_succession_law }
+		remove_realm_law = fs_military_command_appointment_succession_law
+	}
+	else_if = {
+		limit = { has_realm_law = fs_military_command_elective_succession_law }
+		remove_realm_law = fs_military_command_elective_succession_law
+	}
+
+	if = {
+		limit = {
+			has_character_modifier = fs_military_acting_commander_modifier
+			OR = {
+				NOT = { has_realm_law = fs_military_command_appointment_succession_law }
+				fs_military_title_rank_requirement_met = { TITLE = primary_title }
+			}
+		}
+		remove_character_modifier = fs_military_acting_commander_modifier
+	}
+}

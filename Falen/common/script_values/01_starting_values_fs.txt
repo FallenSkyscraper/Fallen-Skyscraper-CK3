@@ -132,9 +132,8 @@ starting_merit = {
 				is_ruler = yes
 			}
 			# Title checks
-			# First - We add a base amount based on tier
-			# Secondly - We add some more based on tier and age
-			# Finally - We add a third amount for some randomness and to ensure we have candidates with enough merit for the next tier
+			# First - I add a base amount based on tier
+			# Secondly - I add some more based on martial and prowess
 			switch = {
 				trigger = primary_title.tier
 				tier_empire = {
@@ -149,9 +148,20 @@ starting_merit = {
 				tier_county = {
 					add = county_starting_merit_value
 				}
+				tier_barony = {
+					add = barony_starting_merit_value
+				}
+			}
+			add = {
+				value = martial
+				multiply = 5
+			}
+			add = {
+				value = prowess
+				multiply = 3
 			}
 		}
-		# Non-rulers
+		# Non-rulers: martial education
 		if = {
 			limit = {
 				is_courtier = yes

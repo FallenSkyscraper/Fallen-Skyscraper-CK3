@@ -1,53 +1,68 @@
-﻿merit_level_0 = { # "None" 민간인
+﻿merit_level_0 = { # 민간인
 	icon = icon_merit_00
 	monthly_treasury_from_salary_budget_base = 0
 }
-merit_level_1 = { # "Rank 9 Merit" 소위
+merit_level_1 = { # 소위
 	icon = icon_merit_01
 	monthly_treasury_from_salary_budget_base = 0
+	monthly_prestige = 0.02
 }
-merit_level_2 = { # "Rank 8 Merit" 중위
+merit_level_2 = { # 중위
 	icon = icon_merit_02
 	monthly_treasury_from_salary_budget_base = 0.05
+	monthly_prestige = 0.04
 }
-merit_level_3 = { # "Rank 7 Merit" 대위
+merit_level_3 = { # 대위
 	icon = icon_merit_03
 	monthly_treasury_from_salary_budget_base = 0.1
+	monthly_prestige = 0.06
 }
-merit_level_4 = { # "Rank 6 Merit" 소령
+merit_level_4 = { # 소령
 	icon = icon_merit_04
 	monthly_treasury_from_salary_budget_base = 0.15
+	monthly_prestige = 0.1
 }
-merit_level_5 = { # "Rank 5 Merit" 중령
+merit_level_5 = { # 중령
 	icon = icon_merit_05
 	monthly_treasury_from_salary_budget_base = 0.2
+	monthly_prestige = 0.15
 }
-merit_level_6 = { # "Rank 4 Merit" 대령
+merit_level_6 = { # 대령
 	icon = icon_merit_06
 	monthly_treasury_from_salary_budget_base = 0.25
+	monthly_prestige = 0.2
 }
-merit_level_7 = { # "Rank 3 Merit" 준장
+merit_level_7 = { # 준장
 	icon = icon_merit_07
 	monthly_treasury_from_salary_budget_base = 0.3
+	monthly_prestige = 0.25
 }
-merit_level_8 = { # "Rank 2 Merit" 소장
+merit_level_8 = { # 소장
 	icon = icon_merit_08
 	monthly_treasury_from_salary_budget_base = 0.4
+	monthly_prestige = 0.3
 }
-merit_level_9 = { # "Rank 1 Merit" 중장
+merit_level_9 = { # 중장
 	icon = icon_merit_09
 	monthly_treasury_from_salary_budget_base = 0.5
+	monthly_prestige = 0.4
 }
-
 merit_level_10 = { # 대장
 	icon = icon_merit_10
 	monthly_treasury_from_salary_budget_base = 0.75
+	monthly_prestige = 0.5
 }
-
 merit_level_11 = { # 원수
 	icon = icon_merit_11
 	monthly_treasury_from_salary_budget_base = 1.0
+	monthly_prestige = 1.0
 }
+
+fs_military_courtier_merit_cap_modifier = {
+	icon = merit_positive
+	character_max_merit_level_add = 2
+}
+
 fs_passed_field_officer_modifier = {
 	icon = merit_positive
 	character_max_merit_level_add = 3

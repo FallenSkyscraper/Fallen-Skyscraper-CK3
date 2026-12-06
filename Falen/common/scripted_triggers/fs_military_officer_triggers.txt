@@ -1,0 +1,156 @@
+﻿fs_can_manage_military_officers_trigger = {
+	government_has_flag = government_is_military
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+}
+
+fs_belongs_to_military_government_trigger = {
+	trigger_if = {
+		limit = { is_landed = yes }
+		government_has_flag = government_is_military
+	}
+	trigger_else = {
+		is_courtier = yes
+		employer ?= { government_has_flag = government_is_military }
+	}
+}
+
+fs_is_military_officer_trigger = {
+	is_alive = yes
+	is_adult = yes
+	fs_belongs_to_military_government_trigger = yes
+	merit_level >= 1
+}
+
+fs_is_military_officer_candidate_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_landed = no
+	is_imprisoned = no
+	merit_level < 1
+	NOT = { has_trait = incapable }
+	OR = {
+		has_trait_with_flag = military_province
+		can_be_warrior_trigger = { ARMY_OWNER = $RULER$ }
+	}
+}
+
+fs_can_commission_military_officer_trigger = {
+	is_courtier_of = $RULER$
+	government_allows = merit
+	fs_is_military_officer_candidate_trigger = { RULER = $RULER$ }
+}
+
+fs_can_accept_military_officer_recruit_trigger = {
+	var:fs_military_officer_recruiter ?= $RULER$
+	is_pool_guest_of = $RULER$
+	fs_is_military_officer_candidate_trigger = { RULER = $RULER$ }
+}
+
+fs_is_military_county_officer_candidate_trigger = {
+	is_courtier_of = $RULER$
+	is_landed = no
+	is_imprisoned = no
+	government_has_mechanic = administrative
+	bp2_valid_for_standard_interactions_trigger = yes
+	fs_is_military_officer_trigger = yes
+	merit_level >= 4
+	trigger_if = {
+		limit = {
+			$RULER$ = {
+				OR = {
+					has_realm_law = male_only_law
+					has_realm_law = male_preference_law
+				}
+			}
+		}
+		is_female = no
+	}
+	trigger_if = {
+		limit = {
+			$RULER$ = {
+				OR = {
+					has_realm_law = female_only_law
+					has_realm_law = female_preference_law
+				}
+			}
+		}
+		is_female = yes
+	}
+}
+
+can_be_field_officer_trigger = {
+	is_imprisoned = no
+	is_incapable = no
+	age >= 25
+	martial >= 10
+	any_character_trait = {
+		has_trait_category = commander
+	}
+	merit_level = 3
+}
+can_be_general_officer_trigger = {
+	is_imprisoned = no
+	is_incapable = no
+	age >= 35
+	martial >= 15
+	any_character_trait = {
+		count >= 2
+		has_trait_category = commander
+	}
+	merit_level = 6
+	has_character_modifier = fs_passed_field_officer_modifier
+}
+
+fs_is_military_promotion_request_target_trigger = {
+	scope:actor = {
+		fs_is_military_officer_trigger = yes
+		NOT = { has_character_modifier = $QUALIFICATION$ }
+	}
+	trigger_if = {
+		limit = { scope:actor = { is_landed = yes } }
+		scope:recipient = scope:actor.top_liege
+	}
+	trigger_else = {
+		exists = scope:actor.employer
+		scope:recipient = scope:actor.employer.top_liege
+	}
+}
+
+fs_is_military_command_ruler_trigger = {
+	government_has_flag = government_is_military
+	is_independent_ruler = yes
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+}
+
+fs_is_military_governor_trigger = {
+	government_has_flag = government_is_military
+	is_independent_ruler = no
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+}
+
+fs_military_hereditary_mode_trigger = {
+	fs_is_military_command_ruler_trigger = yes
+	has_realm_law = fs_military_hereditary_succession_law
+}
+
+fs_military_title_rank_requirement_met = {
+	exists = $TITLE$
+	$TITLE$.tier >= tier_county
+	has_appointment_merit_level_for_title_tier = $TITLE$
+}
+# Military government uses commissioned rank to qualify for combat merit.
+can_gain_military_career_merit_trigger = {
+	trigger_if = {
+		limit = { fs_belongs_to_military_government_trigger = yes }
+		fs_is_military_officer_trigger = yes
+	}
+	trigger_else = {
+		government_has_flag = government_has_merit
+		is_alive = yes
+		top_liege != this
+		is_military_candidate_trigger = yes
+	}
+}

@@ -1025,6 +1025,7 @@ celestial_government = {
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_celestial
+		government_uses_celestial_council_titles
 		government_has_regal_household_district
 		government_regal_household_district_independent_rulers_only
 
@@ -1358,6 +1359,7 @@ steppe_admin_government = {
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_steppe_admin
+		government_uses_celestial_council_titles
 		government_can_raid_rule
 		government_can_use_tributary_men_at_arms
 		government_has_merit
@@ -1505,6 +1507,7 @@ meritocratic_government = { # e.g. Korea, Dai Viet
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_meritocratic
+		government_uses_celestial_council_titles
 		government_has_regal_household_district
 		government_regal_household_district_independent_rulers_only
 		government_has_merit

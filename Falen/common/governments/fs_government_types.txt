@@ -8,6 +8,7 @@ military_government = {
 		allow_accolades = yes
 		affected_by_prosperity = no
 		treasury = yes
+		treasury_vassal_development = yes
 		replace_gold_cost_by_treasury = yes
 		disable_regnal_numbers = yes
 		merit = yes
@@ -24,7 +25,7 @@ military_government = {
 	valid_holdings = { metropolis_holding }
 	required_county_holdings = { castle_holding city_holding church_holding tribal_holding }
 	
-	# vassal_contract = { military_government_obligations }
+	vassal_contract_group = meritocratic_vassal
 	
 	character_modifier = {
 		army_maintenance_mult = -0.5
@@ -33,6 +34,11 @@ military_government = {
 		character_max_merit_level_add = 2
 
 		ai_war_chance = 1.5
+	}
+	
+	top_liege_character_modifier = {
+		# 95% of vassal income goes to the treasury
+		monthly_treasury_from_vassals = 0.95
 	}
 	
 	currency_levels_cap = {

@@ -1066,7 +1066,11 @@ yearly_playable_pulse = {
 			limit = {
 				government_allows = merit
 			}
-			military_service_yearly_merit_effect = yes
+			if = {
+				limit = { fs_can_manage_military_officers_trigger = yes }
+				fs_military_officers_yearly_effect = yes
+			}
+			else = { military_service_yearly_merit_effect = yes }
 			if = {
 				limit = {
 					is_landed = yes

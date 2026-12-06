@@ -700,6 +700,14 @@ on_game_start = {
 				change_government = military_government
 			}
 		}
+		every_ruler = {
+			limit = { government_has_flag = government_is_military }
+			fs_set_military_officer_career_effect = yes
+			every_courtier = {
+				limit = { fs_is_military_officer_trigger = yes }
+				fs_set_military_officer_career_effect = yes
+			}
+		}
 
 		### EP3 BYZANTIUM IMPORTANT COUNTIES ###
 
@@ -2512,6 +2520,7 @@ on_game_start_after_lobby = {
 			every_vassal_or_below = {
 				limit = {
 					is_ai = yes
+					NOT = { government_has_flag = government_is_military }
 					OR = {
 						is_governor = yes
 						tgp_is_any_minister = yes

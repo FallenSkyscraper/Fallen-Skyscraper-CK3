@@ -1,0 +1,91 @@
+﻿fs_recruit_military_officers_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_invite_knights.dds"
+	}
+	decision_group_type = courtier
+	desc = fs_recruit_military_officers_decision_desc
+	selection_tooltip = fs_recruit_military_officers_decision_tooltip
+	confirm_text = fs_recruit_military_officers_decision_confirm
+	ai_check_interval = 0
+	cooldown = { years = 5 }
+
+	is_shown = {
+		fs_can_manage_military_officers_trigger = yes
+	}
+
+	is_valid = {
+		fs_can_manage_military_officers_trigger = yes
+		NOT = { has_variable = fs_military_officer_recruits_remaining }
+	}
+
+	cost = {
+		prestige = medium_prestige_value
+	}
+
+	effect = {
+		save_temporary_scope_as = fs_military_officer_recruiter
+		custom_tooltip = {
+			text = fs_recruit_military_officers_decision_tt
+			create_character = {
+				template = pool_repopulate_martial
+				employer = scope:fs_military_officer_recruiter
+				gender_female_chance = {
+					if = {
+						limit = {
+							OR = {
+								has_realm_law = male_only_law
+								has_realm_law = male_preference_law
+							}
+						}
+						value = 0
+					}
+					else_if = {
+						limit = {
+							OR = {
+								has_realm_law = female_only_law
+								has_realm_law = female_preference_law
+							}
+						}
+						value = 100
+					}
+					else = { value = 25 }
+				}
+				save_scope_as = fs_military_recruited_major
+			}
+			scope:fs_military_recruited_major = {
+				if = {
+					limit = { NOT = { is_courtier_of = scope:fs_military_officer_recruiter } }
+					scope:fs_military_officer_recruiter = {
+						add_courtier = scope:fs_military_recruited_major
+					}
+					set_location_to_default = yes
+				}
+				fs_set_military_officer_career_effect = yes
+				add_character_modifier = fs_passed_field_officer_modifier
+				# Refresh the new rank cap before awarding merit.
+				force_character_skill_recalculation = yes
+				change_merit = {
+					value = 4000
+					subtract = merit
+				}
+			}
+		}
+		hidden_effect = {
+			send_interface_message = {
+				type = event_prowess_good_desc
+				title = fs_military_officer_major_arrived_title
+				desc = fs_military_officer_major_arrived_desc
+				left_icon = scope:fs_military_recruited_major
+			}
+			set_variable = {
+				name = fs_military_officer_recruits_remaining
+				value = 2
+				days = 365
+			}
+			trigger_event = {
+				id = fs_military_officer_recruitment.0001
+				days = { 20 40 }
+			}
+		}
+	}
+}

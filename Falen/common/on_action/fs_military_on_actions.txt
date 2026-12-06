@@ -1,10 +1,78 @@
-﻿on_game_start = { on_actions = { fs_military_succession_game_start } }
+on_game_start = { on_actions = { fs_military_succession_game_start } }
 on_primary_title_change = { on_actions = { fs_military_succession_ruler_changed } }
 on_vassal_change = { on_actions = { fs_military_succession_ruler_changed } }
 on_government_change = { on_actions = { fs_military_succession_ruler_changed } }
 on_death = { on_actions = { fs_military_record_appointed_command } }
-on_title_gain = { on_actions = { fs_military_command_inherited } }
+on_title_gain = {
+	on_actions = {
+		fs_military_command_inherited
+		fs_military_officer_gained_land
+	}
+}
 on_merit_level_gain = { on_actions = { fs_military_acting_commander_promoted } }
+on_government_change = { on_actions = { fs_military_career_on_government_change } }
+on_join_court = {
+	on_actions = {
+		fs_military_officer_recruit_joined_court
+		fs_military_officer_joined_court
+	}
+}
+on_leave_court = { on_actions = { fs_military_officer_left_court } }
+
+fs_military_career_on_government_change = {
+	effect = {
+		if = {
+			limit = { government_has_flag = government_is_military }
+			fs_set_military_officer_career_effect = yes
+		}
+		every_courtier = {
+			limit = {
+				OR = {
+					fs_is_military_officer_trigger = yes
+					has_character_modifier = fs_military_courtier_merit_cap_modifier
+				}
+			}
+			fs_sync_military_courtier_merit_cap_effect = yes
+		}
+	}
+}
+
+fs_military_officer_recruit_joined_court = {
+	trigger = {
+		scope:new_employer ?= { fs_can_manage_military_officers_trigger = yes }
+		var:fs_military_officer_recruiter ?= scope:new_employer
+		fs_can_commission_military_officer_trigger = { RULER = scope:new_employer }
+	}
+	effect = { fs_commission_military_officer_effect = yes }
+}
+
+fs_military_officer_joined_court = {
+	trigger = {
+		is_adult = yes
+		scope:new_employer = { government_has_flag = government_is_military }
+	}
+	effect = {
+		# The employer and merit level settle after the join hook.
+		trigger_event = {
+			on_action = fs_sync_military_officer_joined_court
+			days = 1
+		}
+	}
+}
+
+fs_sync_military_officer_joined_court = {
+	trigger = { fs_is_military_officer_trigger = yes }
+	effect = { fs_sync_military_courtier_merit_cap_effect = yes }
+}
+
+fs_military_officer_left_court = {
+	effect = { fs_remove_military_courtier_merit_cap_effect = yes }
+}
+
+fs_military_officer_gained_land = {
+	trigger = { scope:title = { is_landless_type_title = no } }
+	effect = { fs_remove_military_courtier_merit_cap_effect = yes }
+}
 
 fs_military_succession_game_start = {
 	trigger = { NOT = { has_global_variable = game_has_started } }
