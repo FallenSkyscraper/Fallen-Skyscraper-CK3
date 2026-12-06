@@ -1,0 +1,141 @@
+﻿activity_fs_military_group_training = {
+	is_shown = { fs_can_manage_military_officers_trigger = yes }
+	can_always_plan = no
+	can_start_showing_failures_only = {
+		is_available_adult = yes
+		is_incapable = no
+		NOT = { is_activity_type_on_cooldown = activity_fs_military_group_training }
+	}
+	is_valid = {
+		scope:host = {
+			fs_can_manage_military_officers_trigger = yes
+			is_capable_adult = yes
+			is_imprisoned = no
+		}
+		scope:province ?= { county.holder = scope:host }
+	}
+	on_invalidated = {
+		set_variable = fs_military_group_training_cancelled
+		invalidation_imprisoned_effect = yes
+		invalidation_incapable_effect = yes
+		invalidation_unlanded_effect = yes
+	}
+	on_host_death = {
+		set_variable = fs_military_group_training_cancelled
+		invalidation_host_death_effect = yes
+	}
+
+	is_single_location = yes
+	province_filter = domain
+	ai_province_filter = capital
+	ai_will_select_province = { value = 1 }
+	is_location_valid = {
+		has_holding = yes
+		county.holder = scope:host
+	}
+	province_description = { desc = activity_fs_military_group_training_province_desc }
+
+	cost = { treasury = 150 }
+	ui_predicted_cost = { treasury = 150 }
+	cooldown = { years = 5 }
+	wait_time_before_start = { days = 30 }
+	max_guest_arrival_delay_time = { days = 60 }
+
+	ai_check_interval = 12
+	ai_will_do = {
+		if = {
+			limit = {
+				is_at_war = no
+				short_term_treasury >= 150
+			}
+			add = 30
+			if = {
+				limit = {
+					OR = {
+						any_vassal = { fs_is_military_training_officer_trigger = yes }
+						any_courtier = { fs_is_military_training_officer_trigger = yes }
+					}
+				}
+				add = 15
+			}
+		}
+	}
+
+	options = {
+		fs_military_group_training_specialty = {
+			fs_military_group_training_general = {
+				default = yes
+				ai_will_do = { value = 4 }
+				on_start = { set_variable = { name = fs_military_group_training_specialty value = flag:general } }
+			}
+			fs_military_group_training_offensive = {
+				ai_will_do = { value = 1 }
+				on_start = { set_variable = { name = fs_military_group_training_specialty value = flag:offensive } }
+			}
+			fs_military_group_training_defensive = {
+				ai_will_do = { value = 1 }
+				on_start = { set_variable = { name = fs_military_group_training_specialty value = flag:defensive } }
+			}
+			fs_military_group_training_maneuver = {
+				ai_will_do = { value = 1 }
+				on_start = { set_variable = { name = fs_military_group_training_specialty value = flag:maneuver } }
+			}
+			fs_military_group_training_logistics = {
+				ai_will_do = { value = 1 }
+				on_start = { set_variable = { name = fs_military_group_training_specialty value = flag:logistics } }
+			}
+			fs_military_group_training_engineering = {
+				ai_will_do = { value = 1 }
+				on_start = { set_variable = { name = fs_military_group_training_specialty value = flag:engineering } }
+			}
+			fs_military_group_training_terrain = {
+				ai_will_do = { value = 1 }
+				on_start = { set_variable = { name = fs_military_group_training_specialty value = flag:terrain } }
+			}
+		}
+	}
+
+	phases = {
+		fs_military_group_training_phase = {
+			is_predefined = yes
+			on_phase_active_activity = {
+				set_variable = fs_military_group_training_started
+				progress_activity_phase_after = { days = 21 }
+			}
+			on_end = { fs_complete_military_group_training_effect = yes }
+		}
+	}
+
+	max_guests = 20
+	allow_zero_guest_invites = yes
+	open_invite = no
+	guest_invite_rules = { defaults = { 1 = fs_military_group_training_officers } }
+	can_be_activity_guest = {
+		fs_is_military_training_officer_trigger = yes
+		OR = {
+			liege = scope:host
+			is_courtier_of = scope:host
+		}
+	}
+	guest_join_chance = {
+		base = 80
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+	}
+	host_intents = {
+		intents = { fs_military_group_training_intent }
+		default = fs_military_group_training_intent
+	}
+	guest_intents = {
+		intents = { fs_military_group_training_intent }
+		default = fs_military_group_training_intent
+	}
+
+	conclusion_description = { desc = activity_fs_military_group_training_conclusion_desc }
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_tournament.dds"
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
+		environment = "environment_tgp_camp_asia"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_camp_steppe"
+	}
+}

@@ -1,0 +1,347 @@
+﻿namespace = ep3_decisions_event
+namespace = fs_governorship_confirmation_court
+
+scripted_trigger fs_governorship_confirmation_pending_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	exists = var:confirmation_liege_scope
+	var:confirmation_liege_scope = scope:confirmation_liege
+	liege = scope:confirmation_liege
+	scope:confirmation_liege = {
+		is_alive = yes
+		is_imprisoned = no
+	}
+}
+
+scripted_trigger fs_governorship_confirmation_has_court_trigger = {
+	scope:confirmation_liege = {
+		has_royal_court = yes
+		has_dlc_feature = royal_court
+	}
+}
+
+scripted_effect fs_finish_governorship_confirmation_effect = {
+	if = {
+		limit = { has_variable = confirmation_liege_scope }
+		admin_confirmation_vassal_reward_guts_effect = yes
+		remove_variable = confirmation_liege_scope
+		if = {
+			limit = { has_variable = confirmation_cooldown_vassal }
+			remove_variable = confirmation_cooldown_vassal
+		}
+		current_travel_plan ?= {
+			if = {
+				limit = { is_paused = yes }
+				resume_travel_plan = yes
+			}
+		}
+	}
+}
+
+# Keep the result ID for confirmations already on the way.
+ep3_decisions_event.2011 = {
+	id_override_priority = 1
+	type = character_event
+	title = ep3_decisions_event.2010.t
+	desc = fs_governorship_confirmation_no_court_desc
+	theme = administrative
+	override_sound = { reference = "event:/SFX/Events/Themes/sfx_event_theme_type_duty" }
+
+	left_portrait = scope:confirmation_liege
+	right_portrait = root
+
+	trigger = {
+		fs_governorship_confirmation_pending_trigger = yes
+		fs_governorship_confirmation_has_court_trigger = no
+	}
+	on_trigger_fail = {
+		if = {
+			limit = {
+				fs_governorship_confirmation_pending_trigger = yes
+				fs_governorship_confirmation_has_court_trigger = yes
+			}
+			trigger_event = fs_governorship_confirmation_court.0001
+		}
+	}
+
+	option = { name = ep3_decisions_event.2011.a }
+	after = { fs_finish_governorship_confirmation_effect = yes }
+}
+
+# The original ceremony when its venue is available.
+fs_governorship_confirmation_court.0001 = {
+	type = court_event
+	title = ep3_decisions_event.2010.t
+	desc = {
+		desc = ep3_decisions_event.2011.desc
+		#Is this administration a shitshow?
+		random_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_liege = {
+						age <= 20
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_child
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_liege = {
+						rite = {
+							NOR = {
+								this = scope:confirmation_liege.primary_title.state_rite
+								this = scope:confirmation_liege.capital_county.rite
+							}
+						}
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_heretic
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_liege = {
+						is_at_war = yes
+						any_character_war = {
+							OR = {
+								AND = {
+									is_attacker = scope:confirmation_liege
+									attacker_war_score <= 60
+								}
+								AND = {
+									is_defender = scope:confirmation_liege
+									defender_war_score <= 60
+								}
+							}
+						}
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_war
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_liege = {
+						OR = {
+							AND = {
+								diplomacy < average_skill_rating
+								stewardship < average_skill_rating
+								martial < average_skill_rating
+								intrigue < average_skill_rating
+								learning < average_skill_rating
+							}
+							capital_county = {
+								county_control < county_control_baseline
+							}
+							legitimacy_level < 2
+						}
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_poorly_run
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_liege = {
+						OR = {
+							AND = {
+								diplomacy >= average_skill_rating
+								stewardship >= average_skill_rating
+								martial >= average_skill_rating
+								intrigue >= average_skill_rating
+								learning >= average_skill_rating
+							}
+							AND = {
+								has_trait = governor
+								has_trait_xp = {
+									trait = governor
+									value >= 75
+								}
+
+							}
+							legitimacy_level >= 4
+						}
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_well_run
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_liege = {
+						OR = {
+							AND = {
+								is_female = yes
+								has_realm_law = male_preference_law
+							}
+							AND = {
+								is_male = yes
+								has_realm_law = female_preference_law
+							}
+						}
+						legitimacy_level < 5
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_gender
+			}
+			desc = ep3_decisions_event.2011.desc_typical_palace
+		}
+		#What does emperor think of you?
+		first_valid = {
+			#Loathes you
+			triggered_desc = {
+				trigger = {
+					reverse_opinion = {
+						target = scope:confirmation_liege
+						value < -50
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_hate
+			}
+			#Loves you
+			triggered_desc = {
+				trigger = {
+					reverse_opinion = {
+						target = scope:confirmation_liege
+						value > 50
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_love
+			}
+			#meh
+			desc = ep3_decisions_event.2011.desc_meh
+		}
+		#What kind of theme do you have?
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_vassal = {
+						vassal_contract_has_flag = admin_theme_civilian
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_theme_civilian
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_vassal = {
+						vassal_contract_has_flag = admin_theme_military
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_theme_military
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_vassal = {
+						vassal_contract_has_flag = admin_theme_frontier
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_theme_frontier
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_vassal = {
+						vassal_contract_has_flag = admin_theme_imperial
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_theme_imperial
+			}
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_vassal = {
+						vassal_contract_has_flag = admin_theme_naval
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_theme_naval
+			}
+			#Is small
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_vassal = {
+						OR = {
+							AND = {
+								highest_held_title_tier = tier_kingdom
+								sub_realm_size <= 5
+							}
+							AND = {
+								highest_held_title_tier = tier_duchy
+								sub_realm_size <= 2
+							}
+							AND = {
+								highest_held_title_tier <= tier_county
+								sub_realm_size <= 1
+							}
+						}
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_theme_small
+			}
+			#Is big
+			triggered_desc = {
+				trigger = {
+					scope:confirmation_vassal = {
+						OR = {
+							AND = {
+								highest_held_title_tier = tier_kingdom
+								sub_realm_size >= 20
+							}
+							AND = {
+								highest_held_title_tier <= tier_duchy
+								sub_realm_size >= 8
+							}
+						}
+					}
+				}
+				desc = ep3_decisions_event.2011.desc_theme_big
+			}
+			desc = ep3_decisions_event.2011.desc_theme_balanced
+		}
+		desc = ep3_decisions_event.2011.desc_outro
+	}
+	theme = administrative
+	override_sound = { reference = "event:/SFX/Events/Themes/sfx_event_theme_type_duty" }
+	court_scene = {
+		button_position_character = scope:confirmation_liege
+		court_owner = scope:confirmation_liege
+		show_timeout_info = no
+		roles = {
+		    scope:confirmation_vassal = {
+				group = petitioners_group
+				animation = throne_room_bow_1
+		    }
+		}
+	}
+
+	trigger = {
+		fs_governorship_confirmation_pending_trigger = yes
+		fs_governorship_confirmation_has_court_trigger = yes
+	}
+
+	immediate = {
+		scope:confirmation_liege = {
+			save_scope_as = second
+			assign_quirk_effect = yes
+			if = {
+				limit = { has_royal_court = yes }
+				open_view_data = {
+					view = royal_court
+					secondary_actor = scope:confirmation_vassal
+					player = scope:confirmation_vassal
+				}
+			}
+		}
+	}
+
+
+	option = {
+		name = ep3_decisions_event.2011.a
+	}
+
+	after = {
+		fs_finish_governorship_confirmation_effect = yes
+		if = {
+			limit = {
+				scope:confirmation_liege = { has_royal_court = yes }
+			}
+			close_view = {
+				view = royal_court
+				player = scope:confirmation_vassal
+			}
+		}
+	}
+}

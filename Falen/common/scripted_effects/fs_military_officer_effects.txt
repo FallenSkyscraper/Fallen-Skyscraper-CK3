@@ -106,6 +106,7 @@ fs_military_officers_yearly_effect = {
 
 	if = {
 		limit = { is_ai = yes }
+		fs_train_ai_military_officer_yearly_effect = yes
 		if = {
 			limit = { fs_is_military_officer_trigger = yes }
 			fs_request_military_officer_promotion_effect = yes
@@ -217,5 +218,248 @@ fs_military_reconcile_succession_effect = {
 			}
 		}
 		remove_character_modifier = fs_military_acting_commander_modifier
+	}
+}
+fs_complete_military_group_training_effect = {
+	save_temporary_scope_as = fs_military_group_training_attendee
+	if = {
+		limit = {
+			location = scope:province
+			scope:host = {
+				is_alive = yes
+				is_capable_adult = yes
+				is_imprisoned = no
+				fs_can_manage_military_officers_trigger = yes
+			}
+			scope:province.county.holder = scope:host
+			scope:activity = {
+				has_variable = fs_military_group_training_started
+				NOR = {
+					has_variable = fs_military_group_training_cancelled
+					is_target_in_variable_list = { name = fs_military_group_training_rewarded target = scope:fs_military_group_training_attendee }
+				}
+			}
+			OR = {
+				this = scope:host
+				AND = {
+					fs_is_military_training_officer_trigger = yes
+					OR = {
+						liege = scope:host
+						is_courtier_of = scope:host
+					}
+				}
+			}
+		}
+		scope:activity = {
+			add_to_variable_list = { name = fs_military_group_training_rewarded target = scope:fs_military_group_training_attendee }
+		}
+
+		if = {
+			limit = { this = scope:host }
+			change_merit = 250
+		}
+		else = { change_merit = 150 }
+		add_martial_lifestyle_xp = 100
+
+		random = {
+			chance = 25
+			scope:province = { save_temporary_scope_as = fs_military_training_province }
+			switch = {
+				trigger = scope:activity.var:fs_military_group_training_specialty
+				flag:offensive = { fs_try_military_training_trait_effect = { SPECIALTY = offensive } }
+				flag:defensive = { fs_try_military_training_trait_effect = { SPECIALTY = defensive } }
+				flag:maneuver = { fs_try_military_training_trait_effect = { SPECIALTY = maneuver } }
+				flag:logistics = { fs_try_military_training_trait_effect = { SPECIALTY = logistics } }
+				flag:engineering = { fs_try_military_training_trait_effect = { SPECIALTY = engineering } }
+				flag:terrain = { fs_try_military_training_trait_effect = { SPECIALTY = terrain } }
+				fallback = { fs_try_military_training_trait_effect = { SPECIALTY = general } }
+			}
+		}
+	}
+}
+fs_grant_military_training_trait_effect = {
+	if = {
+		limit = { number_of_commander_traits < commander_trait_limit }
+		random_list = {
+			1 = {
+				trigger = {
+					OR = { flag:$SPECIALTY$ = flag:general flag:$SPECIALTY$ = flag:offensive }
+					NOT = { has_trait = aggressive_attacker }
+				}
+				add_trait = aggressive_attacker
+			}
+			1 = {
+				trigger = {
+					OR = { flag:$SPECIALTY$ = flag:general flag:$SPECIALTY$ = flag:defensive }
+					NOT = { has_trait = unyielding_defender }
+				}
+				add_trait = unyielding_defender
+			}
+			1 = {
+				trigger = {
+					OR = { flag:$SPECIALTY$ = flag:general flag:$SPECIALTY$ = flag:maneuver }
+					NOT = { has_trait = organizer }
+				}
+				add_trait = organizer
+			}
+			1 = {
+				trigger = {
+					OR = { flag:$SPECIALTY$ = flag:general flag:$SPECIALTY$ = flag:maneuver }
+					NOT = { has_trait = flexible_leader }
+				}
+				add_trait = flexible_leader
+			}
+			1 = {
+				trigger = {
+					OR = { flag:$SPECIALTY$ = flag:general flag:$SPECIALTY$ = flag:logistics }
+					NOT = { has_trait = logistician }
+				}
+				add_trait = logistician
+			}
+			1 = {
+				trigger = {
+					OR = { flag:$SPECIALTY$ = flag:general flag:$SPECIALTY$ = flag:engineering }
+					NOT = { has_trait = military_engineer }
+				}
+				add_trait = military_engineer
+			}
+			1 = {
+				trigger = {
+					flag:$SPECIALTY$ = flag:terrain
+					NOT = { has_trait = open_terrain_expert }
+					scope:fs_military_training_province = {
+						OR = { terrain = plains terrain = farmlands terrain = steppe terrain = floodplains }
+					}
+				}
+				add_trait = open_terrain_expert
+			}
+			1 = {
+				trigger = {
+					flag:$SPECIALTY$ = flag:terrain
+					NOT = { has_trait = rough_terrain_expert }
+					scope:fs_military_training_province = {
+						OR = { terrain = hills terrain = mountains terrain = wetlands terrain = terraced_hills terrain = ruined_city }
+					}
+				}
+				add_trait = rough_terrain_expert
+			}
+			1 = {
+				trigger = {
+					flag:$SPECIALTY$ = flag:terrain
+					NOT = { has_trait = forest_fighter }
+					scope:fs_military_training_province = {
+						OR = { terrain = forest terrain = taiga }
+					}
+				}
+				add_trait = forest_fighter
+			}
+			1 = {
+				trigger = {
+					flag:$SPECIALTY$ = flag:terrain
+					NOT = { has_trait = desert_warrior }
+					scope:fs_military_training_province = {
+						OR = { terrain = desert terrain = desert_mountains terrain = oasis terrain = drylands }
+					}
+				}
+				add_trait = desert_warrior
+			}
+			1 = {
+				trigger = {
+					flag:$SPECIALTY$ = flag:terrain
+					NOT = { has_trait = jungle_stalker }
+					scope:fs_military_training_province = { terrain = jungle }
+				}
+				add_trait = jungle_stalker
+			}
+		}
+	}
+}
+
+fs_try_military_training_trait_effect = {
+	if = {
+		limit = { fs_can_learn_military_training_trait_trigger = yes }
+		save_temporary_scope_value_as = {
+			name = fs_military_training_previous_trait_count
+			value = number_of_commander_traits
+		}
+		fs_grant_military_training_trait_effect = { SPECIALTY = $SPECIALTY$ }
+		if = {
+			limit = { number_of_commander_traits > scope:fs_military_training_previous_trait_count }
+			add_character_flag = {
+				flag = fs_military_training_trait_cooldown
+				years = 5
+			}
+		}
+	}
+}
+
+fs_start_military_officer_course_effect = {
+	if = {
+		limit = { fs_can_start_military_officer_course_trigger = { SPONSOR = $SPONSOR$ } }
+		if = {
+			limit = { merit_level <= 3 }
+			$SPONSOR$ = { remove_treasury = 50 }
+			set_variable = { name = fs_military_officer_course value = flag:staff }
+			trigger_event = { id = fs_military_training.0001 months = 6 }
+		}
+		else = {
+			$SPONSOR$ = { remove_treasury = 100 }
+			set_variable = { name = fs_military_officer_course value = flag:advanced }
+			trigger_event = { id = fs_military_training.0001 months = 12 }
+		}
+	}
+}
+
+fs_complete_military_officer_course_effect = {
+	if = {
+		limit = {
+			has_variable = fs_military_officer_course
+			fs_is_military_training_officer_trigger = yes
+		}
+		if = {
+			limit = { var:fs_military_officer_course = flag:staff }
+			remove_variable = fs_military_officer_course
+			change_merit = 100
+			if = {
+				limit = { NOT = { fs_has_military_training_commander_traits_trigger = { COUNT = 1 } } }
+				fs_try_military_training_trait_effect = { SPECIALTY = general }
+			}
+		}
+		else = {
+			remove_variable = fs_military_officer_course
+			change_merit = 250
+			if = {
+				limit = { NOT = { fs_has_military_training_commander_traits_trigger = { COUNT = 2 } } }
+				fs_try_military_training_trait_effect = { SPECIALTY = general }
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = fs_military_officer_course }
+		remove_variable = fs_military_officer_course
+	}
+}
+
+fs_train_ai_military_officer_yearly_effect = {
+	save_temporary_scope_as = fs_military_course_sponsor
+	every_courtier = {
+		limit = {
+			is_ai = yes
+			OR = { merit_level = 3 merit_level = 6 }
+			fs_can_start_military_officer_course_trigger = { SPONSOR = scope:fs_military_course_sponsor }
+		}
+		add_to_temporary_list = fs_military_course_candidates
+	}
+	every_vassal = {
+		limit = {
+			is_ai = yes
+			OR = { merit_level = 3 merit_level = 6 }
+			fs_can_start_military_officer_course_trigger = { SPONSOR = scope:fs_military_course_sponsor }
+		}
+		add_to_temporary_list = fs_military_course_candidates
+	}
+	random_in_list = {
+		list = fs_military_course_candidates
+		fs_start_military_officer_course_effect = { SPONSOR = scope:fs_military_course_sponsor }
 	}
 }

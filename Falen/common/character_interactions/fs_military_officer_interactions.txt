@@ -340,3 +340,68 @@ change_career_path_for_family_member_interaction = {
 		base = 0
 	}
 }
+fs_send_to_military_academy_interaction = {
+	category = interaction_category_friendly
+	icon = tgp_send_to_childrens_examination_interaction
+	common_interaction = yes
+	desc = fs_send_to_military_academy_interaction_desc
+
+	is_available = {
+		fs_can_manage_military_officers_trigger = yes
+		has_treasury = yes
+	}
+
+	is_shown = {
+		scope:recipient = {
+			is_child_of = scope:actor
+			is_courtier_of = scope:actor
+			age >= 8
+			age <= 14
+			has_focus = education_martial
+			NOT = { has_variable = fs_military_academy_sponsor }
+		}
+	}
+
+	cost = { treasury = 50 }
+	auto_accept = yes
+
+	on_accept = {
+		scope:recipient = {
+			set_variable = {
+				name = fs_military_academy_sponsor
+				value = scope:actor
+			}
+		}
+	}
+
+	ai_frequency = 12
+	ai_targets = { ai_recipients = children }
+	ai_will_do = { base = 100 }
+}
+fs_send_officer_to_training_interaction = {
+	category = interaction_category_vassal
+	icon = scroll_scales
+	common_interaction = yes
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:recipient = { merit_level <= 3 } }
+				desc = fs_send_officer_to_training_staff_desc
+			}
+			desc = fs_send_officer_to_training_advanced_desc
+		}
+	}
+	send_name = fs_send_officer_to_training_confirm
+
+	is_shown = {
+		scope:actor = { fs_can_manage_military_officers_trigger = yes }
+		scope:recipient = { fs_is_military_course_candidate_trigger = { SPONSOR = scope:actor } }
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = { fs_can_start_military_officer_course_trigger = { SPONSOR = scope:actor } }
+	}
+	auto_accept = yes
+	on_accept = {
+		scope:recipient = { fs_start_military_officer_course_effect = { SPONSOR = scope:actor } }
+	}
+}

@@ -1,4 +1,4 @@
-on_game_start = { on_actions = { fs_military_succession_game_start } }
+﻿on_game_start = { on_actions = { fs_military_succession_game_start } }
 on_primary_title_change = { on_actions = { fs_military_succession_ruler_changed } }
 on_vassal_change = { on_actions = { fs_military_succession_ruler_changed } }
 on_government_change = { on_actions = { fs_military_succession_ruler_changed } }
@@ -7,6 +7,8 @@ on_title_gain = {
 	on_actions = {
 		fs_military_command_inherited
 		fs_military_officer_gained_land
+		delay = { days = 1 }
+		fs_military_commission_inheritor
 	}
 }
 on_merit_level_gain = { on_actions = { fs_military_acting_commander_promoted } }
@@ -18,6 +20,13 @@ on_join_court = {
 	}
 }
 on_leave_court = { on_actions = { fs_military_officer_left_court } }
+on_16th_birthday = {
+	on_actions = {
+		# Wait for the native education and guardian cleanup.
+		delay = { days = 3 }
+		fs_military_academy_graduation
+	}
+}
 
 fs_military_career_on_government_change = {
 	effect = {
@@ -70,8 +79,29 @@ fs_military_officer_left_court = {
 }
 
 fs_military_officer_gained_land = {
-	trigger = { scope:title = { is_landless_type_title = no } }
+	trigger = {
+		government_has_flag = government_is_military
+		has_character_modifier = fs_military_courtier_merit_cap_modifier
+		scope:title = { is_landless_type_title = no }
+	}
 	effect = { fs_remove_military_courtier_merit_cap_effect = yes }
+}
+
+fs_military_commission_inheritor = {
+	trigger = {
+		scope:transfer_type = flag:inheritance
+		scope:previous_holder = { government_has_flag = government_is_military }
+	}
+	effect = {
+		if = {
+			limit = {
+				is_alive = yes
+				government_has_flag = government_is_military
+				primary_title = scope:title
+			}
+			fs_commission_military_officer_effect = yes
+		}
+	}
 }
 
 fs_military_succession_game_start = {
@@ -152,4 +182,43 @@ fs_military_acting_commander_promoted = {
 		fs_military_title_rank_requirement_met = { TITLE = primary_title }
 	}
 	effect = { remove_character_modifier = fs_military_acting_commander_modifier }
+}
+fs_military_academy_graduation = {
+	trigger = {
+		is_alive = yes
+		has_variable = fs_military_academy_sponsor
+	}
+
+	effect = {
+		if = {
+			limit = {
+				fs_belongs_to_military_government_trigger = yes
+				government_allows = merit
+			}
+			fs_commission_military_officer_effect = yes
+		}
+		if = {
+			limit = {
+				has_trait_rank = { trait = education_martial rank >= 3 }
+			}
+			add_martial_skill = 1
+			if = {
+				limit = {
+					NOT = { any_character_trait = { has_trait_category = commander } }
+				}
+				fs_grant_military_training_trait_effect = { SPECIALTY = general }
+			}
+		}
+		var:fs_military_academy_sponsor ?= {
+			if = {
+				limit = { is_alive = yes is_ai = no }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = fs_military_academy_graduation_toast
+					left_icon = root
+				}
+			}
+		}
+		remove_variable = fs_military_academy_sponsor
+	}
 }

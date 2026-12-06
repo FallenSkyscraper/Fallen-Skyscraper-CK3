@@ -154,3 +154,58 @@ can_gain_military_career_merit_trigger = {
 		is_military_candidate_trigger = yes
 	}
 }
+
+fs_is_military_training_officer_trigger = {
+	fs_is_military_officer_trigger = yes
+	is_imprisoned = no
+	is_incapable = no
+}
+
+fs_can_learn_military_training_trait_trigger = {
+	number_of_commander_traits < commander_trait_limit
+	NOT = { has_variable = fs_military_officer_course }
+	NOT = { has_character_flag = fs_military_training_trait_cooldown }
+}
+
+fs_has_military_training_commander_traits_trigger = {
+	any_character_trait = {
+		count >= $COUNT$
+		has_trait_category = commander
+	}
+}
+
+fs_is_military_course_candidate_trigger = {
+	fs_is_military_training_officer_trigger = yes
+	this != $SPONSOR$
+	OR = {
+		is_courtier_of = $SPONSOR$
+		AND = {
+			is_landed = yes
+			liege = $SPONSOR$
+		}
+	}
+	OR = {
+		AND = {
+			merit_level <= 3
+			NOT = { fs_has_military_training_commander_traits_trigger = { COUNT = 1 } }
+		}
+		AND = {
+			merit_level >= 4
+			merit_level <= 6
+			NOT = { fs_has_military_training_commander_traits_trigger = { COUNT = 2 } }
+		}
+	}
+}
+
+fs_can_start_military_officer_course_trigger = {
+	fs_is_military_course_candidate_trigger = { SPONSOR = $SPONSOR$ }
+	fs_can_learn_military_training_trait_trigger = yes
+	$SPONSOR$ = { fs_can_manage_military_officers_trigger = yes }
+	trigger_if = {
+		limit = { merit_level <= 3 }
+		$SPONSOR$ = { treasury >= 50 }
+	}
+	trigger_else = {
+		$SPONSOR$ = { treasury >= 100 }
+	}
+}

@@ -1,4 +1,5 @@
 ﻿namespace = fs_military_officer_recruitment
+namespace = fs_military_training
 
 fs_military_officer_recruitment.0001 = {
 	hidden = yes
@@ -90,4 +91,10 @@ fs_military_officer_recruitment.0001 = {
 		}
 		else = { remove_variable = fs_military_officer_recruits_remaining }
 	}
+}
+fs_military_training.0001 = {
+	type = character_event
+	hidden = yes
+	trigger = { has_variable = fs_military_officer_course }
+	immediate = { fs_complete_military_officer_course_effect = yes }
 }

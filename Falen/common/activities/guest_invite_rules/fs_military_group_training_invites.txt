@@ -1,0 +1,12 @@
+﻿fs_military_group_training_officers = {
+	effect = {
+		every_vassal = {
+			limit = { fs_is_military_training_officer_trigger = yes }
+			add_to_list = characters
+		}
+		every_courtier = {
+			limit = { fs_is_military_training_officer_trigger = yes }
+			add_to_list = characters
+		}
+	}
+}
