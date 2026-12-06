@@ -1,0 +1,45 @@
+﻿# Character scope. Political offices belong to individual landed council republic rulers.
+ensure_council_republic_domicile_effect = {
+	if = {
+		limit = {
+			government_has_flag = government_is_council_republic
+			is_landed = yes
+			any_held_title = {
+				tier >= tier_county
+				is_landless_type_title = no
+			}
+			NOT = { has_character_flag = fs_creating_council_republic_domicile }
+		}
+		save_scope_as = council_republic_office_holder
+		if = {
+			limit = {
+				NOT = {
+					any_held_title = {
+						exists = title_domicile
+						title_domicile ?= { is_domicile_type = cr_pol_office }
+					}
+				}
+			}
+			# Creating the office also fires title-gain on-actions.
+			add_character_flag = creating_council_republic_domicile
+			create_dynamic_title = {
+				name = cr_pol_office_title
+				tier = county
+				type = title_type_pol_office
+				holder = scope:council_republic_office_holder
+				save_scope_as = new_pol_office
+			}
+			remove_character_flag = creating_council_republic_domicile
+		}
+		every_held_title = {
+			limit = {
+				exists = title_domicile
+				title_domicile ?= { is_domicile_type = cr_pol_office }
+				NOT = { has_variable = cr_pol_office_name_initialized }
+			}
+			# Resolve each owner's name once, preserving later manual renames.
+			set_title_name_dynamic = cr_pol_office_title
+			set_variable = cr_pol_office_name_initialized
+		}
+	}
+}

@@ -1,0 +1,31 @@
+﻿on_game_start_after_lobby = {
+	on_actions = { council_republic_domicile_game_start }
+}
+
+on_government_change = {
+	on_actions = { council_republic_ensure_domicile_on_action }
+}
+
+on_title_gain = {
+	on_actions = { council_republic_ensure_domicile_on_action }
+}
+
+yearly_playable_pulse = {
+	on_actions = { council_republic_ensure_domicile_on_action }
+}
+
+council_republic_domicile_game_start = {
+	effect = {
+		every_ruler = {
+			limit = { government_has_flag = government_is_council_republic }
+			ensure_council_republic_domicile_effect = yes
+		}
+	}
+}
+
+council_republic_ensure_domicile_on_action = {
+	trigger = { government_has_flag = government_is_council_republic }
+	effect = {
+		ensure_council_republic_domicile_effect = yes
+	}
+}
