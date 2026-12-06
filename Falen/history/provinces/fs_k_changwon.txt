@@ -8,11 +8,19 @@
 	province_size = 5
 	districts = {
 		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
 			type = fish_district
-			level = 1
+			level = 3
 		}
 		district = {
 			type = urban_housing_district
+			level = 2
+		}
+		district = {
+			type = walls_district
 			level = 2
 		}
 	}
@@ -20,6 +28,12 @@
 760 = {	# Seongsan
 	province_size = 2
 	holding = church_holding
+	districts = {
+		district = {
+			type = military_district
+			level = 2
+		}
+	}
 }
 
 ###c_uichang
@@ -31,7 +45,11 @@
 	districts = {
 		district = {
 			type = rice_district
-			level = 1
+			level = 3
+		}
+		district = {
+			type = villages_district
+			level = 2
 		}
 	}
 }
@@ -47,10 +65,14 @@
 	culture = jinhae
 	rite = populism
 	holding = castle_holding
-
+	province_size = 2
 	districts = {
 		district = {
-			type = fish_district
+			type = fruit_district
+			level = 4
+		}
+		district = {
+			type = military_district
 			level = 1
 		}
 	}
@@ -67,11 +89,23 @@
 	province_size = 3
 	districts = {
 		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
 			type = fish_district
-			level = 1
+			level = 5
 		}
 		district = {
 			type = urban_housing_district
+			level = 2
+		}
+		district = {
+			type = port_district
+			level = 2
+		}
+		district = {
+			type = military_district
 			level = 1
 		}
 	}
@@ -80,10 +114,10 @@
 	holding = church_holding
 }
 755 = {	# Jindong
-	holding = none
+	holding = city_holding
 }
 754 = {	# Jinbuk
-	holding = none
+	holding = church_holding
 }
 753 = {	# Jinjeon
 	holding = none
@@ -98,7 +132,19 @@
 	districts = {
 		district = {
 			type = fish_district
+			level = 4
+		}
+		district = {
+			type = urban_housing_district
 			level = 1
+		}
+		district = {
+			type = port_district
+			level = 3
+		}
+		district = {
+			type = military_district
+			level = 3
 		}
 	}
 }
@@ -116,6 +162,10 @@
 	districts = {
 		district = {
 			type = fish_district
+			level = 3
+		}
+		district = {
+			type = urban_housing_district
 			level = 1
 		}
 	}
@@ -139,7 +189,11 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 3
+		}
+		district = {
+			type = port_district
+			level = 3
 		}
 	}
 }
@@ -162,7 +216,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -182,11 +236,19 @@
 	culture = jinhae
 	rite = authoritarianism
 	holding = castle_holding
-
+	province_size = 3
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 3
+		}
+		district = {
+			type = military_district
+			level = 2
+		}
+		district = {
+			type = port_district
+			level = 3
 		}
 	}
 }
@@ -212,7 +274,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -232,7 +294,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 3
 		}
 	}
 }
@@ -258,7 +320,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 2
 		}
 	}
 }
@@ -269,7 +331,7 @@
 	holding = none
 }
 225 = {	# Mijo
-	holding = none
+	holding = church_holding
 }
 
 ###c_changseon
@@ -281,7 +343,7 @@
 	districts = {
 		district = {
 			type = fish_district
-			level = 1
+			level = 2
 		}
 	}
 }
