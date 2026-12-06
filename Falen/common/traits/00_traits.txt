@@ -549,7 +549,8 @@ education_martial_1 = {
 	category = education
 	monthly_martial_lifestyle_xp_gain_mult = 0.1
 	domain_limit = -1
-	
+	monthly_merit = 0.1
+	monthly_merit_mult = 0.05
 	culture_modifier = {
 		parameter = poorly_educated_leaders_distrusted
 		feudal_government_opinion = -10
@@ -592,6 +593,8 @@ education_martial_2 = { #Tough soldier
 	martial = 4
 	category = education
 	monthly_martial_lifestyle_xp_gain_mult = 0.2
+	monthly_merit = 0.25
+	monthly_merit_mult = 0.1
 	
 	culture_modifier = {
 		parameter = prowess_from_martial_education
@@ -630,6 +633,8 @@ education_martial_3 = { #Skilled tactician
 	category = education
 	monthly_martial_lifestyle_xp_gain_mult = 0.3
 	domain_limit = 1
+	monthly_merit = 0.5
+	monthly_merit_mult = 0.15
 	
 	culture_modifier = {
 		parameter = prowess_from_martial_education
@@ -669,6 +674,8 @@ education_martial_4 = { #Brilliant strategist
 	monthly_martial_lifestyle_xp_gain_mult = 0.4
 	governor_efficiency_add = 0.02
 	domain_limit = 2
+	monthly_merit = 1
+	monthly_merit_mult = 0.25
 	
 	culture_modifier = {
 		parameter = prowess_from_martial_education
@@ -720,6 +727,8 @@ education_martial_5 = {
 	movement_speed = 0.2
 	governor_efficiency_add = 0.04
 	domain_limit = 3
+	monthly_merit = 2.5
+	monthly_merit_mult = 0.5
 	
 	culture_modifier = {
 		parameter = prowess_from_martial_education
@@ -1600,6 +1609,8 @@ strategist = {
 	no_water_crossing_penalty = yes
 	trade_category_base_metals_xp_gain_mult = 0.15
 	
+	monthly_merit = 0.5
+	
 	culture_modifier = {
 		parameter = formation_fighting_strategist
 		max_combat_roll = 4
@@ -1646,6 +1657,8 @@ overseer = {
 	epidemic_resistance = 5
 	trade_category_cereals_xp_gain_mult = 0.15
 
+	monthly_merit = 0.5
+
 	culture_modifier = {
 		parameter = martial_traits_give_out_hcav_bonus
 		heavy_cavalry_recruitment_cost_mult = -0.1
@@ -1674,6 +1687,8 @@ gallant = {
 	accolade_glory_gain_mult = 0.2
 	monthly_prestige_gain_mult = 0.2
 	trade_category_luxury_items_xp_gain_mult = 0.1
+	
+	monthly_merit = 0.5
 	
 	culture_modifier = {
 		parameter = poet_trait_romance_bonuses
@@ -3492,6 +3507,8 @@ craven = {
 	prowess = -3
 	intrigue = 2
 	
+	monthly_merit_mult = -0.25
+	
 	attraction_opinion = -10
 	glory_hound_opinion = -15
 	courtly_opinion = -5
@@ -3554,6 +3571,8 @@ brave = {
 	}
 	martial = 2
 	prowess = 3
+	
+	monthly_merit_mult = 0.25
 	
 	attraction_opinion = 10
 	glory_hound_opinion = 10
@@ -3788,6 +3807,8 @@ ambitious = {
 	martial = 1
 	learning = 1
 	prowess = 1
+	
+	monthly_merit_mult = 0.5
 	
 	culture_modifier = {
 		parameter = mountain_trait_bonuses
@@ -7152,8 +7173,8 @@ eunuch_1 = {
 		intrigue = 3
 		learning = 2
 		monthly_influence_mult = 0.5
-		monthly_merit_mult = 0.5
-		monthly_merit = 0.1
+	#	monthly_merit_mult = 0.5
+	#	monthly_merit = 0.1
 		governor_efficiency_add = 0.1
 	}
 
@@ -7230,8 +7251,8 @@ beardless_eunuch = {
 		intrigue = 2
 		learning = 2
 		monthly_influence_mult = 0.5
-		monthly_merit_mult = 0.5
-		monthly_merit = 0.1
+	#	monthly_merit_mult = 0.5
+	#	monthly_merit = 0.1
 		governor_efficiency_add = 0.1
 	}
 
@@ -18082,7 +18103,7 @@ confucian_education = {
 
 	culture_modifier = {
 		parameter = scholar_official_trait_bonuses
-		monthly_merit_mult = 0.1
+	#	monthly_merit_mult = 0.1
 		same_culture_opinion = 5
 	}
 	

@@ -7,7 +7,7 @@
 
 # special titles
 
-# If adding another hegemon title, you need to also update e.g. NeighboringHegemonTitle/DefinitiveName custom loc, save_tribute_mission_target_scope_effect, small/adequate/excessive_gold_tribute_value, etc to support Hegemonic Tributaries
+# Hegemonic tribute missions require per-title entries in the tributary interactions and the tribute mission decisions, effects, and values.
 
 h_roman_empire = {
 	color = { 167 10 0 }
@@ -92,23 +92,44 @@ h_china = {
 	}
 }
 
+# Titular hegemonies reserved for scripted grants.
+h_soviet = {
+	color = { 204 0 0 }
+	capital = c_vladivostok
+	definite_form = yes
+	can_be_named_after_dynasty = no
+	can_use_nomadic_naming = no
+	can_create = { always = no }
+	can_create_on_partition = { always = no }
+}
+
+h_korea = {
+	color = { 20 20 255 }
+	capital = c_jongno
+	definite_form = yes
+	can_be_named_after_dynasty = no
+	can_use_nomadic_naming = no
+	can_create = { always = no }
+	can_create_on_partition = { always = no }
+}
+
+h_japan = {
+	color = { 255 100 255 }
+	definite_form = yes
+	can_be_named_after_dynasty = no
+	can_use_nomadic_naming = no
+	can_create = { always = no }
+	can_create_on_partition = { always = no }
+}
+
 e_korea = {
 	color =  { 20 20 255 } #hsv{ 0.73 0.8 0.4 }  #hsv{ 0.77 0.8 0.6 } #{ 143 12 125 }
-	
 	capital = c_jongno
-	
 	definite_form = yes
-	
+	can_be_named_after_dynasty = no
 	can_use_nomadic_naming = no
-	
-	k_korea = {
-		color = { 20 30 255 }
-		
-		capital = c_jongno
-
-		
-
-		}
+	can_create = { always = no }
+	can_create_on_partition = { always = no }
 	
 }
 e_joseon = {
