@@ -299,7 +299,9 @@ form_rok_decision = {
 
 	is_valid = {
 		is_independent_ruler = yes
-
+		
+		has_title = title:k_koreanism
+		
 		completely_controls = title:k_seoul
 		completely_controls = title:k_incheon
 		completely_controls = title:k_daejeon
@@ -355,6 +357,7 @@ form_js_decision = {
 	desc = form_js_decision_desc
 
 	is_shown = {
+		always = no
 		faith = {
 			religion_tag = confucianism_religion
 		}
@@ -430,9 +433,7 @@ form_romanov_decision = {
 
 	is_shown = {
 		culture = { has_cultural_pillar = heritage_east_slavic }
-		faith = {
-			religion_tag = orthodox_religion
-		}
+		always = no
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -444,8 +445,8 @@ form_romanov_decision = {
 	is_valid = {
 		culture = { has_cultural_pillar = heritage_east_slavic }
 		is_independent_ruler = yes
-		faith = {
-			religion_tag = orthodox_religion
+		rite = {
+			has_doctrine = special_doctrine_is_eastern_christian_faith
 		}
 
 		highest_held_title_tier = tier_kingdom
@@ -500,6 +501,7 @@ form_soviet_decision = {
 	desc = form_soviet_decision_desc
 
 	is_shown = {
+		always = no
 		faith = {
 			religion_tag = communism_religion
 		}
@@ -572,6 +574,7 @@ form_usa_decision = {
 	desc = form_usa_decision_desc
 
 	is_shown = {
+		always = no
 		culture = { has_cultural_pillar = heritage_west_germanic }
 		NOT = {
 			is_target_in_global_variable_list = {
@@ -644,9 +647,7 @@ form_goryeo_decision = {
 			culture = {
 				has_cultural_pillar = heritage_gaeseong
 			}
-			faith = {
-				religion_tag = buddhism_religion
-			}
+			dynasty ?= dynasty:dynn_Wang_Gaeseong
 		}
 		NOT = {
 			is_target_in_global_variable_list = {
