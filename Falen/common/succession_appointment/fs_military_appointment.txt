@@ -1,0 +1,54 @@
+﻿fs_military_command_appointment = {
+	default_candidates = { direct_landed_vassal_same_government holder_councilor }
+	allow_children = no
+	use_investment_cap = no
+
+	candidate_score = {
+		value = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							government_has_flag = government_is_military
+							highest_held_title_tier >= tier_county
+							liege = scope:title.holder
+						}
+						is_councillor_of = scope:title.holder
+					}
+				}
+				add = {
+					value = merit_level
+					add = 1
+					multiply = 100000
+					desc = fs_military_appointment_rank_score
+				}
+				# Keep the merit tie-break below the weight of a single rank.
+				add = {
+					value = merit
+					min = 0
+					multiply = 100000
+					divide = { value = merit min = 0 add = 100000 }
+					desc = fs_military_appointment_merit_score
+				}
+			}
+			else = {
+				add = { value = -100000 desc = fs_military_appointment_ineligible_score }
+			}
+		}
+	}
+}
+
+fs_military_governor_appointment = {
+	allowed_candidate_tier = lower_or_equal
+	allow_children = no
+	cooldown = yes
+	use_investment_cap = no
+	level = merit
+
+	candidate_score = {
+		value = {
+			add = { value = merit_level multiply = 100 desc = fs_military_appointment_rank_score }
+			add = { value = martial desc = fs_military_appointment_martial_score }
+		}
+	}
+}

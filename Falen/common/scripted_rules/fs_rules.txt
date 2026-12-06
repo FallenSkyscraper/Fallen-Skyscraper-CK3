@@ -21,3 +21,48 @@ can_destroy_title = {
 		}
 	}
 }
+
+# The native grant interface and AI share this check for every recipient and title.
+allowed_to_be_granted_titles_by = {
+	trigger_if = {
+		limit = {
+			scope:landed_title = {
+				tier <= tier_county
+				title_province = { has_holding_type = church_holding }
+			}
+			scope:liege.rite = {
+				NOT = { rite_has_parameter = lay_clergy }
+			}
+		}
+		custom_tooltip = {
+			text = grant_title_clerical_gender_tt
+			can_be_granted_theocratic_titles_by = { RULER = scope:liege }
+		}
+	}
+	trigger_else = {
+		can_be_granted_titles_by = { RULER = scope:liege }
+		trigger_if = {
+			limit = {
+				scope:liege = { government_has_flag = government_is_military }
+				scope:landed_title = {
+					tier >= tier_county
+					is_landless_type_title = no
+					is_noble_family_title = no
+					this != scope:liege.primary_title
+					this != scope:liege.capital_county
+				}
+				trigger_if = {
+					limit = { exists = scope:government_type }
+					scope:government_type = government_type:military_government
+				}
+				trigger_else = {
+					OR = {
+						is_landed = no
+						government_has_mechanic = administrative
+					}
+				}
+			}
+			fs_military_title_rank_requirement_met = { TITLE = scope:landed_title }
+		}
+	}
+}

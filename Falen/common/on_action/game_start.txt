@@ -1448,52 +1448,34 @@ on_game_start_after_lobby = {
 					}
 				}
 			}
-
+			# Military Rank Setup - FS
+			
 			if = {
 				limit = {
-					government_has_flag = government_has_merit
-					title:h_china.holder != top_liege
-				}
-				### TGP MERITOCRATIC/STEPPE ADMIN SETUP ON GAME START ###
-				if = {
-					limit = {
-						NOR = {
-							has_council_position = councillor_court_chaplain
-							has_trait = devoted
-						}
-						government_has_flag = government_has_merit
-						is_faith_dominant_gender = yes
-					}
-					hidden_effect = {
-						meritocratic_assign_completed_exams_based_on_merit_effect = yes
-					}
-				}
-			}
-
-			#elder/disciple setup
-			if = {
-				limit = {
-					government_allows = merit
-					top_overlord != title:h_china.holder
+					government_has_flag = government_is_military
 				}
 				if = {
-					limit = {
-						top_liege = this
-						merit_level >= merit_level_expected_kingdom_value
+					limit = { #
+						highest_held_title_tier >= tier_kingdom
 					}
-					add_to_list = elders
+					add_character_modifier = {
+						modifier = fs_passed_field_officer_modifier
+					}
+					add_character_modifier = {
+						modifier = fs_passed_general_officer_modifier
+					}
 				}
 				else_if = {
 					limit = {
-						merit_level >= merit_level_expected_duchy_value
+						highest_held_title_tier >= tier_county
 					}
-					add_to_list = elders
-				}
-				else = {
-					add_to_list = disciple
+					add_character_modifier = {
+						modifier = fs_passed_field_officer_modifier 
+					}
 				}
 			}
-
+			
+			#elder/disciple setup
 			# Sexualities if game rules are default
 			if = {
 				limit = { has_game_rule = sexuality_distribution_default }
@@ -2312,105 +2294,6 @@ on_game_start_after_lobby = {
 			#}
 		}
 		### TGP MERIT AND TREASURY HANDOUT ON GAME START ###
-		if = {
-			limit = {
-				has_tgp_dlc_trigger = yes
-			}
-			title:h_china.holder ?= {
-				# If the hegemon is from the ruler designer, let's ensure we got decent starting values
-				if = {
-					limit = {
-						is_from_ruler_designer = yes
-					}
-					if = {
-						limit = { # If we don't have enough legitimacy, let's increase it
-							legitimacy < legitimacy_level_3
-						}
-						add_legitimacy = {
-							value = legitimacy_level_3
-							add = 100 # To provide a margin and not drop down a level too quickly
-							subtract = legitimacy
-						}
-					}
-					if = {
-						limit = { # If the royal court is enabled, set it to a decent default
-							has_royal_court = yes
-						}
-						set_current_court_grandeur = court_grandeur_minimum_expected
-					}
-					# Let's add some starting currencies
-					add_prestige = 1000
-					add_piety = 500
-					change_influence = 1000
-					dynasty ?= { add_dynasty_prestige = 500 }
-				}
-				# Set Grand Chancellor as Chinese diarchy
-				try_start_diarchy = grand_secretariat
-			}
-		}
-		
-
-		title:h_china.holder ?= {
-			every_tributary = {
-				add_to_list = holder_to_learn_chinese
-			}
-		}
-		every_in_list = {
-			list = holder_to_learn_chinese
-			tgp_learn_chinese_effect_game_start = yes
-			if = {
-				limit = { is_independent_ruler = yes  }
-				every_noble_family = {
-					holder ?= {
-						tgp_learn_chinese_effect_game_start = yes
-						house = {
-							every_house_member = {
-								tgp_learn_chinese_effect_game_start = yes
-							}
-						}
-					}
-				}
-			}
-		}
-		# Byzantium naming
-		title:e_byzantium = {
-			if = {
-				limit = {
-					has_game_rule = eastern_rome_name_of_byzantium
-				}
-				set_title_name = e_eastern_roman_empire
-			}
-			else_if = {
-				limit = {
-					has_game_rule = roman_empire_name_of_byzantium
-				}
-				set_title_name = h_roman_empire
-			}
-			else_if = {
-				limit = {
-					has_game_rule = romania_name_of_byzantium
-				}
-				set_title_name = e_romania_empire
-			}
-			else_if = {
-				limit = {
-					has_game_rule = empire_of_the_greeks_name_of_byzantium
-				}
-				set_title_name = e_empire_of_the_greeks
-			}
-			else_if = {
-				limit = {
-					has_game_rule = rhomaion_name_of_byzantium
-				}
-				set_title_name = e_rhomaion
-			}
-			else_if = {
-				limit = {
-					has_game_rule = unholy_roman_empire_name_of_byzantium
-				}
-				set_title_name = e_unholy_roman_empire
-			}
-		}
 		
 		# Purge family titles if Admin isn't enabled
 		if = {

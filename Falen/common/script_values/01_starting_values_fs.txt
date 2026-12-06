@@ -116,6 +116,66 @@ starting_piety = {
 	}
 }
 
+
+# Starting merit will give merit levels as well. (as opposed to other starting values like starting_prestige)
+starting_merit = {
+	value = 0
+	if = {
+		limit = {
+			government_allows = merit
+			is_faith_dominant_gender = yes
+			is_adult = yes
+		}
+		# Rulers
+		if = {
+			limit = {
+				is_ruler = yes
+			}
+			# Title checks
+			# First - We add a base amount based on tier
+			# Secondly - We add some more based on tier and age
+			# Finally - We add a third amount for some randomness and to ensure we have candidates with enough merit for the next tier
+			switch = {
+				trigger = primary_title.tier
+				tier_empire = {
+					add = empire_starting_merit_value
+				}
+				tier_kingdom = {
+					add = kingdom_starting_merit_value
+				}
+				tier_duchy = {
+					add = duchy_starting_merit_value
+				}
+				tier_county = {
+					add = county_starting_merit_value
+				}
+			}
+		}
+		# Non-rulers
+		if = {
+			limit = {
+				is_courtier = yes
+				OR = {
+					has_trait = education_martial_1
+					has_trait = education_martial_2
+					has_trait = education_martial_3
+					has_trait = education_martial_4
+					has_trait = education_martial_5
+				}
+			}
+			add = 100
+			add = {
+				value = martial
+				multiply = 5
+			}
+			add = {
+				value = prowess
+				multiply = 3
+			}
+		}
+	}
+}
+
 # What cultural acceptance should two cultures start with?
 # root = culture 1
 # scope:culture = culture 2

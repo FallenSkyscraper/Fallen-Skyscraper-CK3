@@ -7394,7 +7394,7 @@ types HUD
 					widget = {
 						name = "influence"
 						datacontext = "[InGameTopbar.GetInfluenceItem]"
-						visible = "[Or( GetPlayer.GetGovernment.HasMechanic( 'administrative' ), GetPlayer.GetGovernment.IsType( 'seoul_government' ) )]"
+						visible = "[GetPlayer.GetGovernment.IsType( 'seoul_government' )]"
 						size = { 112 70 }
 
 						widget = {

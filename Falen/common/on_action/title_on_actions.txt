@@ -43,6 +43,7 @@ on_title_destroyed = {
 				government_has_mechanic = administrative
 				top_liege = this
 				administrative_counts_can_be_independent = no
+			fs_is_military_command_ruler_trigger = no
 				NOT = {
 					any_held_title = {
 						title_tier >= kingdom
@@ -5309,6 +5310,7 @@ on_vassal_change = {
 				if = {
 					limit = {
 						administrative_tier_allows_independence = no
+					fs_is_military_command_ruler_trigger = no
 					}
 					admin_change_government_effect = yes
 				}

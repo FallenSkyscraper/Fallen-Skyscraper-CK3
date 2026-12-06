@@ -1,0 +1,50 @@
+﻿fs_military_reconcile_succession_effect = {
+	if = {
+		limit = { fs_is_military_command_ruler_trigger = yes }
+		if = {
+			limit = { NOT = { has_realm_law_flag = fs_military_command_succession } }
+			add_realm_law_skip_effects = fs_military_hereditary_succession_law
+		}
+		else_if = {
+			limit = {
+				NOT = { has_realm_law = fs_military_hereditary_succession_law }
+				exists = designated_heir
+			}
+			clear_designated_heir = yes
+		}
+	}
+	else_if = {
+		limit = { fs_is_military_governor_trigger = yes }
+		if = {
+			limit = { NOT = { has_realm_law = fs_military_governor_appointment_succession_law } }
+			add_realm_law_skip_effects = fs_military_governor_appointment_succession_law
+		}
+	}
+	else_if = {
+		limit = { has_realm_law = fs_military_governor_appointment_succession_law }
+		remove_realm_law = fs_military_governor_appointment_succession_law
+	}
+	else_if = {
+		limit = { has_realm_law = fs_military_hereditary_succession_law }
+		remove_realm_law = fs_military_hereditary_succession_law
+	}
+	else_if = {
+		limit = { has_realm_law = fs_military_command_appointment_succession_law }
+		remove_realm_law = fs_military_command_appointment_succession_law
+	}
+	else_if = {
+		limit = { has_realm_law = fs_military_command_elective_succession_law }
+		remove_realm_law = fs_military_command_elective_succession_law
+	}
+
+	if = {
+		limit = {
+			has_character_modifier = fs_military_acting_commander_modifier
+			OR = {
+				NOT = { has_realm_law = fs_military_command_appointment_succession_law }
+				fs_military_title_rank_requirement_met = { TITLE = primary_title }
+			}
+		}
+		remove_character_modifier = fs_military_acting_commander_modifier
+	}
+}

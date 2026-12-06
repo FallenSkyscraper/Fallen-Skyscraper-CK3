@@ -1,0 +1,87 @@
+﻿on_game_start = { on_actions = { fs_military_succession_game_start } }
+on_primary_title_change = { on_actions = { fs_military_succession_ruler_changed } }
+on_vassal_change = { on_actions = { fs_military_succession_ruler_changed } }
+on_government_change = { on_actions = { fs_military_succession_ruler_changed } }
+on_death = { on_actions = { fs_military_record_appointed_command } }
+on_title_gain = { on_actions = { fs_military_command_inherited } }
+on_merit_level_gain = { on_actions = { fs_military_acting_commander_promoted } }
+
+fs_military_succession_game_start = {
+	trigger = { NOT = { has_global_variable = game_has_started } }
+	effect = {
+		every_ruler = {
+			limit = {
+				government_has_flag = government_is_military
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+			}
+			fs_military_reconcile_succession_effect = yes
+		}
+	}
+}
+
+fs_military_succession_ruler_changed = {
+	trigger = {
+		has_global_variable = game_has_started
+		OR = {
+			government_has_flag = government_is_military
+			AND = {
+				exists = scope:old_government
+				scope:old_government = government_type:military_government
+			}
+		}
+	}
+	effect = { fs_military_reconcile_succession_effect = yes }
+}
+
+fs_military_record_appointed_command = {
+	trigger = {
+		fs_is_military_command_ruler_trigger = yes
+		has_realm_law = fs_military_command_appointment_succession_law
+	}
+	# The engine can clear a deceased ruler's laws before notifying the new holder.
+	effect = { set_variable = { name = fs_military_appointed_command_at_death value = primary_title days = 2 } }
+}
+
+fs_military_command_inherited = {
+	trigger = {
+		scope:previous_holder = {
+			OR = {
+				has_realm_law = fs_military_command_appointment_succession_law
+				AND = {
+					exists = var:fs_military_appointed_command_at_death
+					var:fs_military_appointed_command_at_death = scope:title
+				}
+			}
+		}
+		OR = {
+			scope:transfer_type = flag:inheritance
+			scope:transfer_type = flag:appointment_succession
+			scope:transfer_type = flag:abdication
+		}
+	}
+	# Evaluate the incumbent after the engine has settled their new rank, liege and laws.
+	effect = { trigger_event = { on_action = fs_military_check_acting_commander days = 1 } }
+}
+
+fs_military_check_acting_commander = {
+	trigger = {
+		fs_is_military_command_ruler_trigger = yes
+		primary_title = scope:title
+		has_realm_law = fs_military_command_appointment_succession_law
+		NOR = {
+			fs_military_title_rank_requirement_met = { TITLE = primary_title }
+			has_character_modifier = fs_military_acting_commander_modifier
+		}
+	}
+	effect = { add_character_modifier = fs_military_acting_commander_modifier }
+}
+
+fs_military_acting_commander_promoted = {
+	trigger = {
+		has_character_modifier = fs_military_acting_commander_modifier
+		fs_is_military_command_ruler_trigger = yes
+		fs_military_title_rank_requirement_met = { TITLE = primary_title }
+	}
+	effect = { remove_character_modifier = fs_military_acting_commander_modifier }
+}

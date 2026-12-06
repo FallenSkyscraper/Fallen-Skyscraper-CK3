@@ -11,6 +11,10 @@ military_government = {
 		replace_gold_cost_by_treasury = yes
 		disable_regnal_numbers = yes
 		merit = yes
+		sticky_government = yes
+		use_as_base_on_landed = yes
+		use_as_base_on_rank_up = yes
+		allow_as_base_for_baronies = no
 	}
 	supply_limit_mult_for_others = -0.3#다른 정부체제의 남작령에 진입시 보급한계제한
 
@@ -35,7 +39,11 @@ military_government = {
 		merit = 11
 	}
 	
-	mechanic_type = feudal	
+	mechanic_type = administrative
+	main_administrative_tier = duchy
+	min_appointment_tier = county
+	minimum_provincial_maa_tier = duchy
+	title_maa_setup = main_tier_and_top_liege
 	# Use flags instead of government_has_flag for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_military
@@ -46,6 +54,7 @@ military_government = {
 		government_uses_salary_budget
 		government_uses_military_budget
 		government_has_merit
+		government_has_title_men_at_arms
 	}
 	color = hsv{ 130 45 55 }
 	build_queue_reserve_categories = { gold prestige treasury }

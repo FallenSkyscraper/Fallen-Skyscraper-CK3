@@ -317,6 +317,7 @@ single_heir_succession_law = {
 		trigger_if = {
 			limit = {
 				government_has_mechanic = administrative
+				NOT = { government_has_flag = government_is_military }
 			}
 			influence_level >= 4
 			has_active_diarchy = no
@@ -378,6 +379,7 @@ single_heir_succession_law = {
 		trigger_if = {
 			limit = {
 				government_has_mechanic = administrative
+				NOT = { government_has_flag = government_is_military }
 			}
 			OR = {
 				is_independent_ruler = yes
@@ -468,6 +470,7 @@ single_heir_succession_law_youngest = {
 		trigger_if = {
 			limit = {
 				government_has_mechanic = administrative
+				NOT = { government_has_flag = government_is_military }
 			}
 			influence_level >= 4
 			has_active_diarchy = no
@@ -511,6 +514,7 @@ single_heir_succession_law_youngest = {
 		trigger_if = {
 			limit = {
 				government_has_flag = government_is_administrative
+				NOT = { government_has_flag = government_is_military }
 			}
 			is_independent_ruler = yes
 		}

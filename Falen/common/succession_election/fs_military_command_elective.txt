@@ -1,0 +1,28 @@
+﻿fs_military_command_elective = {
+	candidates = {
+		character_sets = {
+			fs_military_command_candidates = { type = holder_direct_vassals }
+		}
+		limit = {
+			fs_is_military_governor_trigger = yes
+			is_adult = yes
+			is_imprisoned = no
+			NOT = { has_trait = incapable }
+		}
+	}
+
+	electors = {
+		character_sets = {
+			fs_military_command_electors = { type = holder_direct_vassals }
+		}
+		limit = { fs_is_military_governor_trigger = yes }
+	}
+
+	elector_vote_strength_value = { value = 1 }
+
+	candidate_score_value = {
+		add = { value = scope:candidate.merit_level multiply = 10 desc = fs_military_appointment_rank_score }
+		add = { value = scope:candidate.martial desc = fs_military_appointment_martial_score }
+		add = { value = "opinion(scope:candidate)" divide = 5 desc = fs_military_elector_opinion_score }
+	}
+}

@@ -50,6 +50,10 @@ change_to_administrative_effect = {
 		limit = { exists = scope:new_liege }
 		scope:new_liege = { save_scope_as = governor_liege }
 	}
+	else_if = {
+		limit = { liege ?= { government_has_flag = government_is_military } }
+		liege = { save_scope_as = governor_liege }
+	}
 	else = {
 		top_liege = { save_scope_as = governor_liege }
 	}
@@ -95,7 +99,15 @@ change_to_administrative_effect = {
 		}
 		# Change government
 		# We first check if you have a selected government, then if you are independent, then what your liege has
-		if = { # Ritsuryo
+		if = {
+			limit = {
+				NOT = { exists = scope:has_selected_a_government }
+				scope:governor_liege = { government_has_flag = government_is_military }
+			}
+			change_to_administrative_holding_effect = yes
+			change_government = military_government
+		}
+		else_if = { # Ritsuryo
 			limit = {
 				trigger_if = {
 					limit = {
@@ -213,6 +225,7 @@ change_to_administrative_effect = {
 	# Set up a noble family title
 	if = {
 		limit = {
+			NOT = { government_has_flag = government_is_military }
 			primary_title.tier >= min_appointment_tier
 			liege = {
 				scope:governor_liege = this
@@ -240,6 +253,7 @@ change_to_administrative_effect = {
 	# Set up the domicile
 	if = {
 		limit = {
+			NOT = { government_has_flag = government_is_military }
 			exists = scope:new_admin
 			exists = domicile
 		}
