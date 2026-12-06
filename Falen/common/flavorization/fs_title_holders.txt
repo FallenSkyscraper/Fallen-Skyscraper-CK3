@@ -812,7 +812,7 @@ baron_manchu_female = {
 	}
 	heritages = { heritage_manchu heritage_jianzhou heritage_haixi }
 }
-barony_manchu_tribal = {
+barony_manchu = {
 	type = title
 	tier = barony
 	flavourization_rules = {
@@ -1379,6 +1379,40 @@ empire_military = {
 	priority = 101
 	governments = { military_government }
 }
+hegemon_military_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = hegemony
+	priority = 150
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { military_government }
+}
+hegemon_military_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = hegemony
+	priority = 150
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { military_government }
+}
+hegemony_military = {
+	type = title
+	tier = hegemony
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	priority = 150
+	governments = { military_government }
+}
 #Default PT Dictactorship tiers
 baron_proletarian_male = {
 	type = character
@@ -1550,7 +1584,211 @@ empire_proletarian = {
 	priority = 101
 	governments = { proletarian_government }
 }
-
+#Default Council Republic tiers
+baron_council_republic_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+baron_council_republic_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+barony_council_republic = {
+	type = title
+	tier = barony
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	priority = 7
+	governments = { council_republic_government }
+}
+count_council_republic_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 17
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+count_council_republic_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 17
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+county_council_republic = {
+	type = title
+	tier = county
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	priority = 17
+	governments = { council_republic_government }
+}
+duke_council_republic_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+duke_council_republic_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+duchy_council_republic = {
+	type = title
+	tier = duchy
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	priority = 27
+	governments = { council_republic_government }
+}
+king_council_republic_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 48
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+king_council_republic_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 48
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+kingdom_council_republic = {
+	type = title
+	tier = kingdom
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	priority = 48
+	governments = { council_republic_government }
+}
+emperor_council_republic_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 101
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+emperor_council_republic_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 101
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+empire_council_republic = {
+	type = title
+	tier = empire
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	priority = 101
+	governments = { council_republic_government }
+}
+hegemon_council_republic_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = hegemony
+	priority = 150
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+hegemon_council_republic_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = hegemony
+	priority = 150
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	governments = { council_republic_government }
+}
+hegemony_council_republic = {
+	type = title
+	tier = hegemony
+	flavourization_rules = {
+		spouse_takes_title = no
+		top_liege = no
+	}
+	priority = 150
+	governments = { council_republic_government }
+}
 #Default Secular Republic tiers
 baron_secular_republic_male = {
 	type = character

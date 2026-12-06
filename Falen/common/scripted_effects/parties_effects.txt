@@ -7,42 +7,42 @@
 # 게임 시작시 초기화
 parties_initialization_effect = { # scope: none
 	# Register Existing Parties
-	parties_registration_effect = { TITLE = title:k_cprf TYPE = flag:communist_party }
-	parties_registration_effect = { TITLE = title:d_liaoxi_rev TYPE = flag:communist_party }
+	parties_registration_effect = { TITLE = title:k_party_cprf TYPE = flag:communist_party }
+	parties_registration_effect = { TITLE = title:d_party_liaoxi_rev TYPE = flag:communist_party }
 	# Setups
-	title:k_cprf.holder ?= {
+	title:k_party_cprf.holder ?= {
 		every_courtier = {
 			limit = {
 				is_alive = yes
 				is_adult = yes
 			}
-			add_to_party_member = { PARTY = title:k_cprf }
+			add_to_party_member = { PARTY = title:k_party_cprf }
 		}
 		every_vassal_or_below = {
 			limit = {
 				is_alive = yes
 				is_adult = yes
 			}
-			add_to_party_member = { PARTY = title:k_cprf }
+			add_to_party_member = { PARTY = title:k_party_cprf }
 		}
 	}
-	title:d_liaoxi_rev.holder ?= {
+	title:d_party_liaoxi_rev.holder ?= {
 		every_courtier = {
 			limit = {
 				is_alive = yes
 				is_adult = yes
 			}
-			add_to_party_member = { PARTY = title:d_liaoxi_rev }
+			add_to_party_member = { PARTY = title:d_party_liaoxi_rev }
 		}
 		every_vassal_or_below = {
 			limit = {
 				is_alive = yes
 				is_adult = yes
 			}
-			add_to_party_member = { PARTY = title:d_liaoxi_rev }
+			add_to_party_member = { PARTY = title:d_party_liaoxi_rev }
 		}
 	}
-	title:k_cprf = {
+	title:k_party_cprf = {
 		change_variable = { name = party_treasury add = 1000 }
 	}
 }
@@ -64,6 +64,7 @@ parties_new_party_creation_effect = { # scope: none; FOUNDER: character, TYPE: p
 		}
 		create_dynamic_title = {
 			tier = duchy
+			type = title_type_party
 			name = COMMUNIST_PARTY
 		}
 		create_title_and_vassal_change = {
@@ -107,6 +108,7 @@ parties_registration_effect = { # scope: none param: TITLE as party title, TYPE 
 		$TITLE$.holder ?= {
 			add_to_party_member = { PARTY = $TITLE$ }
 			set_variable = { name = party_rank value = 4 }
+			add_character_flag = party_leader
 		}
 	}
 }

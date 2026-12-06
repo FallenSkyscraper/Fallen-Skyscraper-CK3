@@ -70,3 +70,18 @@ GetPartySpecialization = {
 		localization_key = party_specialization_govern
 	}
 }
+GetPartyLeaderOffice = {
+	type = character
+	text = {
+		trigger = {
+			var:party_affiliation ?= {
+				var:party_type ?= flag:communist_party
+			}
+		}
+		localization_key = party_leader_general_secretary
+	}
+	text = {
+		fallback = yes
+		localization_key = party_leader_default
+	}
+}
