@@ -104,6 +104,7 @@ parties_registration_effect = { # scope: none param: TITLE as party title, TYPE 
 			set_variable = { name = party_type value = $TYPE$ }
 			set_variable = { name = party_specialization value = flag:none }
 			set_variable = { name = party_treasury value = 0 }
+			add_title_law = party_leader_default_succession_law
 		}
 		$TITLE$.holder ?= {
 			add_to_party_member = { PARTY = $TITLE$ }

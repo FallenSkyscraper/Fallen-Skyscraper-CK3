@@ -1,0 +1,44 @@
+{
+  "target_version": "CK3 Windows x64 1.21.1.1",
+  "target_sha256": "15c966f3133490915d540c141a7bbb1f3ec08d67e8ba55ae922c86ec8347a48a",
+  "features": [
+    "election all_living_characters",
+    "appointment candidate_source / candidate_limit / use_native_candidate_validation",
+    "use_independent_appointment retains the selected appointment title",
+    "monthly influence eligibility for all government mechanics"
+  ],
+  "verification": {
+    "build": "PASS",
+    "offline_tests": "PASS (fake native helpers)",
+    "target_trampoline": "PASS (local machine-code fixture)",
+    "exact_profile_audit": "PASS",
+    "gameplay": "AWAITING USER RESTART"
+  },
+  "files": [
+    {
+      "name": "candidate_sets.dll",
+      "sha256": "f0f95c28217e546b130bd587132d9a2cedee872cb48086910d4ff1fbbfacdb6c",
+      "bytes": 500736
+    },
+    {
+      "name": "candidate_sets_launcher.exe",
+      "sha256": "cb893923fbd290e30c1567916bfbdb5072b8629aa3753b67653cb59178217254",
+      "bytes": 492544
+    },
+    {
+      "name": "candidate_sets_audit.exe",
+      "sha256": "03a624ce48616ff08192fb2c5e2c99519907ab2de8f810deddea72c4d8c98ced",
+      "bytes": 503808
+    },
+    {
+      "name": "candidate_sets_tests.exe",
+      "sha256": "4d60dcff46da79a4b999dffba3d9c45bc9a738a8afa0bf83841e39e5f15a68a4",
+      "bytes": 536576
+    },
+    {
+      "name": "README.md",
+      "sha256": "fa6e9fc18945bd4c91fdf00ddf708395083d391138dd36ab949d28efc7afc7f4",
+      "bytes": 11510
+    }
+  ]
+}

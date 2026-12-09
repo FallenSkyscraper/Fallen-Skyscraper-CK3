@@ -1,0 +1,1 @@
+.\runtime\candidate_sets_launcher.exe --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\binaries\ck3.exe" -- -debug_mode

@@ -8,7 +8,7 @@ ensure_council_republic_domicile_effect = {
 				tier >= tier_county
 				is_landless_type_title = no
 			}
-			NOT = { has_character_flag = fs_creating_council_republic_domicile }
+			NOT = { has_character_flag = creating_council_republic_domicile }
 		}
 		save_scope_as = council_republic_office_holder
 		if = {
@@ -28,6 +28,9 @@ ensure_council_republic_domicile_effect = {
 				type = title_type_pol_office
 				holder = scope:council_republic_office_holder
 				save_scope_as = new_pol_office
+			}
+			scope:new_pol_office ?= {
+				add_title_law = political_office_succession_law
 			}
 			remove_character_flag = creating_council_republic_domicile
 		}

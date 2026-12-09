@@ -21,7 +21,7 @@ donghae.1 = {
 			id = donghae.2
 			days = 18
 		}
-		title:k_cprf.holder = {
+		title:k_party_cprf.holder = {
 			save_scope_as = communist
 			trigger_event = donghae.3
 		}
@@ -115,7 +115,7 @@ donghae.4 = { # All vassals in Korea break up
 				days = 60
 			}
 		}
-		title:k_cprf.holder ?= {
+		title:k_party_cprf.holder ?= {
 			trigger_event = {
 				id = donghae.6
 				days = 60
@@ -155,7 +155,7 @@ donghae.6 = {
 		NOT = { has_title = title:e_donghae }
 		OR = {
 			has_title = title:k_sobornost
-			has_title = title:k_cprf
+			has_title = title:k_party_cprf
 		}
 	}
 	immediate = {
@@ -204,7 +204,7 @@ donghae.6 = {
 	option = {
 		name = donghae.6.b
 		trigger = {
-			has_title = title:k_cprf
+			has_title = title:k_party_cprf
 		}
 		add_prestige = 500
 		add_gold = 300

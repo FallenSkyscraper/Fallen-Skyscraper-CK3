@@ -313,3 +313,74 @@ seoul_acclamation_succession_law = {
 	}
 	flag = appointment_type_succession
 }
+
+political_office_succession_law = {
+	law_group_type = title_succession_laws
+	index = 14
+	
+	can_title_have = {
+		exists = title_domicile
+		title_domicile = {
+			is_domicile_type = cr_pol_office
+		}
+	}
+	should_show_for_title = { # Never show this in the UI, just apply it through script
+		always = no
+	}
+	can_remove_from_title = {
+		always = no
+	}
+	succession = {
+		order_of_succession = player_heir
+	}
+	flag = can_designate_heirs
+}
+
+party_leader_default_succession_law = {
+	law_group_type = title_succession_laws
+	index = 15
+	can_title_have = {
+		has_variable = is_party_title
+	}
+	should_show_for_title = { always = no }
+	can_remove_from_title = { always = no }
+	succession = {
+		order_of_succession = player_heir
+	}
+}
+
+county_local_council_succession_law = {
+	law_group_type = title_succession_laws
+	index = 16
+	can_keep = {
+		government_has_flag = government_is_council_republic
+	}
+	can_title_have = {
+		tier == tier_county
+		NOT = { tier >= tier_duchy }
+	}
+	requires_approve = {
+		always = no
+	}
+
+	manual_law_change = {
+		always = no
+	}
+	
+	succession = {
+		allow_same_successor = yes
+		order_of_succession = appointment
+		appointment_type = county_local_council
+	#	use_term_length = yes
+	}
+	
+	#term_length = { value = 60 }
+	
+	modifier = {
+		short_reign_duration_mult = -2
+	}
+	
+	flag = appointment_type_succession
+	flag = succession_uses_term_length
+
+}
