@@ -332,7 +332,6 @@ council_republic_government = {
 		inherit_from_dynastic_government = no
 		rulers_should_have_dynasty = no
 		landless_playable = yes
-	#	noble_families = yes
 		legitimacy = no
 		use_as_base_on_landed = yes
 		treasury = yes
@@ -341,15 +340,10 @@ council_republic_government = {
 	#	distribution_trade_routes = no
 		uses_assembly = yes
 		trade_post = no
-		house_aspirations = yes
 	#	government_ignores_rightful_liege_penalties = yes
 		allow_accolades = yes
 		deny_powerful_vassal = yes
 	}
-
-#	house_power = {
-#		value = patrician_house_score_value
-#	}
 
 	domicile_type = cr_pol_office
 	royal_court = none
@@ -378,11 +372,9 @@ council_republic_government = {
 		government_is_settled_non_tribal
 		government_uses_domain_limit
 		government_uses_domicile_but_not_adventurer
-		has_special_house_aspirations
-		government_has_house_ambitions
 		government_has_title_men_at_arms
 		government_has_assembly
-		has_unique_government_perks
+	#	has_unique_government_perks
 		government_uses_salary_budget
 		government_uses_military_budget
 	}

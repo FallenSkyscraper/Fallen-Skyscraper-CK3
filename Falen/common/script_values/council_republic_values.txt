@@ -1,0 +1,14 @@
+﻿# Character scope. Count each eligible duchy's whole de jure territory once.
+cr_kingdom_duchy_size_votes_value = {
+	value = 0
+	every_held_title = {
+		limit = {
+			tier = tier_duchy
+			cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+		}
+		every_de_jure_county = {
+			limit = { is_titular = no }
+			add = 1
+		}
+	}
+}

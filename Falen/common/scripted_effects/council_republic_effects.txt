@@ -46,3 +46,288 @@ ensure_council_republic_domicile_effect = {
 		}
 	}
 }
+
+##############	 평의회 공화국의 제도 설명	#############################
+# cr_council_mode 변수를 보유한 작위는 평의회가 존재하는 작위.				#
+# inactive 상태에서는 별도 승계법을 연결하지 않음.						#
+# 나머지는 상태에 따라 적절한 작위 승계법을 연결함.						#
+# 백작은 임명직, 공작은 선거법 2종, 왕은 선거법 7종 연결.					#
+# 공작과 왕의 기본값은 cr_duchy_equal, cr_kingdom_supplement_weighted	#
+#####################################################################
+
+# Title scope.
+cr_enable_title_council_effect = {
+	if = {
+		limit = {
+			tier = tier_county
+		}
+		cr_enable_county_council_effect = yes
+	}
+	else_if = {
+		limit = {
+			tier = tier_duchy
+		}
+		cr_enable_duchy_council_effect = yes
+	}
+	else_if = {
+		limit = {
+			tier = tier_kingdom
+		}
+		cr_enable_kingdom_council_effect = yes
+	}
+}
+
+## County
+
+# Title scope.
+cr_refresh_county_council_effect = { ## 백작령 여부 체크는 꼭 할필요는 없겠으나 일단 넣어둠
+	if = {
+		limit = {
+			tier = tier_county
+			has_county_modifier = county_council_active_modifier
+		}
+		remove_county_modifier = county_council_active_modifier
+	}
+	if = {
+		limit = {
+			tier = tier_county
+			has_county_modifier = county_council_inactive_modifier
+		}
+		remove_county_modifier = county_council_inactive_modifier
+	} # 백작령의 평의회 변동치 제거하고
+	if = {
+		limit = {
+			tier = tier_county
+			var:cr_council_mode ?= flag:county_local_council
+			cr_can_use_county_council_trigger = yes
+		}
+		add_county_modifier = county_council_active_modifier
+	}
+	else_if = {
+		limit = {
+			tier = tier_county
+			var:cr_council_mode ?= flag:inactive
+			cr_can_use_county_council_trigger = yes
+		}
+		add_county_modifier = county_council_inactive_modifier
+	}
+}
+
+# Title scope. 백작급 평의회 생성 및 활성화
+cr_enable_county_council_effect = {
+	if = {
+		limit = {
+			cr_can_use_county_council_trigger = yes # 백작급 평의회 사용이 가능한가?
+		}
+		if = {
+			limit = { NOT = { has_title_law = county_local_council_succession_law } }
+			add_title_law = county_local_council_succession_law # 현재 법 확인하고 평의회 승계 부여.
+		}
+		set_variable = { name = cr_council_mode value = flag:county_local_council }
+	}
+	cr_refresh_county_council_effect = yes
+}
+
+# Title scope. 백작급 평의회 비활성화 및 활동 중단.(해체 아님)
+
+cr_suspend_county_council_effect = {
+	if = {
+		limit = {
+			cr_can_use_county_council_trigger = yes # 백작령 평의회 사용이 (여전히) 가능한가?
+		}
+		if = {
+			limit = { has_title_law = county_local_council_succession_law }
+			remove_title_law = county_local_council_succession_law # 백작령 승계법을 폐지하며
+		}
+		set_variable = { name = cr_council_mode value = flag:inactive } # 비활성화 상태로 유지한다.
+	}
+	cr_refresh_county_council_effect = yes
+}
+
+# Title scope. 백작급 평의회 해체 및 비활성화
+cr_disable_county_council_effect = { # 가능여부 확인필요 X
+	if = {
+		limit = { has_title_law = county_local_council_succession_law }
+		remove_title_law = county_local_council_succession_law # 백작령 승계법을 폐지하며
+	}
+	remove_variable ?= cr_council_mode # 평의회 해체
+	cr_refresh_county_council_effect = yes
+}
+
+# Title scope.
+cr_reconcile_county_council_effect = {
+	if = {
+		limit = { cr_has_county_council_state_trigger = yes }
+		cr_enable_county_council_effect = yes
+	}
+}
+
+## Duchy
+
+# Title scope. 공작급 평의회 생성 및 활성화. 기본값 평등투표.
+cr_enable_duchy_council_effect = {
+	if = {
+		limit = {
+			cr_can_use_duchy_council_trigger = yes
+		}
+		if = {
+			limit = { NOT = { has_title_law = cr_duchy_equal_succession_law } }
+			add_title_law = cr_duchy_equal_succession_law # 현재 법 확인하고 평의회 승계 부여.
+		}
+		set_variable = { name = cr_council_mode value = flag:cr_duchy_equal }
+	}
+}
+
+# Title scope. 공작급 평의회 비활성화 및 활동 중단.(해체 아님)
+
+cr_suspend_duchy_council_effect = {
+	if = {
+		limit = {
+			cr_can_use_duchy_council_trigger = yes # 공작령 평의회 사용이 (여전히) 가능한가?
+		}
+		if = {
+			limit = {
+				has_title_law = cr_duchy_equal_succession_law
+			}
+			remove_title_law = cr_duchy_equal_succession_law
+		}
+		if = {
+			limit = {
+				has_title_law = cr_duchy_weighted_succession_law
+			}
+			remove_title_law = cr_duchy_weighted_succession_law
+		}
+		set_variable = { name = cr_council_mode value = flag:inactive } # 비활성화 상태로 유지한다.
+	}
+}
+
+# Title scope. 공작급 평의회 해체 및 비활성화
+cr_disable_duchy_council_effect = { # 가능여부 확인필요 X
+	if = {
+		limit = {
+			has_title_law = cr_duchy_equal_succession_law
+		}
+		remove_title_law = cr_duchy_equal_succession_law
+	}
+	if = {
+		limit = {
+			has_title_law = cr_duchy_weighted_succession_law
+		}
+		remove_title_law = cr_duchy_weighted_succession_law
+	}
+	remove_variable ?= cr_council_mode # 평의회 해체
+}
+# Title scope. @param MODE: 변경할 평의회 구성 방식.
+cr_apply_duchy_council_law_effect = { # 평의회 활성화 이후 평의회 제도 변경.
+	if = {
+		limit = {
+			cr_can_use_duchy_council_trigger = yes
+			OR = {
+				cr_has_duchy_council_mode_trigger = yes # inactive 아닐시.
+			}
+		}
+		add_title_law = $MODE$_succession_law
+		set_variable = { name = cr_council_mode value = flag:$MODE$ }
+	}
+}
+
+# Title scope.
+cr_reconcile_duchy_council_effect = {
+	
+}
+
+# Title scope.
+cr_enable_kingdom_council_effect = {
+	if = {
+		limit = {
+			cr_can_use_kingdom_council_trigger = yes
+		}
+		if = {
+			limit = { NOT = { has_title_law = cr_kingdom_supplement_weighted_succession_law } }
+			add_title_law = cr_kingdom_supplement_weighted_succession_law # 현재 법 확인하고 평의회 승계 부여.
+		}
+		set_variable = { name = cr_council_mode value = flag:cr_kingdom_supplement_weighted }
+	}
+}
+
+
+
+cr_remove_kingdom_council_laws_effect = {
+	if = {
+		limit = { has_title_law = cr_kingdom_duchy_equal_succession_law }
+		remove_title_law = cr_kingdom_duchy_equal_succession_law
+	}
+	if = {
+		limit = { has_title_law = cr_kingdom_duchy_weighted_succession_law }
+		remove_title_law = cr_kingdom_duchy_weighted_succession_law
+	}
+	if = {
+		limit = { has_title_law = cr_kingdom_duchy_weighted_size_succession_law }
+		remove_title_law = cr_kingdom_duchy_weighted_size_succession_law
+	}
+	if = {
+		limit = { has_title_law = cr_kingdom_supplement_equal_succession_law }
+		remove_title_law = cr_kingdom_supplement_equal_succession_law
+	}
+	if = {
+		limit = { has_title_law = cr_kingdom_supplement_weighted_succession_law }
+		remove_title_law = cr_kingdom_supplement_weighted_succession_law
+	}
+	if = {
+		limit = { has_title_law = cr_kingdom_all_equal_succession_law }
+		remove_title_law = cr_kingdom_all_equal_succession_law
+	}
+	if = {
+		limit = { has_title_law = cr_kingdom_county_weighted_succession_law }
+		remove_title_law = cr_kingdom_county_weighted_succession_law
+	}
+}
+
+cr_suspend_kingdom_council_effect = {
+	cr_remove_kingdom_council_laws_effect = yes
+	set_variable = { name = cr_council_mode value = flag:inactive }
+}
+
+cr_disable_kingdom_council_effect = {
+	cr_remove_kingdom_council_laws_effect = yes
+	remove_variable ?= cr_council_mode
+}
+# Title scope. @param MODE: 변경할 평의회 구성 방식.
+cr_apply_kingdom_council_law_effect = { # 평의회 활성화 이후 평의회 제도 변경.
+	if = {
+		limit = {
+			cr_can_use_kingdom_council_trigger = yes
+			OR = {
+				cr_has_kingdom_council_mode_trigger = yes # inactive 아닐시.
+			}
+		}
+		add_title_law = $MODE$_succession_law
+		set_variable = { name = cr_council_mode value = flag:$MODE$ }
+	}
+}
+cr_reconcile_kingdom_council_effect = {
+	
+}
+
+# Title scope.
+cr_reconcile_council_effect = {
+	if = {
+		limit = { tier = tier_kingdom }
+		cr_reconcile_kingdom_council_effect = yes
+	}
+	else_if = {
+		limit = { tier = tier_duchy }
+		cr_reconcile_duchy_council_effect = yes
+	}
+	else = {
+		cr_reconcile_county_council_effect = yes
+	}
+}
+
+# Character scope. Reconcile only titles that already carry council state.
+cr_reconcile_held_councils_effect = {
+	every_held_title = {
+		limit = { cr_has_council_state_trigger = yes }
+		cr_reconcile_council_effect = yes
+	}
+}

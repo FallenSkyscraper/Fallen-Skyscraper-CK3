@@ -1,0 +1,285 @@
+﻿cr_duchy_equal = {
+	candidates = {
+		character_sets = {
+			cr_duchy_equal_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_duchy_equal_county_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				tier = tier_county
+				cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = { value = 1 desc = cr_duchy_equal_vote_strength }
+	}
+}
+
+cr_duchy_weighted = {
+	candidates = {
+		character_sets = {
+			cr_duchy_weighted_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_duchy_weighted_county_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				tier = tier_county
+				cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = {
+			desc = cr_duchy_weighted_vote_strength
+			every_held_title = {
+				limit = {
+					tier = tier_county
+					cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title } 
+				}
+				add = 1
+			}
+		}
+	}
+}
+
+cr_kingdom_duchy_equal = {
+	candidates = {
+		character_sets = {
+			cr_kingdom_duchy_equal_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_kingdom_duchy_equal_title_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				tier = tier_duchy
+				cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = { value = 1 desc = cr_kingdom_equal_vote_strength }
+	}
+}
+
+cr_kingdom_duchy_weighted = {
+	candidates = {
+		character_sets = {
+			cr_kingdom_duchy_weighted_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_kingdom_duchy_weighted_title_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				tier = tier_duchy
+				cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = {
+			desc = cr_kingdom_duchy_count_vote_strength
+			every_held_title = {
+				limit = {
+					tier = tier_duchy
+					cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title } 
+				}
+				add = 1
+			}
+		}
+	}
+}
+
+cr_kingdom_duchy_weighted_size = {
+	candidates = {
+		character_sets = {
+			cr_kingdom_duchy_weighted_size_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_kingdom_duchy_weighted_size_title_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				tier = tier_duchy
+				cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = { value = cr_kingdom_duchy_size_votes_value desc = cr_kingdom_duchy_size_vote_strength }
+	}
+}
+
+cr_kingdom_supplement_equal = {
+	candidates = {
+		character_sets = {
+			cr_kingdom_supplement_equal_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_kingdom_supplement_equal_title_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				cr_is_eligible_supplement_title_trigger = { COUNCIL = scope:title }
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = { value = 1 desc = cr_kingdom_equal_vote_strength }
+	}
+}
+
+cr_kingdom_supplement_weighted = {
+	candidates = {
+		character_sets = {
+			cr_kingdom_supplement_weighted_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_kingdom_supplement_weighted_title_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				OR = {
+					AND = {
+						tier = tier_duchy
+						cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+					}
+					AND = {
+						tier = tier_county
+						cr_is_eligible_supplement_title_trigger = { COUNCIL = scope:title }
+					}
+				}
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = { value = cr_kingdom_duchy_size_votes_value desc = cr_kingdom_duchy_size_vote_strength }
+		add = {
+			desc = cr_kingdom_supplement_county_vote_strength
+			every_held_title = {
+				limit = {
+					tier = tier_county
+					cr_is_eligible_supplement_title_trigger = { COUNCIL = scope:title }
+				}
+				add = 1
+			}
+		}
+	}
+}
+
+cr_kingdom_all_equal = {
+	candidates = {
+		character_sets = {
+			cr_kingdom_all_equal_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_kingdom_all_equal_title_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = { value = 1 desc = cr_kingdom_equal_vote_strength }
+	}
+}
+
+cr_kingdom_county_weighted = {
+	candidates = {
+		character_sets = {
+			cr_kingdom_county_weighted_residents = { type = all_living_characters }
+		}
+		candidate_policy = include_all_candidates
+		limit = { cr_candidate_has_local_home_trigger = { COUNCIL = scope:title } }
+	}
+
+	electors = {
+		character_sets = {
+			cr_kingdom_county_weighted_title_holders = { type = all_living_characters }
+		}
+		limit = {
+			any_held_title = {
+				tier = tier_county
+				cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+			}
+		}
+	}
+
+	elector_vote_strength_value = {
+		value = 0
+		add = {
+			desc = cr_duchy_weighted_vote_strength
+			every_held_title = {
+				limit = {
+					tier = tier_county
+					cr_is_eligible_voting_title_trigger = { COUNCIL = scope:title }
+				}
+				add = 1
+			}
+		}
+	}
+}

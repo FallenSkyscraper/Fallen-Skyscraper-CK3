@@ -356,8 +356,26 @@ county_local_council_succession_law = {
 		government_has_flag = government_is_council_republic
 	}
 	can_title_have = {
-		tier == tier_county
-		NOT = { tier >= tier_duchy }
+		cr_can_use_county_council_trigger = yes
+	}
+	can_realm_have = { always = no }
+	on_after_pass = {
+		scope:title = { cr_enable_county_council_effect = yes }
+	}
+	pass_cost = {
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:title.var:cr_council_mode ?= flag:inactive
+				}
+				add = 10
+			}
+			else = { add = 50 }
+		}
+	}
+	on_revoke = {
+		scope:title = { cr_suspend_county_council_effect = yes }
 	}
 	requires_approve = {
 		always = no
@@ -366,21 +384,174 @@ county_local_council_succession_law = {
 	manual_law_change = {
 		always = no
 	}
-	
+
 	succession = {
 		allow_same_successor = yes
 		order_of_succession = appointment
 		appointment_type = county_local_council
-	#	use_term_length = yes
 	}
-	
-	#term_length = { value = 60 }
-	
+
 	modifier = {
 		short_reign_duration_mult = -2
 	}
-	
-	flag = appointment_type_succession
-	flag = succession_uses_term_length
 
+	flag = appointment_type_succession
+}
+
+cr_duchy_equal_succession_law = {
+	law_group_type = title_succession_laws
+	index = 17
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_duchy_council_trigger = yes }
+	can_realm_have = { always = no }
+	on_pass = {
+		scope:title = { cr_enable_duchy_council_effect = yes }
+	}
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_duchy_equal
+	}
+	flag = elective_succession_law
+}
+
+cr_duchy_weighted_succession_law = {
+	law_group_type = title_succession_laws
+	index = 18
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_duchy_council_trigger = yes }
+	can_realm_have = { always = no }
+	on_pass = {
+		scope:title = {
+			cr_enable_duchy_council_effect = yes
+			cr_apply_duchy_council_law_effect = { MODE = cr_duchy_weighted }
+		}
+	}
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_duchy_weighted
+	}
+	flag = elective_succession_law
+}
+
+cr_kingdom_duchy_equal_succession_law = {
+	law_group_type = title_succession_laws
+	index = 19
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_kingdom_council_trigger = yes }
+	can_realm_have = { always = no }
+	can_pass = { always = no }
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_kingdom_duchy_equal
+	}
+	flag = elective_succession_law
+	flag = cr_kingdom_council_law
+}
+
+cr_kingdom_duchy_weighted_succession_law = {
+	law_group_type = title_succession_laws
+	index = 20
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_kingdom_council_trigger = yes }
+	can_realm_have = { always = no }
+	can_pass = { always = no }
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_kingdom_duchy_weighted
+	}
+	flag = elective_succession_law
+	flag = cr_kingdom_council_law
+}
+
+cr_kingdom_duchy_weighted_size_succession_law = {
+	law_group_type = title_succession_laws
+	index = 21
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_kingdom_council_trigger = yes }
+	can_realm_have = { always = no }
+	can_pass = { always = no }
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_kingdom_duchy_weighted_size
+	}
+	flag = elective_succession_law
+	flag = cr_kingdom_council_law
+}
+
+cr_kingdom_supplement_equal_succession_law = {
+	law_group_type = title_succession_laws
+	index = 22
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_kingdom_council_trigger = yes }
+	can_realm_have = { always = no }
+	can_pass = { always = no }
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_kingdom_supplement_equal
+	}
+	flag = elective_succession_law
+	flag = cr_kingdom_council_law
+}
+
+cr_kingdom_supplement_weighted_succession_law = {
+	law_group_type = title_succession_laws
+	index = 23
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_kingdom_council_trigger = yes }
+	can_realm_have = { always = no }
+	can_pass = { always = no }
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_kingdom_supplement_weighted
+	}
+	flag = elective_succession_law
+	flag = cr_kingdom_council_law
+}
+
+cr_kingdom_all_equal_succession_law = {
+	law_group_type = title_succession_laws
+	index = 24
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_kingdom_council_trigger = yes }
+	can_realm_have = { always = no }
+	can_pass = { always = no }
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_kingdom_all_equal
+	}
+	flag = elective_succession_law
+	flag = cr_kingdom_council_law
+}
+
+cr_kingdom_county_weighted_succession_law = {
+	law_group_type = title_succession_laws
+	index = 25
+	can_keep = { government_has_flag = government_is_council_republic }
+	can_title_have = { cr_can_use_kingdom_council_trigger = yes }
+	can_realm_have = { always = no }
+	can_pass = { always = no }
+	requires_approve = { always = no }
+	manual_law_change = { always = no }
+	succession = {
+		order_of_succession = election
+		election_type = cr_kingdom_county_weighted
+	}
+	flag = elective_succession_law
+	flag = cr_kingdom_council_law
 }

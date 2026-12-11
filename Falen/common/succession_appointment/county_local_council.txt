@@ -6,24 +6,9 @@
 	use_native_candidate_validation = no
 	use_independent_appointment = yes
 	candidate_limit = {
-		OR = {
-			capital_county = scope:title
-			AND = {
-				exists = domicile
-				domicile = {
-					domicile_location.county = scope:title
-				}
-			}
-			AND = {
-				is_landed = no
-				OR = {
-					
-					is_courtier_of = scope:title.holder
-				}
-			}
-		}
+		cr_candidate_has_local_home_trigger = { COUNCIL = scope:title }
 	}
-	
+
 	candidate_score = {
 		value = { # Temporary
 			add = {
@@ -45,6 +30,5 @@
 				}
 			}
 		}
-		
 	}
 }

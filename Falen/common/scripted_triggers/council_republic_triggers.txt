@@ -1,0 +1,149 @@
+﻿## Core Systems
+# Character scope; @param COUNCIL: target landed title
+cr_candidate_has_local_home_trigger = {
+	exists = $COUNCIL$
+	trigger_if = {
+		limit = {
+			is_landed = yes
+			exists = capital_county
+		}
+		capital_county = {
+			OR = {
+				this = $COUNCIL$
+				target_is_de_jure_liege_or_above = $COUNCIL$
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			exists = domicile.domicile_location.county
+		}
+		domicile.domicile_location.county = {
+			OR = {
+				this = $COUNCIL$
+				target_is_de_jure_liege_or_above = $COUNCIL$
+			}
+		}
+	}
+	trigger_else = {
+		is_courtier = yes
+		exists = liege.capital_county
+		is_courtier_of = liege
+		liege.capital_county = {
+			OR = {
+				this = $COUNCIL$
+				target_is_de_jure_liege_or_above = $COUNCIL$
+			}
+		}
+	}
+}
+# 관습 권역상 하위이며 실제 주종관계도 그러해야 함
+# Title scope. @param COUNCIL: target landed title.
+cr_is_eligible_voting_title_trigger = {
+	exists = $COUNCIL$.holder
+	exists = holder
+	is_titular = no
+	tier < $COUNCIL$.tier
+	target_is_de_jure_liege_or_above = $COUNCIL$
+	holder = { # 실제 주종관계 형성해야 함.
+		OR = {
+			this = $COUNCIL$.holder
+			is_vassal_or_below_of = $COUNCIL$.holder
+		}
+	}
+}
+# 보충적 투표권 부여시. 상급 대표자가 존재하지 않을 경우에만
+# Title scope. @param COUNCIL: target landed title
+cr_is_eligible_supplement_title_trigger = {
+	cr_is_eligible_voting_title_trigger = { COUNCIL = $COUNCIL$ }
+	de_jure_liege = {
+		NOT = { exists = holder }
+	}
+}
+cr_has_council_state_trigger = { # 활성화 또는 비활성화된 평의회를 보유하고 있는가?
+	OR = {
+		cr_has_county_council_state_trigger = yes
+		cr_has_duchy_council_state_trigger = yes
+		cr_has_kingdom_council_state_trigger = yes
+		var:cr_council_mode ?= flag:inactive
+	}
+}
+# Title scope. 해당 작위가 활성화된 평의회를 보유하고 있는가?
+cr_has_active_council_trigger = {
+	exists = var:cr_council_mode # 평의회법 존재
+	NOT = { var:cr_council_mode = flag:inactive } # 비활성화 아님
+}
+# Title scope. 해당 작위가 비활성화된 평의회를 보유하고 있는가?
+cr_has_inactive_council_trigger = {
+	var:cr_council_mode ?= flag:inactive
+}
+## County Council Trigger
+# Title scope.
+cr_can_use_county_council_trigger = {
+	tier = tier_county
+	is_titular = no
+	holder ?= { government_has_flag = government_is_council_republic }
+}
+
+cr_has_county_council_mode_trigger = { # 백작령 평의회 변수를 보유하고 있는가?
+	var:cr_council_mode ?= flag:county_local_council
+}
+
+cr_has_county_council_state_trigger = { # 실제 작위법을 OR로 확인.
+	OR = {
+		has_title_law = county_local_council_succession_law
+		cr_has_county_council_mode_trigger = yes
+	}
+}
+
+## Duchy
+
+cr_can_use_duchy_council_trigger = {
+	tier = tier_duchy
+	is_titular = no
+	NOT = { has_variable = is_party_title } # 당 작위는 원래 명목상이지만 혹시나 권역 부여되었을시.
+	holder ?= { government_has_flag = government_is_council_republic }
+}
+
+cr_has_duchy_council_mode_trigger = { # 공작령 평의회 변수를 보유하고 있는가?
+	OR = {
+		var:cr_council_mode ?= flag:cr_duchy_equal
+		var:cr_council_mode ?= flag:cr_duchy_weighted
+	}
+}
+
+cr_has_duchy_council_state_trigger = { # 실제 작위법을 OR로 확인.
+	OR = {
+		has_title_law = cr_duchy_equal_succession_law
+		has_title_law = cr_duchy_weighted_succession_law
+		cr_has_duchy_council_mode_trigger = yes
+	}
+}
+
+## Kingdom
+
+cr_can_use_kingdom_council_trigger = {
+	tier = tier_kingdom
+	is_titular = no
+	NOT = { has_variable = is_party_title } # 당 작위는 원래 명목상이지만 혹시나 권역 부여되었을시.
+	holder ?= { government_has_flag = government_is_council_republic }
+}
+
+cr_has_kingdom_council_mode_trigger = { # 왕국령 평의회 변수를 보유하고 있는가?
+	OR = {
+		var:cr_council_mode ?= flag:cr_kingdom_duchy_equal
+		var:cr_council_mode ?= flag:cr_kingdom_duchy_weighted
+		var:cr_council_mode ?= flag:cr_kingdom_duchy_weighted_size
+		var:cr_council_mode ?= flag:cr_kingdom_supplement_equal
+		var:cr_council_mode ?= flag:cr_kingdom_supplement_weighted
+		var:cr_council_mode ?= flag:cr_kingdom_all_equal
+		var:cr_council_mode ?= flag:cr_kingdom_county_weighted
+	}
+}
+
+cr_has_kingdom_council_state_trigger = { # 실제 작위법을 OR로 확인.
+	OR = {
+		has_title_law_flag = cr_kingdom_council_law
+		cr_has_kingdom_council_mode_trigger = yes
+	}
+}

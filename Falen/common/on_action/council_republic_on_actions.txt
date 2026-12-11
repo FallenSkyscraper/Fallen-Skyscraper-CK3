@@ -3,22 +3,31 @@
 }
 
 on_government_change = {
-	on_actions = { council_republic_ensure_domicile_on_action }
+	on_actions = {
+		council_republic_ensure_domicile_on_action
+		cr_reconcile_held_councils_on_action
+	}
 }
 
 on_title_gain = {
-	on_actions = { council_republic_ensure_domicile_on_action }
+	on_actions = {
+		council_republic_ensure_domicile_on_action
+		cr_reconcile_gained_council_on_action
+	}
 }
 
-yearly_playable_pulse = {
-	on_actions = { council_republic_ensure_domicile_on_action }
+on_title_destroyed = {
+	on_actions = { cr_clear_destroyed_council_on_action }
 }
 
 council_republic_domicile_game_start = {
 	effect = {
 		every_ruler = {
-			limit = { government_has_flag = government_is_council_republic }
-			ensure_council_republic_domicile_effect = yes
+			if = {
+				limit = { government_has_flag = government_is_council_republic }
+				ensure_council_republic_domicile_effect = yes
+			}
+			cr_reconcile_held_councils_effect = yes
 		}
 	}
 }
@@ -27,5 +36,30 @@ council_republic_ensure_domicile_on_action = {
 	trigger = { government_has_flag = government_is_council_republic }
 	effect = {
 		ensure_council_republic_domicile_effect = yes
+	}
+}
+
+cr_reconcile_held_councils_on_action = {
+	effect = { cr_reconcile_held_councils_effect = yes }
+}
+
+cr_reconcile_gained_council_on_action = {
+	trigger = {
+		exists = scope:title
+		scope:title = { cr_has_council_state_trigger = yes }
+	}
+	effect = { scope:title = { cr_reconcile_council_effect = yes } }
+}
+
+cr_clear_destroyed_council_on_action = {
+	trigger = {
+		scope:landed_title = { cr_has_council_state_trigger = yes }
+	}
+	effect = {
+		scope:landed_title = {
+			cr_disable_county_council_effect = yes
+			cr_disable_duchy_council_effect = yes
+			cr_disable_kingdom_council_effect = yes
+		}
 	}
 }
